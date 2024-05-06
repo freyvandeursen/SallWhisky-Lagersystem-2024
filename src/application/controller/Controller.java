@@ -15,8 +15,8 @@ public class Controller {
         return destillat;
     }
 
-    public static Fad opretFad(int fadnr, String leverandør, String oprindelsesland, String fadtype, double størrelse) {
-        Fad fad = new Fad(fadnr, leverandør, oprindelsesland, fadtype, størrelse);
+    public static Fad opretFad(String leverandør, String oprindelsesland, String fadtype, double størrelse) {
+        Fad fad = new Fad(leverandør, oprindelsesland, fadtype, størrelse);
         Storage.addFad(fad);
         return fad;
     }
