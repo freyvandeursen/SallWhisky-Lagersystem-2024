@@ -3,6 +3,7 @@ package application.controller;
 import application.model.Destillat;
 import application.model.Fad;
 import application.model.Maltbatch;
+import storage.Storage;
 
 import java.time.LocalDate;
 
@@ -10,16 +11,19 @@ public class Controller {
 
     public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         Destillat destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder);
+        Storage.addDestillat(destillat);
         return destillat;
     }
 
     public static Fad opretFad(int fadnr, String leverandør, String oprindelsesland, String fadtype, double størrelse) {
         Fad fad = new Fad(fadnr, leverandør, oprindelsesland, fadtype, størrelse);
+        Storage.addFad(fad);
         return fad;
     }
 
     public static Maltbatch opret(String kornsort, String mark, int batchNummer) {
         Maltbatch maltbatch = new Maltbatch(kornsort, mark, batchNummer);
+        Storage.addMaltbatch(maltbatch);
         return maltbatch;
     }
 
