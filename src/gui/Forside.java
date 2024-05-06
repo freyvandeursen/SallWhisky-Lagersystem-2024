@@ -4,12 +4,10 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import javafx.scene.layout.GridPane;
 
 public class Forside extends Application {
-
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -27,8 +25,15 @@ public class Forside extends Application {
         gridpane.setHgap(10);
         gridpane.setVgap(10);
         //______________________________________________
-
+        // Knapper
         Button btnOpretdestilat = new Button("Opret destilat");
         gridpane.add(btnOpretdestilat,0,0);
+        btnOpretdestilat.setOnAction(event -> this.openVindueOpretDestillat());
+
+        //________________________________________________
+    }
+    private void openVindueOpretDestillat() {
+        VindueOpretDestillat åbenOpretDestillat = new VindueOpretDestillat("Opret destilat");
+        åbenOpretDestillat.showAndWait();
     }
 }
