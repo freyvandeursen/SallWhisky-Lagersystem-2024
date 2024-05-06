@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Storage {
-    private List<Destillat> destillater;
-    private List<Fad> fade;
-    private List<Maltbatch> maltbatches;
+    private static List<Destillat> destillater;
+    private static List<Fad> fade;
+    private static List<Maltbatch> maltbatches;
 
     public Storage() {
         destillater = new ArrayList<Destillat>();
@@ -18,29 +18,29 @@ public class Storage {
         maltbatches = new ArrayList<>();
     }
 
-    public List<Destillat> getDestillater() {
+    public static List<Destillat> getDestillater() {
         return new ArrayList<Destillat>(destillater);
     }
 
-    public List<Fad> getFade() {
+    public static List<Fad> getFade() {
         return new ArrayList<Fad>(fade);
     }
-    public List<Maltbatch> getMaltbatches() {
+    public static List<Maltbatch> getMaltbatches() {
         return new ArrayList<Maltbatch>(maltbatches);
     }
 
-    public void addDestillat(Destillat destillat) {
+    public static void addDestillat(Destillat destillat) {
         if (!destillater.contains(destillat)) {
             destillater.add(destillat);
         }
     }
 
-    public void addFad(Fad fad){
+    public static void addFad(Fad fad){
         if (!fade.contains(fad)) {
             fade.add(fad);
         }
     }
-    public void addMaltbatch(Maltbatch maltbatch){
+    public static void addMaltbatch(Maltbatch maltbatch){
         if (!maltbatches.contains(maltbatch)) {
             maltbatches.add(maltbatch);
         }

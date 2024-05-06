@@ -3,15 +3,15 @@ package application.model;
 import java.util.ArrayList;
 
 public class Fad {
-    private int fadnr;
+    private static int fadnr = 0;
     private String leverandør;
     private String oprindelsesland;
     private String fadtype;
     private double størrelse;
     private ArrayList<Destillat> destillater;
 
-    public Fad(int fadnr, String leverandør, String oprindelsesland, String fadtype, double størrelse) {
-        this.fadnr = fadnr;
+    public Fad(String leverandør, String oprindelsesland, String fadtype, double størrelse) {
+        this.fadnr = ++fadnr;
         this.leverandør = leverandør;
         this.oprindelsesland = oprindelsesland;
         this.fadtype = fadtype;

@@ -14,6 +14,7 @@ public class Destillat {
     private String rygemateriale;
     private String medarbejder;
     private String kommentar;
+    private static int newMake = 0;
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         this.startDato = startDato;
@@ -21,10 +22,13 @@ public class Destillat {
         this.mængde = mængde;
         this.alkoholprocent = alkoholprocent;
         this.medarbejder = medarbejder;
+        this.newMake = ++newMake;
     }
 
-    public void setFade(ArrayList<Fad> fade) {
-        this.fade = fade;
+    public void addFad(Fad fad) {
+        if (!fade.contains(fad)) {
+            fade.add(fad);
+        }
     }
 
     public void setRygemateriale(String rygemateriale) {
@@ -66,7 +70,5 @@ public class Destillat {
     public String getKommentar() {
         return kommentar;
     }
-    public void addFad(Fad fad) {
-        fade.add(fad);
-    }
+
 }
