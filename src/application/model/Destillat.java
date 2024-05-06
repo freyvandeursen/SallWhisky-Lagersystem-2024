@@ -1,4 +1,74 @@
 package application.model;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Locale;
+
 public class Destillat {
+    ArrayList<Fad> fade;
+    Maltbatch maltbatch;
+    LocalDate startDato;
+    LocalDate slutDato;
+    double mængde;
+    double alkoholprocent;
+    String rygemateriale;
+    String medarbejder;
+    String kommentar;
+
+
+
+    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
+        this.startDato = startDato;
+        this.slutDato = slutDato;
+        this.mængde = mængde;
+        this.alkoholprocent = alkoholprocent;
+        this.medarbejder = medarbejder;
+    }
+
+    public void setFade(ArrayList<Fad> fade) {
+        this.fade = fade;
+    }
+
+    public void setRygemateriale(String rygemateriale) {
+        this.rygemateriale = rygemateriale;
+    }
+
+    public void setKommentar(String kommentar) {
+        this.kommentar = kommentar;
+    }
+
+    public ArrayList<Fad> getFade() {
+        return fade;
+    }
+
+    public LocalDate getStartDato() {
+        return startDato;
+    }
+
+    public LocalDate getSlutDato() {
+        return slutDato;
+    }
+
+    public double getMængde() {
+        return mængde;
+    }
+
+    public double getAlkoholprocent() {
+        return alkoholprocent;
+    }
+
+    public String getRygemateriale() {
+        return rygemateriale;
+    }
+
+    public String getMedarbejder() {
+        return medarbejder;
+    }
+
+    public String getKommentar() {
+        return kommentar;
+    }
+    public void addFad(Fad fad) {
+        fade.add(fad);
+    }
 }
