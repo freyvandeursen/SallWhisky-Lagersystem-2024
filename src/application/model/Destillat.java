@@ -10,6 +10,7 @@ public class Destillat {
     private LocalDate startDato;
     private LocalDate slutDato;
     private double mængde;
+    private double restMængde;
     private double alkoholprocent;
     private String rygemateriale;
     private String medarbejder;
@@ -56,6 +57,10 @@ public class Destillat {
         return mængde;
     }
 
+    public double getRestMængde() {
+        return restMængde;
+    }
+
     public double getAlkoholprocent() {
         return alkoholprocent;
     }
@@ -71,5 +76,6 @@ public class Destillat {
     public String getKommentar() {
         return kommentar;
     }
+
 
 }
