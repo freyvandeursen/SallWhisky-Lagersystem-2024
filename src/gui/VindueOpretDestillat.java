@@ -1,9 +1,13 @@
 package gui;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -14,29 +18,34 @@ public class VindueOpretDestillat extends Stage {
         this.initModality(Modality.APPLICATION_MODAL);
         this.setMinHeight(100);
         this.setMinWidth(100);
-        this.setResizable(false);
+        this.setResizable(true);
         //_________________________________________________________
         // Opbygning
         this.setTitle("Opret destillat");
-        GridPane gridpane = new GridPane();
-        this.initContent(gridpane);
-        Scene scene = new Scene(gridpane);
+        BorderPane borderPane = new BorderPane();
+        this.initContent(borderPane);
+        Scene scene = new Scene(borderPane);
         this.setScene(scene);
+        GridPane gridPane = new GridPane();
+        borderPane.setCenter(gridPane);
         //__________________________________________________________
         // Overskrift
         Label lblOverskrift = new Label("Opret Destillat");
-        gridpane.add(lblOverskrift,1,0,2,1);
+        lblOverskrift.setFont(new Font(24));
+        HBox hbOverskrift = new HBox(lblOverskrift);
+        hbOverskrift.setAlignment(Pos.CENTER);
+        borderPane.setTop(hbOverskrift);
 
         //__________________________________________________________
         // Datepickers
         DatePicker dpStartDato = new DatePicker();
-        gridpane.add(dpStartDato,0,3);
+        gridPane.add(dpStartDato,0,0);
         DatePicker dpSlutDato = new DatePicker();
-        gridpane.add(dpSlutDato,1,3);
+        gridPane.add(dpSlutDato,1,0);
         //__________________________________________________________
         // Textfields
     }
-    private void initContent(GridPane gridpane) {
+    private void initContent(BorderPane gridpane) {
 
     }
 }
