@@ -15,6 +15,7 @@ public class Destillat {
     private String medarbejder;
     private String kommentar;
     private static int newMake = 0;
+    private ArrayList<Transaktion> transaktioner;
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         this.startDato = startDato;

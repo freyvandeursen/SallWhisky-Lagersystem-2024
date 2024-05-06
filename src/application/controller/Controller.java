@@ -3,6 +3,7 @@ package application.controller;
 import application.model.Destillat;
 import application.model.Fad;
 import application.model.Maltbatch;
+import application.model.Transaktion;
 import storage.Storage;
 
 import java.time.LocalDate;
