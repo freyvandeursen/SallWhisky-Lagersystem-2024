@@ -5,17 +5,15 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public class Destillat {
-    ArrayList<Fad> fade;
-    Maltbatch maltbatch;
-    LocalDate startDato;
-    LocalDate slutDato;
-    double mængde;
-    double alkoholprocent;
-    String rygemateriale;
-    String medarbejder;
-    String kommentar;
-
-
+    private ArrayList<Fad> fade;
+    private Maltbatch maltbatch;
+    private LocalDate startDato;
+    private LocalDate slutDato;
+    private double mængde;
+    private double alkoholprocent;
+    private String rygemateriale;
+    private String medarbejder;
+    private String kommentar;
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         this.startDato = startDato;

@@ -3,12 +3,12 @@ package application.model;
 import java.util.ArrayList;
 
 public class Fad {
-    int fadnr;
-    String leverandør;
-    String oprindelsesland;
-    String fadtype;
-    double størrelse;
-    ArrayList<Destillat> destillater;
+    private int fadnr;
+    private String leverandør;
+    private String oprindelsesland;
+    private String fadtype;
+    private double størrelse;
+    private ArrayList<Destillat> destillater;
 
     public Fad(int fadnr, String leverandør, String oprindelsesland, String fadtype, double størrelse) {
         this.fadnr = fadnr;
@@ -57,6 +57,7 @@ public class Fad {
     public void setStørrelse(double størrelse) {
         this.størrelse = størrelse;
     }
+
     public void addDestillat(Destillat destillat) {
         destillater.add(destillat);
     }
