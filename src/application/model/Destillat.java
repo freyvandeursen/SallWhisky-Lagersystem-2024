@@ -81,7 +81,7 @@ public class Destillat {
     @Override
     public String toString() {
         return "Destillat{" +
-                "New make nummer: " + newMake +
+                "New make nummerr: " + newMake +
                 "fade=" + fade +
                 ", maltbatch=" + maltbatch +
                 ", startDato=" + startDato +
