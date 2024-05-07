@@ -84,4 +84,6 @@ public class Fad {
     }
 
     //@todo: Check ledige fade og kast dem tilbage som liste.
+
+
 }
