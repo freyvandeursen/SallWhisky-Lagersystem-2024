@@ -28,4 +28,13 @@ public class Controller {
         return maltbatch;
     }
 
+    public static void setRygemateriale(Destillat destillat, String rygemateriale) {
+        destillat.setRygemateriale(rygemateriale);
+    }
+
+    public static void setKommentar(Destillat destillat, String kommentar) {
+        destillat.setKommentar(kommentar);
+    }
+
+
 }

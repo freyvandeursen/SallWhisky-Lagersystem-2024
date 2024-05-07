@@ -1,5 +1,7 @@
 package gui;
 
+import application.controller.Controller;
+import application.model.Destillat;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,13 +10,27 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
+import static application.controller.Controller.opretFad;
+
 public class VindueOpretDestillat extends Stage {
+    DatePicker dpStartDato = new DatePicker();
+    DatePicker dpSlutDato = new DatePicker();
+    TextField txtMaltbatch = new TextField();
+    TextField txtKornsort = new TextField();
+    TextField txtMængde = new TextField();
+    TextField txtProcent = new TextField();
+    TextField txtRøget = new TextField();
+    TextField txtInitialer = new TextField();
+    TextArea txaKommentar = new TextArea();
+
     public VindueOpretDestillat(String title) {
         // visuelle stil
         this.initStyle(StageStyle.UTILITY);
@@ -55,11 +71,9 @@ public class VindueOpretDestillat extends Stage {
         // Datepickers + label
         Label lblStartDato = new Label("Start dato");
         gridPaneCenter.add(lblStartDato, 0, 0);
-        DatePicker dpStartDato = new DatePicker();
         gridPaneCenter.add(dpStartDato, 0, 1);
         Label lblSlutDato = new Label("Slut dato");
         gridPaneCenter.add(lblSlutDato, 1, 0);
-        DatePicker dpSlutDato = new DatePicker();
         gridPaneCenter.add(dpSlutDato, 1, 1);
         //__________________________________________________________
         // Textfields + labels
@@ -78,16 +92,19 @@ public class VindueOpretDestillat extends Stage {
         labelListe.add(lblinitialer);
 
         for (int i = 0; i < labelListe.size(); i++) {
-            TextField txtFieldReg = new TextField();
-            gridPaneCenter.add(txtFieldReg, 1, i + 2);
             gridPaneCenter.add(labelListe.get(i), 0, i + 2);
         }
+        gridPaneCenter.add(txtMaltbatch, 1, 2);
+        gridPaneCenter.add(txtKornsort, 1, 3);
+        gridPaneCenter.add(txtMængde, 1, 4);
+        gridPaneCenter.add(txtProcent, 1, 5);
+        gridPaneCenter.add(txtRøget, 1, 6);
+        gridPaneCenter.add(txtInitialer, 1, 7);
 
         //__________________________________________________________
         // Textarea + label
         Label lblKommentar = new Label("Kommentar:");
         gridPaneRight.add(lblKommentar, 0, 0);
-        TextArea txaKommentar = new TextArea();
         gridPaneRight.add(txaKommentar,0,1);
         txaKommentar.setMaxHeight(40);
         txaKommentar.setMaxWidth(120);
@@ -97,8 +114,28 @@ public class VindueOpretDestillat extends Stage {
         // Buttons
         Button btnAnnuler = new Button("Annuler");
         Button btnOpret = new Button("Opret");
+        btnOpret.setOnAction(e -> opretEtDestillat());
         gridPaneCenter.add(btnAnnuler, 0, labelListe.size() + 2);
         gridPaneCenter.add(btnOpret, 1, labelListe.size() + 2);
+    }
+
+    private void opretEtDestillat() {
+        Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), txtInitialer.getText());
+        Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
+        infoAlert.setTitle("Destillat oprettet");
+        //obs hent fra storage?
+        if (txtRøget != null) {
+            Controller.setRygemateriale(destillat, txtRøget.getText());
+        }
+        if (txaKommentar != null) {
+            Controller.setKommentar(destillat, txaKommentar.getText());
+        }
+        String infoString = destillat.toString();
+        infoAlert.setContentText(infoString);
+        infoAlert.showAndWait();
+        close();
+
+
     }
 
     private void initContent(BorderPane gridpane) {
