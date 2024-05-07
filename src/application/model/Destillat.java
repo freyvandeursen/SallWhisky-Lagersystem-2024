@@ -78,6 +78,10 @@ public class Destillat {
         return kommentar;
     }
 
+    public void setMaltbatch(Maltbatch maltbatch) {
+        this.maltbatch = maltbatch;
+    }
+
     @Override
     public String toString() {
         return "Destillat{" +

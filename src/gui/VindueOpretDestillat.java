@@ -2,6 +2,8 @@ package gui;
 
 import application.controller.Controller;
 import application.model.Destillat;
+import application.model.Maltbatch;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,21 +12,18 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import storage.Storage;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
-
-import static application.controller.Controller.opretFad;
+import java.util.List;
 
 public class VindueOpretDestillat extends Stage {
     DatePicker dpStartDato = new DatePicker();
     DatePicker dpSlutDato = new DatePicker();
-    TextField txtMaltbatch = new TextField();
-    TextField txtKornsort = new TextField();
+    ComboBox cmbMaltbatch = new ComboBox();
     TextField txtMængde = new TextField();
     TextField txtProcent = new TextField();
     TextField txtRøget = new TextField();
@@ -79,13 +78,11 @@ public class VindueOpretDestillat extends Stage {
         // Textfields + labels
         ArrayList<Label> labelListe = new ArrayList<>();
         Label lblMaltBatch = new Label("Malt batch:");
-        Label lblKornsort = new Label("Korn sort:");
         Label lblMængde = new Label("Mængde:");
         Label lblProcent = new Label("Procent:");
         Label lblRøget = new Label("Røget:");
         Label lblinitialer = new Label("Initialer:");
         labelListe.add(lblMaltBatch);
-        labelListe.add(lblKornsort);
         labelListe.add(lblMængde);
         labelListe.add(lblProcent);
         labelListe.add(lblRøget);
@@ -94,12 +91,14 @@ public class VindueOpretDestillat extends Stage {
         for (int i = 0; i < labelListe.size(); i++) {
             gridPaneCenter.add(labelListe.get(i), 0, i + 2);
         }
-        gridPaneCenter.add(txtMaltbatch, 1, 2);
-        gridPaneCenter.add(txtKornsort, 1, 3);
-        gridPaneCenter.add(txtMængde, 1, 4);
-        gridPaneCenter.add(txtProcent, 1, 5);
-        gridPaneCenter.add(txtRøget, 1, 6);
-        gridPaneCenter.add(txtInitialer, 1, 7);
+
+        gridPaneCenter.add(cmbMaltbatch, 1, 2);
+        cmbMaltbatch.getItems().setAll(Storage.getMaltbatches());
+
+        gridPaneCenter.add(txtMængde, 1, 3);
+        gridPaneCenter.add(txtProcent, 1, 4);
+        gridPaneCenter.add(txtRøget, 1, 5);
+        gridPaneCenter.add(txtInitialer, 1, 6);
 
         //__________________________________________________________
         // Textarea + label
@@ -124,6 +123,10 @@ public class VindueOpretDestillat extends Stage {
         Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
         infoAlert.setTitle("Destillat oprettet");
         //obs hent fra storage?
+        if(cmbMaltbatch != null) {
+            Maltbatch maltbatch = (Maltbatch) cmbMaltbatch.getSelectionModel().getSelectedItem();
+            Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
+        }
         if (txtRøget != null) {
             Controller.setRygemateriale(destillat, txtRøget.getText());
         }
