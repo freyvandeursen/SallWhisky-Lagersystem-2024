@@ -16,6 +16,7 @@ public class Destillat {
     private String medarbejder;
     private String kommentar;
     private static int newMake = 0;
+    Boolean røget;
     private ArrayList<Transaktion> transaktioner;
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
@@ -77,5 +78,19 @@ public class Destillat {
         return kommentar;
     }
 
-
+    @Override
+    public String toString() {
+        return "Destillat{" +
+                "fade=" + fade +
+                ", maltbatch=" + maltbatch +
+                ", startDato=" + startDato +
+                ", slutDato=" + slutDato +
+                ", mængde=" + mængde +
+                ", alkoholprocent=" + alkoholprocent +
+                ", rygemateriale='" + rygemateriale + '\'' +
+                ", medarbejder='" + medarbejder + '\'' +
+                ", kommentar='" + kommentar + '\'' +
+                ", røget=" + røget +
+                '}';
+    }
 }

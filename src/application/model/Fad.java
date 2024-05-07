@@ -82,4 +82,6 @@ public class Fad {
     public double getRestPlads() {
         return restPlads;
     }
+
+    //@todo: Check ledige fade og kast dem tilbage som liste.
 }
