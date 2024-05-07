@@ -35,7 +35,7 @@ public class VindueOpretFad extends Stage {
     private final TextField txtLevenrandør = new TextField();
     private final TextField txtOprindelsesLand = new TextField();
     private final TextField txtFadtype = new TextField();
-    private final ComboBox<Double> størrelser = new ComboBox<>();
+    private final ComboBox<Double> cbSizes = new ComboBox<>();
 
     private void initContent(BorderPane borderPane) {
         Label lblTitel = new Label("Registrer Fad");
@@ -56,9 +56,9 @@ public class VindueOpretFad extends Stage {
         middle.add(new Label("Fadtype:"), 0, 4);
         middle.add(txtFadtype, 0, 5);
 
-        størrelser.getItems().addAll(30.0, 60.0, 100.0, 120.0, 200.0, 250.0);
-        størrelser.getSelectionModel().selectFirst();
-        middle.add(størrelser, 0, 6);
+        cbSizes.getItems().addAll(30.0, 60.0, 100.0, 120.0, 200.0, 250.0);
+        cbSizes.getSelectionModel().selectFirst();
+        middle.add(cbSizes, 0, 6);
         borderPane.setCenter(middle);
 
         Button btnOpretFad = new Button("Registrer fad");
@@ -75,7 +75,7 @@ public class VindueOpretFad extends Stage {
     }
 
     private void opretFad() {
-        double fadStørrelse = størrelser.getSelectionModel().getSelectedItem();
+        double fadStørrelse = cbSizes.getSelectionModel().getSelectedItem();
         Alert alert;
         boolean errorOccured = false;
 
@@ -104,6 +104,7 @@ public class VindueOpretFad extends Stage {
             Fad fad = Controller.opretFad(levenrandørText, oprindelsesLandText, fadtypeText, fadStørrelse);
             alert = new Alert(Alert.AlertType.INFORMATION,"Fad oprettet med fadnr #" + fad.getFadnr());
             alert.showAndWait();
+            close();
         }
     }
 }

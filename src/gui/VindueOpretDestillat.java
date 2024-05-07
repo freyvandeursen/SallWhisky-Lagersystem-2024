@@ -21,15 +21,15 @@ import java.util.ArrayList;
 import static application.controller.Controller.opretFad;
 
 public class VindueOpretDestillat extends Stage {
-    DatePicker dpStartDato = new DatePicker();
-    DatePicker dpSlutDato = new DatePicker();
-    TextField txtMaltbatch = new TextField();
-    TextField txtKornsort = new TextField();
-    TextField txtMængde = new TextField();
-    TextField txtProcent = new TextField();
-    TextField txtRøget = new TextField();
-    TextField txtInitialer = new TextField();
-    TextArea txaKommentar = new TextArea();
+    private DatePicker dpStartDato = new DatePicker();
+    private DatePicker dpSlutDato = new DatePicker();
+    private TextField txtMaltbatch = new TextField();
+    private TextField txtKornsort = new TextField();
+    private TextField txtMængde = new TextField();
+    private TextField txtProcent = new TextField();
+    private TextField txtRøget = new TextField();
+    private TextField txtInitialer = new TextField();
+    private TextArea txaKommentar = new TextArea();
 
     public VindueOpretDestillat(String title) {
         // visuelle stil
@@ -105,7 +105,7 @@ public class VindueOpretDestillat extends Stage {
         // Textarea + label
         Label lblKommentar = new Label("Kommentar:");
         gridPaneRight.add(lblKommentar, 0, 0);
-        gridPaneRight.add(txaKommentar,0,1);
+        gridPaneRight.add(txaKommentar, 0, 1);
         txaKommentar.setMaxHeight(40);
         txaKommentar.setMaxWidth(120);
 
@@ -134,8 +134,6 @@ public class VindueOpretDestillat extends Stage {
         infoAlert.setContentText(infoString);
         infoAlert.showAndWait();
         close();
-
-
     }
 
     private void initContent(BorderPane gridpane) {
