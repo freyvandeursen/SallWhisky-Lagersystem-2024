@@ -26,12 +26,22 @@ public class Forside extends Application {
         gridpane.setVgap(10);
         //______________________________________________
         // Knapper
-        Button btnOpretdestilat = new Button("Opret destilat");
+        Button btnOpretdestilat = new Button("Registrer destilat");
         gridpane.add(btnOpretdestilat,0,0);
         btnOpretdestilat.setOnAction(event -> this.openVindueOpretDestillat());
 
+        Button btnOpretFad = new Button("Registrer fad");
+        gridpane.add(btnOpretFad,1,0);
+        btnOpretFad.setOnAction(event -> this.openVindueOpretFad());
+
         //________________________________________________
     }
+
+    private void openVindueOpretFad() {
+        VindueOpretFad vindueOpretFad = new VindueOpretFad();
+        vindueOpretFad.showAndWait();
+    }
+
     private void openVindueOpretDestillat() {
         VindueOpretDestillat åbenOpretDestillat = new VindueOpretDestillat("Opret destilat");
         åbenOpretDestillat.showAndWait();
