@@ -34,4 +34,14 @@ public class Maltbatch {
     public void setBatchNummer(int batchNummer) {
         this.batchNummer = batchNummer;
     }
+
+    @Override
+    public String toString() {
+        return "Maltbatch{" +
+                "kornsort='" + kornsort + '\'' +
+                ", mark='" + mark + '\'' +
+                ", batchNummer=" + batchNummer +
+                '}';
+    }
+
 }
