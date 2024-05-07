@@ -100,4 +100,6 @@ public class Fad {
     public void addDestillat(Destillat destillat) {
         destillater.add(destillat);
     }
+
+    //@todo: Check ledige fade og kast dem tilbage som liste.
 }
