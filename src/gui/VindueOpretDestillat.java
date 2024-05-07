@@ -2,6 +2,7 @@ package gui;
 
 import application.controller.Controller;
 import application.model.Destillat;
+import application.model.Fad;
 import application.model.Maltbatch;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -95,8 +96,11 @@ public class VindueOpretDestillat extends Stage {
         gridPaneCenter.add(cmbMaltbatch, 1, 2);
         cmbMaltbatch.getItems().setAll(Storage.getMaltbatches());
 
+        //@Todo: Skal kun tage tal s. 149
         gridPaneCenter.add(txtMængde, 1, 3);
+        //@Todo: Skal kun tage tal, ASCII < 48 & 57 <
         gridPaneCenter.add(txtProcent, 1, 4);
+        //@Todo: Skal have en checkbox før den åbner
         gridPaneCenter.add(txtRøget, 1, 5);
         gridPaneCenter.add(txtInitialer, 1, 6);
 
@@ -119,24 +123,51 @@ public class VindueOpretDestillat extends Stage {
     }
 
     private void opretEtDestillat() {
-        Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), txtInitialer.getText());
-        Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
-        infoAlert.setTitle("Destillat oprettet");
-        //obs hent fra storage?
-        if(cmbMaltbatch != null) {
-            Maltbatch maltbatch = (Maltbatch) cmbMaltbatch.getSelectionModel().getSelectedItem();
-            Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
+        Alert alert;
+        Boolean errorOccured = false;
+
+        if (txtMængde.getText().isEmpty()) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste mængde");
+            alert.showAndWait();
+            errorOccured = true;
         }
-        if (txtRøget != null) {
-            Controller.setRygemateriale(destillat, txtRøget.getText());
+
+        //Færdiggør fejlmeddelelser
+        String oprindelsesLandText = txtOprindelsesLand.getText();
+        if (oprindelsesLandText.isEmpty() && !errorOccured) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge et oprindelsesland");
+            alert.showAndWait();
+            errorOccured = true;
         }
-        if (txaKommentar != null) {
-            Controller.setKommentar(destillat, txaKommentar.getText());
+
+        String fadtypeText = txtFadtype.getText();
+        if (fadtypeText.isEmpty() && !errorOccured) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en fadtype");
+            alert.showAndWait();
+            errorOccured = true;
         }
-        String infoString = destillat.toString();
-        infoAlert.setContentText(infoString);
-        infoAlert.showAndWait();
-        close();
+
+        if (!errorOccured) {
+            Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), txtInitialer.getText());
+            Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
+            infoAlert.setTitle("Destillat oprettet");
+            //obs hent fra storage?
+            if(cmbMaltbatch != null) {
+                Maltbatch maltbatch = (Maltbatch) cmbMaltbatch.getSelectionModel().getSelectedItem();
+                Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
+            }
+            if (txtRøget != null) {
+                Controller.setRygemateriale(destillat, txtRøget.getText());
+            }
+            if (txaKommentar != null) {
+                Controller.setKommentar(destillat, txaKommentar.getText());
+            }
+            String infoString = destillat.toString();
+            infoAlert.setContentText(infoString);
+            infoAlert.showAndWait();
+            close();
+        }
+
 
 
     }
