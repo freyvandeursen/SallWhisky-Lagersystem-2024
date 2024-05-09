@@ -2,16 +2,13 @@ package gui;
 
 import application.controller.Controller;
 import application.model.Destillat;
-import application.model.Fad;
 import application.model.Maltbatch;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -20,12 +17,9 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.converter.DoubleStringConverter;
-import javafx.util.converter.IntegerStringConverter;
-import javafx.util.converter.NumberStringConverter;
 import storage.Storage;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.function.UnaryOperator;
 
 public class VindueOpretDestillat extends Stage {
@@ -34,10 +28,12 @@ public class VindueOpretDestillat extends Stage {
     ComboBox cmbMaltbatch = new ComboBox();
     TextField txtMængde = new TextField();
     TextField txtProcent = new TextField();
+    CheckBox cbRøget = new CheckBox();
     TextField txtRøget = new TextField();
     TextField txtInitialer = new TextField();
     TextArea txaKommentar = new TextArea();
-    private ObjectProperty<Double> valueProperty = new SimpleObjectProperty<>();
+    private ObjectProperty<Double> valuePropertyMængde = new SimpleObjectProperty<Double>();
+    private ObjectProperty<Double> valuePropertyProcent = new SimpleObjectProperty<Double>();
 
     public VindueOpretDestillat(String title) {
         // visuelle stil
@@ -59,8 +55,9 @@ public class VindueOpretDestillat extends Stage {
         //Center
         GridPane gridPaneCenter = new GridPane();
         borderPane.setCenter(gridPaneCenter);
-        gridPaneCenter.setGridLinesVisible(gridlines);
-
+        gridPaneCenter.setGridLinesVisible(true);
+        gridPaneCenter.setVgap(10);
+        gridPaneCenter.setHgap(10);
         //Right
         GridPane gridPaneRight = new GridPane();
         borderPane.setRight(gridPaneRight);
@@ -106,36 +103,57 @@ public class VindueOpretDestillat extends Stage {
         //TextFormatter
 
 
-
-        TextFormatter<Double> textFormatter = new TextFormatter(new PositiveDoubleStringConverter(), 0, new PositiveDoubleFilter());
-        textFormatter.valueProperty().bindBidirectional(valueProperty);
-
         //@Todo: Skal kun tage tal s. 149
         gridPaneCenter.add(txtMængde, 1, 3);
-        txtMængde.setTextFormatter(textFormatter);
+        TextFormatter<Double> textFormatterMængde = new TextFormatter(new PositiveDoubleStringConverter(), 0, new PositiveDoubleFilter());
+        textFormatterMængde.valueProperty().bindBidirectional(valuePropertyMængde);
+        txtMængde.setTextFormatter(textFormatterMængde);
 
         //@Todo: Skal kun tage tal, ASCII < 48 & 57 <
         gridPaneCenter.add(txtProcent, 1, 4);
+        TextFormatter<Double> textFormatterProcent = new TextFormatter(new PositiveDoubleStringConverter(), 0, new PositiveDoubleFilter());
+        textFormatterProcent.valueProperty().bindBidirectional(valuePropertyProcent);
+        txtProcent.setTextFormatter(textFormatterProcent);
+
+
         //@Todo: Skal have en checkbox før den åbner
-        gridPaneCenter.add(txtRøget, 1, 5);
+
+        gridPaneCenter.add(cbRøget, 1, 5);
+        cbRøget.setOnAction(e -> unlockRøget());
+
+        gridPaneCenter.add(txtRøget, 2, 5);
+        txtRøget.setEditable(false);
+        txtRøget.setVisible(false);
+
         gridPaneCenter.add(txtInitialer, 1, 6);
 
         //__________________________________________________________
         // Textarea + label
         Label lblKommentar = new Label("Kommentar:");
         gridPaneRight.add(lblKommentar, 0, 0);
-        gridPaneRight.add(txaKommentar,0,1);
+        gridPaneRight.add(txaKommentar, 0, 1);
         txaKommentar.setMaxHeight(40);
         txaKommentar.setMaxWidth(120);
 
 
         //__________________________________________________________
         // Buttons
-        Button btnAnnuler = new Button("Annuler");
+        Button btnAnnuler = new Button("Annuller");
         Button btnOpret = new Button("Opret");
         btnOpret.setOnAction(e -> opretEtDestillat());
         gridPaneCenter.add(btnAnnuler, 0, labelListe.size() + 2);
         gridPaneCenter.add(btnOpret, 1, labelListe.size() + 2);
+    }
+
+    private void unlockRøget() {
+        if (cbRøget.isSelected()) {
+            txtRøget.setEditable(true);
+            txtRøget.setVisible(true);
+        }
+        else {
+            txtRøget.setEditable(false);
+            txtRøget.setVisible(false);
+        }
     }
 
 
@@ -143,14 +161,14 @@ public class VindueOpretDestillat extends Stage {
         Alert alert;
         Boolean errorOccured = false;
 
-        if (txtMængde.getText().isEmpty()) {
+        if (txtMængde.getText().isEmpty() || Double.parseDouble(txtMængde.getText()) == 0) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste mængde");
             alert.showAndWait();
             errorOccured = true;
         }
 
         //Færdiggør fejlmeddelelser
-        if (txtProcent.getText().isEmpty() && !errorOccured) {
+        if (txtProcent.getText().isEmpty() || Double.parseDouble(txtProcent.getText()) == 0 && !errorOccured) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste procent");
             alert.showAndWait();
             errorOccured = true;
@@ -188,7 +206,6 @@ public class VindueOpretDestillat extends Stage {
         }
 
 
-
     }
 
     private void initContent(BorderPane gridpane) {
@@ -198,30 +215,44 @@ public class VindueOpretDestillat extends Stage {
     public class PositiveDoubleStringConverter extends DoubleStringConverter {
         @Override
         public Double fromString(String value) {
-            double result = super.fromString(value);
-            if (result < 0) {
-                throw new RuntimeException("Negative number");
+            if (value == null || value.isEmpty()) {
+                return 0.0;
             }
-            return result;
+            try {
+                double result = super.fromString(value);
+                if (result < 0) {
+                    throw new NumberFormatException("Negative number");
+                }
+                return result;
+            } catch (NumberFormatException e) {
+                return 0.0;
+            }
         }
 
         @Override
         public String toString(Double value) {
-            if (value < 0) {
+            if (value == null || value < 0) {
                 return "0";
             }
             return super.toString(value);
         }
     }
 
-        public class PositiveDoubleFilter implements UnaryOperator<TextFormatter.Change> {
-            @Override
-            public TextFormatter.Change apply(TextFormatter.Change change) {
-                if (change.getControlNewText().matches("[0-9]*")) {
-                    return change;
+    public class PositiveDoubleFilter implements UnaryOperator<TextFormatter.Change> {
+        @Override
+        public TextFormatter.Change apply(TextFormatter.Change change) {
+            if (change.isContentChange()) {
+                String newText = change.getControlNewText();
+                if (newText.isEmpty()) {
+                    return change; // Allow empty text
                 }
-                return null;
+                if (newText.matches("[0-9]*([,.][0-9]*)?")) {
+                    return change; // Allow valid input
+                }
+                return null; // Disallow invalid input
             }
+            return change; // Allow non-content changes
         }
     }
+}
 
