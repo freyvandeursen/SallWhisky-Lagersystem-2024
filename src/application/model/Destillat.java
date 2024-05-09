@@ -2,6 +2,7 @@ package application.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class Destillat {
@@ -15,8 +16,7 @@ public class Destillat {
     private String rygemateriale;
     private String kommentar;
     private static int newMake = 0;
-    Boolean røget;
-    private ArrayList<DestillatAndel> destillatAndele;
+    private final List<DestillatAndel> destillatAndele = new ArrayList<>();
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         this.startDato = startDato;
@@ -24,7 +24,15 @@ public class Destillat {
         this.mængde = mængde;
         this.alkoholprocent = alkoholprocent;
         this.medarbejder = medarbejder;
+        this.maltbatch = maltbatch;
         this.newMake = ++newMake;
+    }
+
+    public DestillatAndel opretDestillatAndel(double mængde, Påfyldning påfyldning) {
+        DestillatAndel destillatAndel = new DestillatAndel(mængde, påfyldning, this);
+        destillatAndele.add(destillatAndel);
+        påfyldning.addDestillatAndel(destillatAndel);
+        return destillatAndel;
     }
 
     public void setRygemateriale(String rygemateriale) {
@@ -33,6 +41,22 @@ public class Destillat {
 
     public void setKommentar(String kommentar) {
         this.kommentar = kommentar;
+    }
+
+    public void setMaltbatch(Maltbatch maltbatch) {
+        this.maltbatch = maltbatch;
+    }
+
+    public String getNewMake() {
+        return rygemateriale != null ? this.newMake + "P" : this.newMake + "";
+    }
+
+    public double mængdeTilbage() {
+        double mængdeTilbage = mængde;
+        for (DestillatAndel destillatAndel : destillatAndele) {
+            mængdeTilbage -= destillatAndel.getMængde();
+        }
+        return mængdeTilbage;
     }
 
     public LocalDate getStartDato() {
@@ -63,10 +87,6 @@ public class Destillat {
         return kommentar;
     }
 
-    public void setMaltbatch(Maltbatch maltbatch) {
-        this.maltbatch = maltbatch;
-    }
-
     @Override
     public String toString() {
         return "Destillat{" +
@@ -78,8 +98,6 @@ public class Destillat {
                 ", alkoholprocent=" + alkoholprocent +
                 ", rygemateriale='" + rygemateriale + '\'' +
                 ", medarbejder='" + medarbejder + '\'' +
-                ", kommentar='" + kommentar + '\'' +
-                ", røget=" + røget +
-                '}';
+                ", kommentar='" + kommentar + '\'';
     }
 }

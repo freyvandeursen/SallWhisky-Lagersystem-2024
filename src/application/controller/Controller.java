@@ -3,11 +3,19 @@ package application.controller;
 import application.model.Destillat;
 import application.model.Fad;
 import application.model.Maltbatch;
+import application.model.Medarbejder;
 import storage.Storage;
 
 import java.time.LocalDate;
 
 public class Controller {
+
+//    public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder, Maltbatch maltbatch) {
+//        Destillat destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder, maltbatch);
+//        Storage.addDestillat(destillat);
+//        return destillat;
+//    }
+
 
     public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         Destillat destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder);
@@ -22,7 +30,7 @@ public class Controller {
     }
 
     public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
-        Maltbatch maltbatch = new Maltbatch(kornsort, mark, batchNummer);
+        Maltbatch maltbatch = new Maltbatch(kornsort, mark);
         Storage.addMaltbatch(maltbatch);
         return maltbatch;
     }

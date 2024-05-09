@@ -2,6 +2,7 @@ package gui;
 import application.controller.Controller;
 import application.model.Destillat;
 import application.model.Maltbatch;
+import application.model.Medarbejder;
 import javafx.application.Application;
 
 import java.time.LocalDate;
@@ -13,9 +14,9 @@ public class App {
     }
 
     private static void initStorage() {
-        Destillat destillat1 = Controller.opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79, "Jørgen");
-        Destillat destillat2 = Controller.opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, "Jørgen");
-        Destillat destillat3 = Controller.opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, "Hans");
+        Destillat destillat1 = Controller.opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79,"jørgen");
+        Destillat destillat2 = Controller.opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, "jørgen");
+        Destillat destillat3 = Controller.opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, "hans");
 
         Maltbatch mb1 = Controller.opretMaltbatch("Byg", "Lars mark no.2", 1);
         Maltbatch mb2 = Controller.opretMaltbatch("Byg", "Lars mark no.2", 5);

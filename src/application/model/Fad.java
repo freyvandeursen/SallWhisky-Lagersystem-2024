@@ -2,15 +2,16 @@ package application.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
 
 public class Fad {
+    private final List<Påfyldning> påfyldninger = new ArrayList<>();
     private static int fadnr = 0;
     private String leverandør;
     private String oprindelsesland;
     private String fadtype;
     private double størrelse;
-    private double restPlads;
-    private ArrayList<Transaktion> transaktioner;
 
     public Fad(String leverandør, String oprindelsesland, String fadtype, double størrelse) {
         this.fadnr = ++fadnr;
@@ -20,43 +21,47 @@ public class Fad {
         this.størrelse = størrelse;
     }
 
-    public Transaktion opretPåfyldning(LocalDate dato, double mængde, String medarbejder, String kommentar) {
-        Transaktion transaktion = new Transaktion(dato, mængde, medarbejder, kommentar);
-        if (transaktion.getMængde() > størrelse - getFadMængde())
-            throw new IllegalArgumentException("Mængde for stor");
-        else {
-            transaktioner.add(transaktion);
+    public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
+        Påfyldning påfyldning = new Påfyldning(this, medarbejder);
+        påfyldninger.add(påfyldning);
+        return påfyldning;
+    }
+
+    public double pladsTilbage() {
+        double pladsTilbage = størrelse;
+        for (Påfyldning påfyldning : påfyldninger) {
+            pladsTilbage -= påfyldning.mængdePåfyldt();
         }
-        return transaktion;
+        return pladsTilbage;
     }
 
-    public Transaktion opretAftapning(LocalDate dato, double mængde, String medarbejder, String kommentar) {
-        //Sætter mængde til minus
-        mængde = mængde - (mængde * 2);
-        Transaktion transaktion = new Transaktion(dato, mængde, medarbejder, kommentar);
-        if (transaktion.getMængde() - getFadMængde() < 0) {
-            throw new IllegalArgumentException("Der er ikke nok destillat på fadet");
-        } else {
-            transaktioner.add(transaktion);
-            return transaktion;
-        }
+    public Påfyldning sidstePåfyldning() {
+        return påfyldninger.getLast();
     }
 
-    public void addTransaktion(Transaktion transaktion) {
-        if (!transaktioner.contains(transaktion))
-            transaktioner.add(transaktion);
-    }
-
-    public double getFadMængde() {
-        double mængde = 0;
-        if (transaktioner.isEmpty())
-            return mængde;
-        else {
-            for (Transaktion transaktion : transaktioner) {
-                mængde += transaktion.getMængde();
+    public Påfyldning dagensPåfyldning() {
+        if (!påfyldninger.isEmpty()) {
+            Påfyldning last = påfyldninger.getLast();
+            if (last.getDato().equals(LocalDate.now())) {
+                return last;
+            } else {
+                return null;
             }
+        } else {
+            return null;
         }
-        return mængde;
+    }
+
+    public void tilføjKommentarTilPåfyldning(String kommentar) {
+        Påfyldning påfyldning = dagensPåfyldning();
+
+        if (påfyldning != null) {
+            påfyldning.tilføjKommentar(kommentar);
+        }
+    }
+
+    public boolean erLedig() {
+        return !(størrelse == pladsTilbage());
     }
 
     public int getFadnr() {
@@ -77,10 +82,6 @@ public class Fad {
 
     public double getStørrelse() {
         return størrelse;
-    }
-
-    public double getRestPlads() {
-        return restPlads;
     }
 
     //@todo: Check ledige fade og kast dem tilbage som liste.
