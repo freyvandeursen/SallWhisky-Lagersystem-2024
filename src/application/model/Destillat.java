@@ -5,19 +5,18 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public class Destillat {
-    private ArrayList<Fad> fade;
     private Maltbatch maltbatch;
+    private String medarbejder;
     private LocalDate startDato;
     private LocalDate slutDato;
     private double mængde;
     private double restMængde;
     private double alkoholprocent;
     private String rygemateriale;
-    private String medarbejder;
     private String kommentar;
     private static int newMake = 0;
     Boolean røget;
-    private ArrayList<Transaktion> transaktioner;
+    private ArrayList<DestillatAndel> destillatAndele;
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
         this.startDato = startDato;
@@ -28,22 +27,12 @@ public class Destillat {
         this.newMake = ++newMake;
     }
 
-    public void addFad(Fad fad) {
-        if (!fade.contains(fad)) {
-            fade.add(fad);
-        }
-    }
-
     public void setRygemateriale(String rygemateriale) {
         this.rygemateriale = rygemateriale;
     }
 
     public void setKommentar(String kommentar) {
         this.kommentar = kommentar;
-    }
-
-    public ArrayList<Fad> getFade() {
-        return fade;
     }
 
     public LocalDate getStartDato() {
@@ -56,10 +45,6 @@ public class Destillat {
 
     public double getMængde() {
         return mængde;
-    }
-
-    public double getRestMængde() {
-        return restMængde;
     }
 
     public double getAlkoholprocent() {
@@ -82,7 +67,6 @@ public class Destillat {
     public String toString() {
         return "Destillat{" +
                 "New make nummerr: " + newMake +
-                "fade=" + fade +
                 ", maltbatch=" + maltbatch +
                 ", startDato=" + startDato +
                 ", slutDato=" + slutDato +
