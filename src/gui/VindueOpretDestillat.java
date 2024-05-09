@@ -4,11 +4,14 @@ import application.controller.Controller;
 import application.model.Destillat;
 import application.model.Fad;
 import application.model.Maltbatch;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -16,10 +19,14 @@ import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.util.converter.DoubleStringConverter;
+import javafx.util.converter.IntegerStringConverter;
+import javafx.util.converter.NumberStringConverter;
 import storage.Storage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.UnaryOperator;
 
 public class VindueOpretDestillat extends Stage {
     DatePicker dpStartDato = new DatePicker();
@@ -30,6 +37,7 @@ public class VindueOpretDestillat extends Stage {
     TextField txtRøget = new TextField();
     TextField txtInitialer = new TextField();
     TextArea txaKommentar = new TextArea();
+    private ObjectProperty<Double> valueProperty = new SimpleObjectProperty<>();
 
     public VindueOpretDestillat(String title) {
         // visuelle stil
@@ -95,9 +103,17 @@ public class VindueOpretDestillat extends Stage {
 
         gridPaneCenter.add(cmbMaltbatch, 1, 2);
         cmbMaltbatch.getItems().setAll(Storage.getMaltbatches());
+        //TextFormatter
+
+
+
+        TextFormatter<Double> textFormatter = new TextFormatter(new PositiveDoubleStringConverter(), 0, new PositiveDoubleFilter());
+        textFormatter.valueProperty().bindBidirectional(valueProperty);
 
         //@Todo: Skal kun tage tal s. 149
         gridPaneCenter.add(txtMængde, 1, 3);
+        txtMængde.setTextFormatter(textFormatter);
+
         //@Todo: Skal kun tage tal, ASCII < 48 & 57 <
         gridPaneCenter.add(txtProcent, 1, 4);
         //@Todo: Skal have en checkbox før den åbner
@@ -122,6 +138,7 @@ public class VindueOpretDestillat extends Stage {
         gridPaneCenter.add(btnOpret, 1, labelListe.size() + 2);
     }
 
+
     private void opretEtDestillat() {
         Alert alert;
         Boolean errorOccured = false;
@@ -133,16 +150,20 @@ public class VindueOpretDestillat extends Stage {
         }
 
         //Færdiggør fejlmeddelelser
-        String oprindelsesLandText = txtOprindelsesLand.getText();
-        if (oprindelsesLandText.isEmpty() && !errorOccured) {
-            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge et oprindelsesland");
+        if (txtProcent.getText().isEmpty() && !errorOccured) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste procent");
             alert.showAndWait();
             errorOccured = true;
         }
 
-        String fadtypeText = txtFadtype.getText();
-        if (fadtypeText.isEmpty() && !errorOccured) {
-            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en fadtype");
+        if (txtInitialer.getText().isEmpty() && !errorOccured) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste dine initialer");
+            alert.showAndWait();
+            errorOccured = true;
+        }
+
+        if (!cmbMaltbatch.hasProperties() && !errorOccured) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge maltbatch");
             alert.showAndWait();
             errorOccured = true;
         }
@@ -152,10 +173,8 @@ public class VindueOpretDestillat extends Stage {
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Destillat oprettet");
             //obs hent fra storage?
-            if(cmbMaltbatch != null) {
-                Maltbatch maltbatch = (Maltbatch) cmbMaltbatch.getSelectionModel().getSelectedItem();
-                Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
-            }
+            Maltbatch maltbatch = (Maltbatch) cmbMaltbatch.getSelectionModel().getSelectedItem();
+            Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
             if (txtRøget != null) {
                 Controller.setRygemateriale(destillat, txtRøget.getText());
             }
@@ -175,4 +194,34 @@ public class VindueOpretDestillat extends Stage {
     private void initContent(BorderPane gridpane) {
 
     }
-}
+
+    public class PositiveDoubleStringConverter extends DoubleStringConverter {
+        @Override
+        public Double fromString(String value) {
+            double result = super.fromString(value);
+            if (result < 0) {
+                throw new RuntimeException("Negative number");
+            }
+            return result;
+        }
+
+        @Override
+        public String toString(Double value) {
+            if (value < 0) {
+                return "0";
+            }
+            return super.toString(value);
+        }
+    }
+
+        public class PositiveDoubleFilter implements UnaryOperator<TextFormatter.Change> {
+            @Override
+            public TextFormatter.Change apply(TextFormatter.Change change) {
+                if (change.getControlNewText().matches("[0-9]*")) {
+                    return change;
+                }
+                return null;
+            }
+        }
+    }
+
