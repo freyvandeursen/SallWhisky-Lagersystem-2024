@@ -3,7 +3,6 @@ package application.controller;
 import application.model.Destillat;
 import application.model.Fad;
 import application.model.Maltbatch;
-import application.model.Transaktion;
 import storage.Storage;
 
 import java.time.LocalDate;
@@ -22,7 +21,7 @@ public class Controller {
         return fad;
     }
 
-    public static Maltbatch opret(String kornsort, String mark, int batchNummer) {
+    public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
         Maltbatch maltbatch = new Maltbatch(kornsort, mark, batchNummer);
         Storage.addMaltbatch(maltbatch);
         return maltbatch;
@@ -34,6 +33,10 @@ public class Controller {
 
     public static void setKommentar(Destillat destillat, String kommentar) {
         destillat.setKommentar(kommentar);
+    }
+
+    public static void setMaltbatchPaaDestillat(Destillat destillat, Maltbatch maltbatch) {
+        destillat.setMaltbatch(maltbatch);
     }
 
 
