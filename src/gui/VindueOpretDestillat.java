@@ -24,16 +24,16 @@ import java.util.ArrayList;
 import java.util.function.UnaryOperator;
 
 public class VindueOpretDestillat extends Stage {
-    DatePicker dpStartDato = new DatePicker();
-    DatePicker dpSlutDato = new DatePicker();
-    ComboBox cmbMaltbatch = new ComboBox();
-    TextField txtMængde = new TextField();
-    TextField txtProcent = new TextField();
-    CheckBox cbRøget = new CheckBox("Røget");
-    TextField txtRøget = new TextField();
-    TextField txtInitialer = new TextField();
-    TextArea txaKommentar = new TextArea();
-    ComboBox cmbMedarbejder = new ComboBox();
+    private DatePicker dpStartDato = new DatePicker();
+    private DatePicker dpSlutDato = new DatePicker();
+    private ComboBox<Maltbatch> cmbMaltbatch = new ComboBox();
+    private TextField txtMængde = new TextField();
+    private TextField txtProcent = new TextField();
+    private CheckBox cbRøget = new CheckBox("Røget");
+    private TextField txtRøget = new TextField();
+    private TextField txtInitialer = new TextField();
+    private TextArea txaKommentar = new TextArea();
+    private ComboBox<Medarbejder> cmbMedarbejder = new ComboBox();
     private ObjectProperty<Double> valuePropertyMængde = new SimpleObjectProperty<Double>();
     private ObjectProperty<Double> valuePropertyProcent = new SimpleObjectProperty<Double>();
 
@@ -231,11 +231,11 @@ public class VindueOpretDestillat extends Stage {
         }
 
         if (!errorOccured) {
-            Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), (Medarbejder) cmbMedarbejder.getSelectionModel().getSelectedItem());
+            Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), cmbMedarbejder.getSelectionModel().getSelectedItem());
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Destillat oprettet");
             //obs hent fra storage?
-            Maltbatch maltbatch = (Maltbatch) cmbMaltbatch.getSelectionModel().getSelectedItem();
+            Maltbatch maltbatch = cmbMaltbatch.getSelectionModel().getSelectedItem();
             Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
             if (txtRøget != null) {
                 Controller.setRygemateriale(destillat, txtRøget.getText());

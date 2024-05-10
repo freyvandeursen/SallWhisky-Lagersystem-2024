@@ -7,22 +7,22 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 public class VindueOpretFad extends Stage {
+    private final TextField txtLevenrandør = new TextField();
+    private final TextField txtOprindelsesLand = new TextField();
+    private final TextField txtFadtype = new TextField();
+    private final ComboBox<Double> cbSizes = new ComboBox<>();
+
     public VindueOpretFad() {
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
-        this.setMinHeight(100);
-        this.setMinWidth(100);
         this.setResizable(false);
-        boolean gridlines = false;
 
         this.setTitle("Opret Fad");
         BorderPane borderPane = new BorderPane();
@@ -31,11 +31,6 @@ public class VindueOpretFad extends Stage {
         Scene scene = new Scene(borderPane);
         this.setScene(scene);
     }
-
-    private final TextField txtLevenrandør = new TextField();
-    private final TextField txtOprindelsesLand = new TextField();
-    private final TextField txtFadtype = new TextField();
-    private final ComboBox<Double> cbSizes = new ComboBox<>();
 
     private void initContent(BorderPane borderPane) {
         Label lblTitel = new Label("Registrer Fad");
@@ -64,8 +59,12 @@ public class VindueOpretFad extends Stage {
         Button btnOpretFad = new Button("Registrer fad");
         btnOpretFad.setOnAction(event -> opretFad());
         Button btnAnuller = new Button("Anuller");
+        btnAnuller.setOnAction(event -> close());
 
         GridPane bottom = new GridPane();
+        ColumnConstraints columnConstraints = new ColumnConstraints();
+        columnConstraints.setHgrow(Priority.ALWAYS);
+        bottom.getColumnConstraints().add(columnConstraints);
         borderPane.setBottom(bottom);
         bottom.setPadding(new Insets(10, 0, 5, 0));
         bottom.add(btnAnuller, 0, 0);
