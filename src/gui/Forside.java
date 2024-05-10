@@ -1,11 +1,17 @@
 package gui;
 
+import application.controller.Controller;
+import application.model.Fad;
+import gui.util.GuiUtil;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import javafx.scene.layout.GridPane;
+import storage.Storage;
 
 public class Forside extends Application {
 
@@ -13,28 +19,49 @@ public class Forside extends Application {
     public void start(Stage stage) throws Exception {
         stage.setTitle("DRS");
         GridPane pane = new GridPane();
-        this.initContent(pane);
+        initContent(pane);
         Scene scene = new Scene(pane);
         stage.setScene(scene);
         stage.show();
     }
+
+    private final ListView<Fad> fadListView = new ListView<>();
 
     private void initContent(GridPane gridpane) {
         gridpane.setGridLinesVisible(true);
         gridpane.setPadding(new Insets(20));
         gridpane.setHgap(10);
         gridpane.setVgap(10);
-        //______________________________________________
-        // Knapper
+
+
+
         Button btnOpretdestilat = new Button("Registrer destilat");
         gridpane.add(btnOpretdestilat,0,0);
-        btnOpretdestilat.setOnAction(event -> this.openVindueOpretDestillat());
+        btnOpretdestilat.setOnAction(event -> openVindueOpretDestillat());
 
         Button btnOpretFad = new Button("Registrer fad");
         gridpane.add(btnOpretFad,1,0);
-        btnOpretFad.setOnAction(event -> this.openVindueOpretFad());
+        btnOpretFad.setOnAction(event -> openVindueOpretFad());
 
+        fadListView.getItems().setAll(Storage.getFade());
+        gridpane.add(fadListView, 0, 1, 2, 4);
+
+        Button btnOpretPåfyldning = new Button("Registrer påfyldning");
+        btnOpretPåfyldning.setOnAction(event -> openVindueOpretPåfyldning());
+        gridpane.add(btnOpretPåfyldning,0, 6);
         //________________________________________________
+    }
+
+    private void openVindueOpretPåfyldning() {
+        Fad fad = GuiUtil.getSelectedItem(fadListView);
+
+        if (fad != null) {
+            gui.VindueOpretPåfyldning vindueOpretPåfyldning = new gui.VindueOpretPåfyldning(fad);
+            vindueOpretPåfyldning.showAndWait();
+        } else {
+            Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge et fad");
+            alert.showAndWait();
+        }
     }
 
     private void openVindueOpretFad() {
@@ -43,7 +70,7 @@ public class Forside extends Application {
     }
 
     private void openVindueOpretDestillat() {
-        VindueOpretDestillat åbenOpretDestillat = new VindueOpretDestillat("Opret destilat");
+        VindueOpretDestillat åbenOpretDestillat = new VindueOpretDestillat("Registrer destilat");
         åbenOpretDestillat.showAndWait();
     }
 }

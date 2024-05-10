@@ -37,8 +37,5 @@ public class App {
         Controller.opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
         Controller.opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
         Controller.opretFad("Tony Soprano", "Italien", "Bourbon", 30);
-
-
-
     }
 }
