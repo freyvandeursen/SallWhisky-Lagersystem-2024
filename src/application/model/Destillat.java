@@ -7,7 +7,7 @@ import java.util.Locale;
 
 public class Destillat {
     private Maltbatch maltbatch;
-    private String medarbejder;
+    private Medarbejder medarbejder;
     private LocalDate startDato;
     private LocalDate slutDato;
     private double mængde;
@@ -18,7 +18,7 @@ public class Destillat {
     private static int newMake = 0;
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
 
-    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
+    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder) {
         this.startDato = startDato;
         this.slutDato = slutDato;
         this.mængde = mængde;
@@ -79,7 +79,7 @@ public class Destillat {
         return rygemateriale;
     }
 
-    public String getMedarbejder() {
+    public Medarbejder getMedarbejder() {
         return medarbejder;
     }
 
@@ -97,7 +97,7 @@ public class Destillat {
                 ", mængde=" + mængde +
                 ", alkoholprocent=" + alkoholprocent +
                 ", rygemateriale='" + rygemateriale + '\'' +
-                ", medarbejder='" + medarbejder + '\'' +
+                ", medarbejder='" + medarbejder.toString() + '\'' +
                 ", kommentar='" + kommentar + '\'';
     }
 }

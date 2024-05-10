@@ -9,6 +9,11 @@ public class Medarbejder {
     private final List<Destillat> destillater = new ArrayList<>();
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
 
+    @Override
+    public String toString() {
+        return navn;
+    }
+
     public Medarbejder(String navn) {
         this.navn = navn;
         this.id = ++id;

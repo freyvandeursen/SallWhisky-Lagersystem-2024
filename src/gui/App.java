@@ -14,9 +14,13 @@ public class App {
     }
 
     private static void initStorage() {
-        Destillat destillat1 = Controller.opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79,"jørgen");
-        Destillat destillat2 = Controller.opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, "jørgen");
-        Destillat destillat3 = Controller.opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, "hans");
+        Medarbejder med1 = Controller.opretMedarbejder("Snyder");
+        Medarbejder med2 = Controller.opretMedarbejder("Snæver");
+        Medarbejder med3 = Controller.opretMedarbejder("Sniper");
+
+        Destillat destillat1 = Controller.opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79,med1);
+        Destillat destillat2 = Controller.opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, med2);
+        Destillat destillat3 = Controller.opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3);
 
         Maltbatch mb1 = Controller.opretMaltbatch("Byg", "Lars mark no.2", 1);
         Maltbatch mb2 = Controller.opretMaltbatch("Byg", "Lars mark no.2", 5);
@@ -33,6 +37,7 @@ public class App {
         Controller.opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
         Controller.opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
         Controller.opretFad("Tony Soprano", "Italien", "Bourbon", 30);
+
 
 
     }

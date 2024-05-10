@@ -10,14 +10,7 @@ import java.time.LocalDate;
 
 public class Controller {
 
-//    public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder, Maltbatch maltbatch) {
-//        Destillat destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder, maltbatch);
-//        Storage.addDestillat(destillat);
-//        return destillat;
-//    }
-
-
-    public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
+    public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder) {
         Destillat destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder);
         Storage.addDestillat(destillat);
         return destillat;
@@ -33,6 +26,12 @@ public class Controller {
         Maltbatch maltbatch = new Maltbatch(kornsort, mark);
         Storage.addMaltbatch(maltbatch);
         return maltbatch;
+    }
+
+    public static Medarbejder opretMedarbejder(String navn) {
+        Medarbejder medarbejder = new Medarbejder(navn);
+        Storage.addMedarbejder(medarbejder);
+        return medarbejder;
     }
 
     public static void setRygemateriale(Destillat destillat, String rygemateriale) {
