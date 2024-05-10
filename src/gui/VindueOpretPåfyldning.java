@@ -12,6 +12,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -32,8 +33,8 @@ public class VindueOpretPåfyldning extends Stage {
     public VindueOpretPåfyldning(Fad fad) {
         this.fad = fad;
         initStage();
-        int prefWidth = 470, prefHeight = 500;
-        BorderPane borderPane = createMainLayout(470, 500);
+        int prefWidth = 470, prefHeight = 470;
+        BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
         borderPane.setPrefSize(prefWidth, prefHeight);
         Scene scene = new Scene(borderPane, prefWidth, prefHeight);
         this.setScene(scene);
@@ -51,6 +52,7 @@ public class VindueOpretPåfyldning extends Stage {
         borderPane.setPadding(new Insets(20));
         borderPane.setTop(createTopLayout(prefWidth));
         borderPane.setCenter(createCenterLayout(prefWidth));
+        borderPane.setBottom(createBottomLayout(prefWidth));
         return borderPane;
     }
 
@@ -78,11 +80,9 @@ public class VindueOpretPåfyldning extends Stage {
         centerPane.setVgap(5);
         centerPane.setHgap(20);
         centerPane.setPadding(new Insets(15, 0, 0, 0));
-        centerPane.setGridLinesVisible(true);
         int width = 170;
 
         GridPane transferContainer = new GridPane();
-        transferContainer.setGridLinesVisible(true);
         transferContainer.setPrefSize(60, 200);
 
         RowConstraints row1 = new RowConstraints();
@@ -109,7 +109,7 @@ public class VindueOpretPåfyldning extends Stage {
 
         HBox mængdeBox = new HBox(5, txtMængde, lbltransferAmount);
 
-        transferContainer.add(mængdeBox,0,0);
+        transferContainer.add(mængdeBox, 0, 0);
         transferContainer.add(transferButtons, 0, 1);
 
         destillatListView.setPrefSize(width, 200);
@@ -129,14 +129,49 @@ public class VindueOpretPåfyldning extends Stage {
         lbldestillatTilbage.setAlignment(Pos.BOTTOM_RIGHT);
         HBox box1 = new HBox(5, txtDestillatTilbage, lbldestillatTilbage);
 
-        centerPane.add(box1,0,2);
+        centerPane.add(box1, 0, 2);
 
         txtFadPladsTilbage.setPrefWidth(50);
         Label lblPladsTilbage = new Label("l. tilbage på fad");
         lblPladsTilbage.setPadding(new Insets(10, 0, 0, 0));
         lblPladsTilbage.setAlignment(Pos.BOTTOM_RIGHT);
         HBox box2 = new HBox(5, txtFadPladsTilbage, lblPladsTilbage);
-        centerPane.add(box2,2,2);
+        centerPane.add(box2, 2, 2);
         return centerPane;
+    }
+
+    private GridPane createBottomLayout(int prefWidth) {
+        GridPane bottomPane = new GridPane();
+        bottomPane.setPadding(new Insets(0, 0, 0, 0));
+        txaKommentar.setMaxWidth(170);
+        VBox vLeft = new VBox(5, new Label("Kommentar"), txaKommentar);
+        vLeft.setPrefSize(170,100);
+        bottomPane.add(vLeft, 0,0);
+
+        GridPane leftContainer = new GridPane();
+        leftContainer.setPrefSize(170, 100);
+        Button btnAfslutPåfyldning = new Button("Afslut påfyldning");
+        btnAfslutPåfyldning.setPrefWidth(110);
+        medarbejderComboBox.setPrefWidth(110);
+        VBox vRight = new VBox(5, new Label("Medarbejdere"), medarbejderComboBox);
+        vRight.setPrefHeight(100);
+        leftContainer.add(vRight, 0,0);
+        leftContainer.add(btnAfslutPåfyldning, 0, 1);
+
+        RowConstraints row1 = new RowConstraints();
+        row1.setValignment(VPos.TOP);
+        RowConstraints row2 = new RowConstraints();
+        row2.setVgrow(Priority.ALWAYS);
+        leftContainer.getRowConstraints().addAll(row1, row2);
+
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setHgrow(Priority.ALWAYS);
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setHalignment(HPos.RIGHT);
+
+        bottomPane.getColumnConstraints().addAll(col1, col2);
+
+        bottomPane.add(leftContainer, 1, 0);
+        return bottomPane;
     }
 }
