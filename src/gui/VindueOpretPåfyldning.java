@@ -17,7 +17,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-
 public class VindueOpretPåfyldning extends Stage {
     private Fad fad;
     private final Label lblFadnr = new Label();
@@ -76,7 +75,7 @@ public class VindueOpretPåfyldning extends Stage {
     private GridPane createCenterLayout(int prefWidth) {
         GridPane centerPane = new GridPane();
         centerPane.setPrefWidth(prefWidth);
-        centerPane.setVgap(20);
+        centerPane.setVgap(5);
         centerPane.setHgap(20);
         centerPane.setPadding(new Insets(15, 0, 0, 0));
         centerPane.setGridLinesVisible(true);
@@ -86,11 +85,11 @@ public class VindueOpretPåfyldning extends Stage {
         transferContainer.setGridLinesVisible(true);
         transferContainer.setPrefSize(60, 200);
 
-//        RowConstraints row1 = new RowConstraints();
-//        row1.setValignment(VPos.TOP);
-//        RowConstraints row2 = new RowConstraints();
-//        row2.setValignment(VPos.BOTTOM);
-//        transferContainer.getRowConstraints().addAll(row1, row2);
+        RowConstraints row1 = new RowConstraints();
+        row1.setValignment(VPos.TOP);
+        RowConstraints row2 = new RowConstraints();
+        row2.setVgrow(Priority.ALWAYS);
+        transferContainer.getRowConstraints().addAll(row1, row2);
 
         Button btnTransfer = new Button("->>");
         btnTransfer.setPrefWidth(60);
@@ -108,8 +107,7 @@ public class VindueOpretPåfyldning extends Stage {
         lbltransferAmount.setPadding(new Insets(10, 0, 0, 0));
         lbltransferAmount.setAlignment(Pos.BOTTOM_RIGHT);
 
-        HBox mængdeBox = new HBox(txtMængde, lbltransferAmount);
-        mængdeBox.setSpacing(2);
+        HBox mængdeBox = new HBox(5, txtMængde, lbltransferAmount);
 
         transferContainer.add(mængdeBox,0,0);
         transferContainer.add(transferButtons, 0, 1);
@@ -117,9 +115,28 @@ public class VindueOpretPåfyldning extends Stage {
         destillatListView.setPrefSize(width, 200);
         destillatAndelListView.setPrefSize(width, 200);
 
-        centerPane.add(destillatListView, 0, 0);
-        centerPane.add(transferContainer, 1, 0);
-        centerPane.add(destillatAndelListView, 2, 0);
+        centerPane.add(new Label("Destillater"), 0, 0);
+        centerPane.add(destillatListView, 0, 1);
+
+        centerPane.add(transferContainer, 1, 1);
+
+        centerPane.add(new Label("Påfyldninger"), 2, 0);
+        centerPane.add(destillatAndelListView, 2, 1);
+
+        txtDestillatTilbage.setPrefWidth(50);
+        Label lbldestillatTilbage = new Label("l. tilbage");
+        lbldestillatTilbage.setPadding(new Insets(10, 0, 0, 0));
+        lbldestillatTilbage.setAlignment(Pos.BOTTOM_RIGHT);
+        HBox box1 = new HBox(5, txtDestillatTilbage, lbldestillatTilbage);
+
+        centerPane.add(box1,0,2);
+
+        txtFadPladsTilbage.setPrefWidth(50);
+        Label lblPladsTilbage = new Label("l. tilbage på fad");
+        lblPladsTilbage.setPadding(new Insets(10, 0, 0, 0));
+        lblPladsTilbage.setAlignment(Pos.BOTTOM_RIGHT);
+        HBox box2 = new HBox(5, txtFadPladsTilbage, lblPladsTilbage);
+        centerPane.add(box2,2,2);
         return centerPane;
     }
 }
