@@ -3,18 +3,18 @@ package application.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 public class Fad {
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
-    private static int fadnr = 0;
+    private static int fadnrCounter = 0;
+    private int fadnr;
     private String leverandør;
     private String oprindelsesland;
     private String fadtype;
     private double størrelse;
 
     public Fad(String leverandør, String oprindelsesland, String fadtype, double størrelse) {
-        this.fadnr = ++fadnr;
+        this.fadnr = ++fadnrCounter;
         this.leverandør = leverandør;
         this.oprindelsesland = oprindelsesland;
         this.fadtype = fadtype;
@@ -52,11 +52,15 @@ public class Fad {
         }
     }
 
-    public void tilføjKommentarTilPåfyldning(String kommentar) {
+    public void tilføjKommentarTilPåfyldning(String kommentar, Medarbejder medarbejder) {
         Påfyldning påfyldning = dagensPåfyldning();
         if (påfyldning != null) {
-            påfyldning.tilføjKommentar(kommentar);
+            påfyldning.tilføjKommentar(kommentar, medarbejder);
         }
+    }
+
+    public void fjernDestillatAndelFraPåfyldning(DestillatAndel destillatAndel) {
+        dagensPåfyldning().removeDestillatAndel(destillatAndel);
     }
 
     public boolean erLedig() {
@@ -82,6 +86,7 @@ public class Fad {
     public double getStørrelse() {
         return størrelse;
     }
+
 
 
 }

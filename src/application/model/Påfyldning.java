@@ -2,7 +2,10 @@ package application.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Påfyldning {
@@ -24,6 +27,16 @@ public class Påfyldning {
         }
     }
 
+    public void removeDestillatAndel(DestillatAndel destillatAndel) {
+        Iterator<DestillatAndel> iterator = destillatAndele.iterator();
+        while (iterator.hasNext()) {
+            DestillatAndel andel = iterator.next();
+            if (andel.equals(destillatAndel)) {
+                iterator.remove();
+            }
+        }
+    }
+
     public double mængdePåfyldt() {
         double mængdePåfyldt = 0;
         for (DestillatAndel destillatAndel : destillatAndele) {
@@ -32,8 +45,16 @@ public class Påfyldning {
         return mængdePåfyldt;
     }
 
-    public void tilføjKommentar(String kommentar) {
-        this.kommentar = LocalTime.now() + "\n" +  this.kommentar + kommentar + "\n";
+    public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+        this.kommentar = this.kommentar  + "\n" +
+                "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
+                " Påfylder: " + medarbejder.getNavn() + "\n" +
+                kommentar + "\n";
+    }
+
+    public List<DestillatAndel> getDestillatAndele() {
+        return new ArrayList<>(destillatAndele);
     }
 
     public LocalDate getDato() {

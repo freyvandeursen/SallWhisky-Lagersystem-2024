@@ -15,4 +15,8 @@ public class DestillatAndel {
     public double getMængde() {
         return mængde;
     }
+
+    public Destillat getDestillat() {
+        return destillat;
+    }
 }

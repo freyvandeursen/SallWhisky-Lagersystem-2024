@@ -3,12 +3,13 @@ package application.model;
 public class Maltbatch {
     private String kornsort;
     private String mark;
-    private static int batchNummer = 0;
+    private int batchNummer;
+    private static int batchNummerCounter = 0;
 
     public Maltbatch(String kornsort, String mark) {
         this.kornsort = kornsort;
         this.mark = mark;
-        this.batchNummer = ++batchNummer;
+        this.batchNummer = ++batchNummerCounter;
     }
 
     public String getKornsort() {

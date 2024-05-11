@@ -30,13 +30,23 @@ public class Controller {
     }
 
     public static Påfyldning opretPåfyldning(Fad fad, Destillat destillat, Medarbejder medarbejder, double mængde) {
-        Påfyldning påfyldning = fad.opretPåfyldning(medarbejder);
+        if (mængde > fad.pladsTilbage()) {
+            throw new IllegalArgumentException("Der er ikke plads til den mængde på fadet");
+        }
+        Påfyldning påfyldning = fad.dagensPåfyldning();
+        if (påfyldning == null) {
+           påfyldning = fad.opretPåfyldning(medarbejder);
+        }
         destillat.opretDestillatAndel(mængde, påfyldning);
         return påfyldning;
     }
 
-    public static void afslutPåfyldning(String kommentar, Fad fad) {
-        fad.tilføjKommentarTilPåfyldning(kommentar);
+    public static void fjernDestillatAndelFraPåfyldning(Fad fad, DestillatAndel destillatAndel) {
+        fad.fjernDestillatAndelFraPåfyldning(destillatAndel);
+    }
+
+    public static void afslutPåfyldning(String kommentar, Medarbejder medarbejder, Fad fad) {
+        fad.tilføjKommentarTilPåfyldning(kommentar, medarbejder);
     }
 
     public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
@@ -60,7 +70,7 @@ public class Controller {
         Maltbatch mb2 = opretMaltbatch("Byg", "Lars mark no.2", 5);
         Maltbatch mb3 = opretMaltbatch("Strå", "Lars mark no.5", 2);
 
-        Destillat destillat1 = opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79,med1, mb1);
+        Destillat destillat1 = opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79, med1, mb1);
         Destillat destillat2 = opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, med2, mb2);
         Destillat destillat3 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3, mb3);
 
@@ -92,8 +102,20 @@ public class Controller {
         return ikkeFyldteFade;
     }
 
-    public static List<Destillat> getDestillater() {return Storage.getDestillater();}
-    public static List<Fad> getFade() {return Storage.getFade();}
-    public static List<Medarbejder> getMedarbejdere() {return Storage.getMedarbejdere();}
-    public static List<Maltbatch> getMaltbatches() {return Storage.getMaltbatches();}
+    public static List<Destillat> getDestillater() {
+        return Storage.getDestillater();
+    }
+
+    public static List<Fad> getFade() {
+        return Storage.getFade();
+    }
+
+    public static List<Medarbejder> getMedarbejdere() {
+        return Storage.getMedarbejdere();
+    }
+
+    public static List<Maltbatch> getMaltbatches() {
+        return Storage.getMaltbatches();
+    }
+
 }

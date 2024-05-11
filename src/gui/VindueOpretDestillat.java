@@ -153,7 +153,6 @@ public class VindueOpretDestillat extends Stage {
         hBox.setPadding(new Insets(20, 0, 0, 0));
         pane.add(hBox, 0, 14, 2, 1);
 
-
         Button btnAnnuller = new Button("Annuller");
         Button btnOpret = new Button("Opret");
 
@@ -248,10 +247,6 @@ public class VindueOpretDestillat extends Stage {
             close();
         }
 
-
-    }
-
-    private void initContent(BorderPane gridpane) {
 
     }
 

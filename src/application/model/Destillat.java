@@ -15,7 +15,8 @@ public class Destillat {
     private double alkoholprocent;
     private String rygemateriale;
     private String kommentar;
-    private static int newMake = 0;
+    private int newMake;
+    private static int newMakeCounter = 0;
 
     public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder, Maltbatch maltbatch) {
         this.startDato = startDato;
@@ -25,7 +26,7 @@ public class Destillat {
         this.medarbejder = medarbejder;
         medarbejder.addDestillat(this);
         this.maltbatch = maltbatch;
-        this.newMake = ++newMake;
+        this.newMake = ++newMakeCounter;
     }
 
     public DestillatAndel opretDestillatAndel(double mængde, Påfyldning påfyldning) {
@@ -44,7 +45,7 @@ public class Destillat {
     }
 
     public String getNewMake() {
-        return rygemateriale != null ? this.newMake + "P" : this.newMake + "";
+        return rygemateriale != null ? "New make " + this.newMake + "P" : "New make " + this.newMake + "";
     }
 
     public boolean erFordelt() {
@@ -89,16 +90,7 @@ public class Destillat {
 
     @Override
     public String toString() {
-        return "Destillat{" +
-                "New make nummerr: " + newMake +
-                ", maltbatch=" + maltbatch +
-                ", startDato=" + startDato +
-                ", slutDato=" + slutDato +
-                ", mængde=" + mængde +
-                ", alkoholprocent=" + alkoholprocent +
-                ", rygemateriale='" + rygemateriale + '\'' +
-                ", medarbejder='" + medarbejder.toString() + '\'' +
-                ", kommentar='" + kommentar + '\'';
+        return getNewMake();
     }
 
 

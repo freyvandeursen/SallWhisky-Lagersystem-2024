@@ -2,10 +2,11 @@ package application.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Medarbejder {
     private String navn;
-    private static int id = 0;
+    private UUID id;
     private final List<Destillat> destillater = new ArrayList<>();
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
 
@@ -16,7 +17,7 @@ public class Medarbejder {
 
     public Medarbejder(String navn) {
         this.navn = navn;
-        this.id = ++id;
+        this.id = UUID.randomUUID();
     }
 
     public void addPåfyldning(Påfyldning påfyldning) {
@@ -29,5 +30,9 @@ public class Medarbejder {
         if (!destillater.contains(destillat)) {
             destillater.add(destillat);
         }
+    }
+
+    public String getNavn() {
+        return navn;
     }
 }
