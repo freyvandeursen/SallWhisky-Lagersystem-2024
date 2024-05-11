@@ -2,7 +2,6 @@ package gui;
 
 import application.controller.Controller;
 import application.model.*;
-import gui.util.GuiUtil;
 import gui.util.NumericTextField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -202,7 +201,7 @@ public class VindueOpretPåfyldning extends Stage {
     private void fortrydDestillatOverførsel() {
         DestillatAndel destillatAndel = destillatAndelListView.getSelectionModel().getSelectedItem();
         if (destillatAndel != null) {
-            Controller.fjernDestillatAndelFraPåfyldning(fad, destillatAndel);
+            Controller.fjernDestillatAndel(fad, destillatAndel);
             updateFields(destillatAndel.getDestillat());
         } else {
             Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en påfyldning der skal fjernes");

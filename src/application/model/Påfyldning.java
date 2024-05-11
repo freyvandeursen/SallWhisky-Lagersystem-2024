@@ -28,12 +28,8 @@ public class Påfyldning {
     }
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
-        Iterator<DestillatAndel> iterator = destillatAndele.iterator();
-        while (iterator.hasNext()) {
-            DestillatAndel andel = iterator.next();
-            if (andel.equals(destillatAndel)) {
-                iterator.remove();
-            }
+        if (destillatAndele.contains(destillatAndel)) {
+            destillatAndele.remove(destillatAndel);
         }
     }
 

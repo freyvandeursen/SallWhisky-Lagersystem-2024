@@ -3,7 +3,6 @@ package application.model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class Destillat {
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
@@ -34,6 +33,12 @@ public class Destillat {
         destillatAndele.add(destillatAndel);
         påfyldning.addDestillatAndel(destillatAndel);
         return destillatAndel;
+    }
+
+    public void removeDestillatAndel(DestillatAndel destillatAndel) {
+        if (destillatAndele.contains(destillatAndel)) {
+            destillatAndele.remove(destillatAndel);
+        }
     }
 
     public double mængdeTilbage() {
@@ -92,6 +97,7 @@ public class Destillat {
     public String toString() {
         return getNewMake();
     }
+
 
 
 }

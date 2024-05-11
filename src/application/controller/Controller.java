@@ -41,8 +41,10 @@ public class Controller {
         return påfyldning;
     }
 
-    public static void fjernDestillatAndelFraPåfyldning(Fad fad, DestillatAndel destillatAndel) {
+    public static void fjernDestillatAndel(Fad fad, DestillatAndel destillatAndel) {
         fad.fjernDestillatAndelFraPåfyldning(destillatAndel);
+        Destillat destillat = destillatAndel.getDestillat();
+        destillat.removeDestillatAndel(destillatAndel);
     }
 
     public static void afslutPåfyldning(String kommentar, Medarbejder medarbejder, Fad fad) {
