@@ -4,6 +4,7 @@ import application.controller.Controller;
 import application.model.Destillat;
 import application.model.Maltbatch;
 import application.model.Medarbejder;
+import gui.util.GuiUtil;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.geometry.Insets;
@@ -231,12 +232,10 @@ public class VindueOpretDestillat extends Stage {
         }
 
         if (!errorOccured) {
-            Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), cmbMedarbejder.getSelectionModel().getSelectedItem());
+            Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), cmbMedarbejder.getSelectionModel().getSelectedItem(), cmbMaltbatch.getSelectionModel().getSelectedItem());
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Destillat oprettet");
-            //obs hent fra storage?
-            Maltbatch maltbatch = cmbMaltbatch.getSelectionModel().getSelectedItem();
-            Controller.setMaltbatchPaaDestillat(destillat, maltbatch);
+
             if (txtRøget != null) {
                 Controller.setRygemateriale(destillat, txtRøget.getText());
             }

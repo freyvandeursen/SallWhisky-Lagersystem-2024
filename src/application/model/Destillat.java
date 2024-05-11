@@ -6,24 +6,24 @@ import java.util.List;
 import java.util.Locale;
 
 public class Destillat {
-    private Maltbatch maltbatch;
+    private final List<DestillatAndel> destillatAndele = new ArrayList<>();
     private Medarbejder medarbejder;
+    private Maltbatch maltbatch;
     private LocalDate startDato;
     private LocalDate slutDato;
     private double mængde;
-    private double restMængde;
     private double alkoholprocent;
     private String rygemateriale;
     private String kommentar;
     private static int newMake = 0;
-    private final List<DestillatAndel> destillatAndele = new ArrayList<>();
 
-    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder) {
+    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder, Maltbatch maltbatch) {
         this.startDato = startDato;
         this.slutDato = slutDato;
         this.mængde = mængde;
         this.alkoholprocent = alkoholprocent;
         this.medarbejder = medarbejder;
+        medarbejder.addDestillat(this);
         this.maltbatch = maltbatch;
         this.newMake = ++newMake;
     }
@@ -35,28 +35,24 @@ public class Destillat {
         return destillatAndel;
     }
 
-    public void setRygemateriale(String rygemateriale) {
-        this.rygemateriale = rygemateriale;
-    }
-
-    public void setKommentar(String kommentar) {
-        this.kommentar = kommentar;
-    }
-
-    public void setMaltbatch(Maltbatch maltbatch) {
-        this.maltbatch = maltbatch;
-    }
-
-    public String getNewMake() {
-        return rygemateriale != null ? this.newMake + "P" : this.newMake + "";
-    }
-
     public double mængdeTilbage() {
         double mængdeTilbage = mængde;
         for (DestillatAndel destillatAndel : destillatAndele) {
             mængdeTilbage -= destillatAndel.getMængde();
         }
         return mængdeTilbage;
+    }
+
+    public String getNewMake() {
+        return rygemateriale != null ? this.newMake + "P" : this.newMake + "";
+    }
+
+    public void setRygemateriale(String rygemateriale) {
+        this.rygemateriale = rygemateriale;
+    }
+
+    public void setKommentar(String kommentar) {
+        this.kommentar = kommentar;
     }
 
     public LocalDate getStartDato() {
