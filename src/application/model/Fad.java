@@ -60,7 +60,7 @@ public class Fad {
     }
 
     public boolean erLedig() {
-        return pladsTilbage() < 0;
+        return pladsTilbage() > 0;
     }
 
     public int getFadnr() {

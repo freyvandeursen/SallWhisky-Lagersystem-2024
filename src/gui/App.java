@@ -12,6 +12,4 @@ public class App {
         Controller.initStorage();
         Application.launch(Forside.class);
     }
-
-
 }

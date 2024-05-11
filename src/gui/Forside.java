@@ -43,7 +43,7 @@ public class Forside extends Application {
         gridpane.add(btnOpretFad,1,0);
         btnOpretFad.setOnAction(event -> openVindueOpretFad());
 
-        fadListView.getItems().setAll(Storage.getFade());
+        fadListView.getItems().setAll(Controller.ikkeFyldteFade());
         gridpane.add(fadListView, 0, 1, 2, 4);
 
         Button btnOpretPåfyldning = new Button("Registrer påfyldning");
