@@ -9,17 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Storage {
-    private static List<Destillat> destillater = new ArrayList<>();
-    private static List<Fad> fade = new ArrayList<>();
-    private static List<Maltbatch> maltbatches = new ArrayList<>();
-    private static List<Medarbejder> medarbejdere = new ArrayList<>();
-
-    public Storage() {
-        destillater = new ArrayList<Destillat>();
-        fade = new ArrayList<Fad>();
-        maltbatches = new ArrayList<>();
-        medarbejdere = new ArrayList<>();
-    }
+    private static final List<Destillat> destillater = new ArrayList<>();
+    private static final List<Fad> fade = new ArrayList<>();
+    private static final List<Maltbatch> maltbatches = new ArrayList<>();
+    private static final List<Medarbejder> medarbejdere = new ArrayList<>();
 
     public static List<Destillat> getDestillater() {
         return new ArrayList<Destillat>(destillater);

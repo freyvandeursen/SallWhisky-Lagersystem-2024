@@ -47,6 +47,10 @@ public class Destillat {
         return rygemateriale != null ? this.newMake + "P" : this.newMake + "";
     }
 
+    public boolean erFordelt() {
+        return mængdeTilbage() == 0;
+    }
+
     public void setRygemateriale(String rygemateriale) {
         this.rygemateriale = rygemateriale;
     }
@@ -96,4 +100,6 @@ public class Destillat {
                 ", medarbejder='" + medarbejder.toString() + '\'' +
                 ", kommentar='" + kommentar + '\'';
     }
+
+
 }

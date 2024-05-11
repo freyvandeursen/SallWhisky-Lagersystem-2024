@@ -54,14 +54,13 @@ public class Fad {
 
     public void tilføjKommentarTilPåfyldning(String kommentar) {
         Påfyldning påfyldning = dagensPåfyldning();
-
         if (påfyldning != null) {
             påfyldning.tilføjKommentar(kommentar);
         }
     }
 
     public boolean erLedig() {
-        return !(størrelse == pladsTilbage());
+        return pladsTilbage() < 0;
     }
 
     public int getFadnr() {
@@ -83,8 +82,6 @@ public class Fad {
     public double getStørrelse() {
         return størrelse;
     }
-
-    //@todo: Check ledige fade og kast dem tilbage som liste.
 
 
 }

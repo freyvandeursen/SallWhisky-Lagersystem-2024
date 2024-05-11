@@ -17,6 +17,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import storage.Storage;
 
 public class VindueOpretPåfyldning extends Stage {
     private Fad fad;
@@ -153,7 +154,8 @@ public class VindueOpretPåfyldning extends Stage {
         Button btnAfslutPåfyldning = new Button("Afslut påfyldning");
         btnAfslutPåfyldning.setPrefWidth(110);
         medarbejderComboBox.setPrefWidth(110);
-        VBox vRight = new VBox(5, new Label("Medarbejdere"), medarbejderComboBox);
+        medarbejderComboBox.getItems().setAll(Storage.getMedarbejdere());
+        VBox vRight = new VBox(5, new Label("Medarbejder"), medarbejderComboBox);
         vRight.setPrefHeight(100);
         leftContainer.add(vRight, 0,0);
         leftContainer.add(btnAfslutPåfyldning, 0, 1);

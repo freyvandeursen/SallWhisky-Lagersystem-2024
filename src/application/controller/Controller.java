@@ -1,16 +1,13 @@
 package application.controller;
 
-import application.model.Destillat;
-import application.model.Fad;
-import application.model.Maltbatch;
-import application.model.Medarbejder;
+import application.model.*;
 import storage.Storage;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Controller {
-
-
 
     public static Destillat opretDestillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder, Maltbatch maltbatch) {
         Destillat destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder, maltbatch);
@@ -30,6 +27,16 @@ public class Controller {
         Fad fad = new Fad(leverandør, oprindelsesland, fadtype, størrelse);
         Storage.addFad(fad);
         return fad;
+    }
+
+    public static Påfyldning opretPåfyldning(Fad fad, Destillat destillat, Medarbejder medarbejder, double mængde) {
+        Påfyldning påfyldning = fad.opretPåfyldning(medarbejder);
+        destillat.opretDestillatAndel(mængde, påfyldning);
+        return påfyldning;
+    }
+
+    public static void afslutPåfyldning(String kommentar, Fad fad) {
+        fad.tilføjKommentarTilPåfyldning(kommentar);
     }
 
     public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
@@ -65,5 +72,28 @@ public class Controller {
         opretFad("Tony Soprano", "Italien", "Bourbon", 30);
     }
 
+    public static List<Destillat> ikkeFordelteDestillater() {
+        List<Destillat> ikkeFordelteDestillater = new ArrayList<>();
+        for (Destillat destillat : Storage.getDestillater()) {
+            if (!destillat.erFordelt()) {
+                ikkeFordelteDestillater.add(destillat);
+            }
+        }
+        return ikkeFordelteDestillater;
+    }
 
+    public static List<Fad> ikkeFyldteFade() {
+        List<Fad> ikkeFyldteFade = new ArrayList<>();
+        for (Fad fad : Storage.getFade()) {
+            if (fad.erLedig()) {
+                ikkeFyldteFade.add(fad);
+            }
+        }
+        return ikkeFyldteFade;
+    }
+
+    public static List<Destillat> getDestillater() {return Storage.getDestillater();}
+    public static List<Fad> getFade() {return Storage.getFade();}
+    public static List<Medarbejder> getMedarbejdere() {return Storage.getMedarbejdere();}
+    public static List<Maltbatch> getMaltbatches() {return Storage.getMaltbatches();}
 }
