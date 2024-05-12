@@ -5,7 +5,7 @@ public class DestillatAndel {
     private Destillat destillat;
     private Påfyldning påfyldning;
 
-    public DestillatAndel(double mængde,Påfyldning påfyldning, Destillat destillat) {
+    public DestillatAndel(double mængde, Påfyldning påfyldning, Destillat destillat) {
         this.mængde = mængde;
         this.destillat = destillat;
         this.påfyldning = påfyldning;

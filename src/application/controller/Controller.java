@@ -41,7 +41,9 @@ public class Controller {
         return påfyldning;
     }
 
-    public static void fjernDestillatAndel(Fad fad, DestillatAndel destillatAndel) {
+
+
+    public static void removeDestillatAndel(Fad fad, DestillatAndel destillatAndel) {
         fad.fjernDestillatAndelFraPåfyldning(destillatAndel);
         Destillat destillat = destillatAndel.getDestillat();
         destillat.removeDestillatAndel(destillatAndel);
@@ -102,6 +104,15 @@ public class Controller {
             }
         }
         return ikkeFyldteFade;
+    }
+
+    public static List<DestillatAndel> dagensPåfyldninger(Fad fad) {
+        List<DestillatAndel> destillatAndele = new ArrayList<>();
+        Påfyldning påfyldning = fad.dagensPåfyldning();
+        if (påfyldning != null) {
+            destillatAndele.addAll(påfyldning.getDestillatAndele());
+        }
+        return destillatAndele;
     }
 
     public static List<Destillat> getDestillater() {

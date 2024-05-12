@@ -112,7 +112,7 @@ public class VindueOpretPåfyldning extends Stage {
             visDestillatMængdeTilbage(newDestillat);
         });
         destillatAndelListView.setPrefSize(width, 200);
-        destillatAndelListView.getItems().setAll(dagensPåfyldninger());
+        destillatAndelListView.getItems().setAll(Controller.dagensPåfyldninger(fad));
 
         centerPane.add(new Label("Destillater"), 0, 0);
         centerPane.add(destillatListView, 0, 1);
@@ -189,19 +189,10 @@ public class VindueOpretPåfyldning extends Stage {
         txtFadPladsTilbage.setText(fad.pladsTilbage() + "");
     }
 
-    private List<DestillatAndel> dagensPåfyldninger() {
-        List<DestillatAndel> destillatAndele = new ArrayList<>();
-        Påfyldning påfyldning = fad.dagensPåfyldning();
-        if (påfyldning != null) {
-            destillatAndele.addAll(påfyldning.getDestillatAndele());
-        }
-        return destillatAndele;
-    }
-
     private void fortrydDestillatOverførsel() {
         DestillatAndel destillatAndel = destillatAndelListView.getSelectionModel().getSelectedItem();
         if (destillatAndel != null) {
-            Controller.fjernDestillatAndel(fad, destillatAndel);
+            Controller.removeDestillatAndel(fad, destillatAndel);
             updateFields(destillatAndel.getDestillat());
         } else {
             Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en påfyldning der skal fjernes");
@@ -234,10 +225,7 @@ public class VindueOpretPåfyldning extends Stage {
     }
 
     private void opretDestillatOverførsel() {
-        double mængde = 0.0;
-        if (!txtMængde.getText().isEmpty()) {
-            mængde = Double.parseDouble(txtMængde.getText());
-        }
+        double mængde = txtMængde.getDoubleValue();
         Destillat destillat = destillatListView.getSelectionModel().getSelectedItem();
         if (validateInput(destillat, mængde)) {
             Controller.opretPåfyldning(fad, destillat, medarbejderComboBox.getValue(), mængde);
@@ -248,7 +236,7 @@ public class VindueOpretPåfyldning extends Stage {
     private void updateFields(Destillat destillat) {
         visDestillatMængdeTilbage(destillat);
         visPladsTilbage();
-        destillatAndelListView.getItems().setAll(dagensPåfyldninger());
+        destillatAndelListView.getItems().setAll(Controller.dagensPåfyldninger(fad));
     }
 
 }

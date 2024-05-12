@@ -24,5 +24,15 @@ public class NumericTextField extends TextField {
             }
         });
     }
+
+    public double getDoubleValue() {
+        double doublevalue = 0.0;
+        try {
+            doublevalue = Double.parseDouble(this.getText());
+        } catch (NumberFormatException e) {
+
+        }
+        return doublevalue;
+    }
 }
 
