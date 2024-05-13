@@ -2,36 +2,59 @@ package application.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Locale;
+import java.util.List;
 
 public class Destillat {
-    private ArrayList<Fad> fade;
+    private final List<DestillatAndel> destillatAndele = new ArrayList<>();
+    private Medarbejder medarbejder;
     private Maltbatch maltbatch;
     private LocalDate startDato;
     private LocalDate slutDato;
     private double mængde;
-    private double restMængde;
     private double alkoholprocent;
     private String rygemateriale;
-    private String medarbejder;
     private String kommentar;
-    private static int newMake = 0;
-    Boolean røget;
-    private ArrayList<Transaktion> transaktioner;
+    private int newMake;
+    private static int newMakeCounter = 0;
 
-    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, String medarbejder) {
+    public Destillat(LocalDate startDato, LocalDate slutDato, double mængde, double alkoholprocent, Medarbejder medarbejder, Maltbatch maltbatch) {
         this.startDato = startDato;
         this.slutDato = slutDato;
         this.mængde = mængde;
         this.alkoholprocent = alkoholprocent;
         this.medarbejder = medarbejder;
-        this.newMake = ++newMake;
+        medarbejder.addDestillat(this);
+        this.maltbatch = maltbatch;
+        this.newMake = ++newMakeCounter;
     }
 
-    public void addFad(Fad fad) {
-        if (!fade.contains(fad)) {
-            fade.add(fad);
+    public DestillatAndel opretDestillatAndel(double mængde, Påfyldning påfyldning) {
+        DestillatAndel destillatAndel = new DestillatAndel(mængde, påfyldning, this);
+        destillatAndele.add(destillatAndel);
+        påfyldning.addDestillatAndel(destillatAndel);
+        return destillatAndel;
+    }
+
+    public void removeDestillatAndel(DestillatAndel destillatAndel) {
+        if (destillatAndele.contains(destillatAndel)) {
+            destillatAndele.remove(destillatAndel);
         }
+    }
+
+    public double mængdeTilbage() {
+        double mængdeTilbage = mængde;
+        for (DestillatAndel destillatAndel : destillatAndele) {
+            mængdeTilbage -= destillatAndel.getMængde();
+        }
+        return mængdeTilbage;
+    }
+
+    public String getNewMake() {
+        return rygemateriale != null ? "New make " + this.newMake + "P" : "New make " + this.newMake + "";
+    }
+
+    public boolean erFordelt() {
+        return mængdeTilbage() == 0;
     }
 
     public void setRygemateriale(String rygemateriale) {
@@ -40,10 +63,6 @@ public class Destillat {
 
     public void setKommentar(String kommentar) {
         this.kommentar = kommentar;
-    }
-
-    public ArrayList<Fad> getFade() {
-        return fade;
     }
 
     public LocalDate getStartDato() {
@@ -58,10 +77,6 @@ public class Destillat {
         return mængde;
     }
 
-    public double getRestMængde() {
-        return restMængde;
-    }
-
     public double getAlkoholprocent() {
         return alkoholprocent;
     }
@@ -70,7 +85,7 @@ public class Destillat {
         return rygemateriale;
     }
 
-    public String getMedarbejder() {
+    public Medarbejder getMedarbejder() {
         return medarbejder;
     }
 
@@ -78,24 +93,11 @@ public class Destillat {
         return kommentar;
     }
 
-    public void setMaltbatch(Maltbatch maltbatch) {
-        this.maltbatch = maltbatch;
-    }
-
     @Override
     public String toString() {
-        return "Destillat{" +
-                "New make nummerr: " + newMake +
-                "fade=" + fade +
-                ", maltbatch=" + maltbatch +
-                ", startDato=" + startDato +
-                ", slutDato=" + slutDato +
-                ", mængde=" + mængde +
-                ", alkoholprocent=" + alkoholprocent +
-                ", rygemateriale='" + rygemateriale + '\'' +
-                ", medarbejder='" + medarbejder + '\'' +
-                ", kommentar='" + kommentar + '\'' +
-                ", røget=" + røget +
-                '}';
+        return getNewMake();
     }
+
+
+
 }

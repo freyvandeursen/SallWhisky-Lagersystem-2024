@@ -7,22 +7,22 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 public class VindueOpretFad extends Stage {
+    private final TextField txtLevenrandør = new TextField();
+    private final TextField txtOprindelsesLand = new TextField();
+    private final TextField txtFadtype = new TextField();
+    private final ComboBox<Double> cbSizes = new ComboBox<>();
+
     public VindueOpretFad() {
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
-        this.setMinHeight(100);
-        this.setMinWidth(100);
         this.setResizable(false);
-        boolean gridlines = false;
 
         this.setTitle("Opret Fad");
         BorderPane borderPane = new BorderPane();
@@ -32,50 +32,44 @@ public class VindueOpretFad extends Stage {
         this.setScene(scene);
     }
 
-    private final TextField txtLevenrandør = new TextField();
-    private final TextField txtOprindelsesLand = new TextField();
-    private final TextField txtFadtype = new TextField();
-    private final ComboBox<Double> størrelser = new ComboBox<>();
-
     private void initContent(BorderPane borderPane) {
         Label lblTitel = new Label("Registrer Fad");
         lblTitel.setFont(new Font(24));
-        HBox top = new HBox(lblTitel);
-        top.setPadding(new Insets(0, 0, 10, 0));
-        top.setAlignment(Pos.CENTER);
-        borderPane.setTop(top);
+        HBox header = new HBox(lblTitel);
+        header.setPadding(new Insets(0, 0, 10, 0));
+        header.setAlignment(Pos.CENTER);
+        borderPane.setTop(header);
 
-        GridPane middle = new GridPane();
-        middle.setVgap(10);
-        middle.add(new Label("Levenrandør:"), 0, 0);
-        middle.add(txtLevenrandør, 0, 1);
+        GridPane container = new GridPane();
+        container.setVgap(20);
+        container.add(new VBox(3, new Label("Levenrandør"), txtLevenrandør), 0, 0);
 
-        middle.add(new Label("Oprindelsesland:"), 0, 2);
-        middle.add(txtOprindelsesLand, 0, 3);
+        container.add(new VBox(3, new Label("OprindelsesLand"), txtOprindelsesLand), 0, 1);
 
-        middle.add(new Label("Fadtype:"), 0, 4);
-        middle.add(txtFadtype, 0, 5);
+        container.add(new VBox(3, new Label("Fadtype"), txtFadtype), 0, 2);
 
-        størrelser.getItems().addAll(30.0, 60.0, 100.0, 120.0, 200.0, 250.0);
-        størrelser.getSelectionModel().selectFirst();
-        middle.add(størrelser, 0, 6);
-        borderPane.setCenter(middle);
+        cbSizes.getItems().addAll(30.0, 60.0, 100.0, 120.0, 200.0, 250.0);
+        cbSizes.getSelectionModel().selectFirst();
+
+        container.add(new VBox(3, new Label("Størrelser"), cbSizes), 0, 3);
+        borderPane.setCenter(container);
 
         Button btnOpretFad = new Button("Registrer fad");
         btnOpretFad.setOnAction(event -> opretFad());
         Button btnAnuller = new Button("Anuller");
+        btnAnuller.setOnAction(event -> close());
 
-        GridPane bottom = new GridPane();
-        borderPane.setBottom(bottom);
-        bottom.setPadding(new Insets(10, 0, 5, 0));
-        bottom.add(btnAnuller, 0, 0);
-        bottom.add(btnOpretFad, 1, 0);
-        bottom.setHalignment(btnAnuller, HPos.LEFT);
-        bottom.setHalignment(btnOpretFad, HPos.RIGHT);
+        GridPane btnContainer = new GridPane();
+        ColumnConstraints columnConstraints = new ColumnConstraints();
+        columnConstraints.setHgrow(Priority.ALWAYS);
+        btnContainer.getColumnConstraints().add(columnConstraints);
+        btnContainer.add(btnAnuller, 0, 0);
+        btnContainer.add(btnOpretFad, 1, 0);
+        container.add(btnContainer, 0, 4);
     }
 
     private void opretFad() {
-        double fadStørrelse = størrelser.getSelectionModel().getSelectedItem();
+        double fadStørrelse = cbSizes.getSelectionModel().getSelectedItem();
         Alert alert;
         boolean errorOccured = false;
 
@@ -104,6 +98,7 @@ public class VindueOpretFad extends Stage {
             Fad fad = Controller.opretFad(levenrandørText, oprindelsesLandText, fadtypeText, fadStørrelse);
             alert = new Alert(Alert.AlertType.INFORMATION,"Fad oprettet med fadnr #" + fad.getFadnr());
             alert.showAndWait();
+            close();
         }
     }
 }
