@@ -16,6 +16,8 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import storage.Storage;
 
+import java.util.Optional;
+
 public class VindueOpretPåfyldning extends Stage {
     private Fad fad;
     private final Label lblFadnr = new Label();
@@ -34,6 +36,17 @@ public class VindueOpretPåfyldning extends Stage {
         BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
         borderPane.setPrefSize(prefWidth, prefHeight);
         Scene scene = new Scene(borderPane, prefWidth, prefHeight);
+        this.setOnCloseRequest(event -> {
+            event.consume();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION,"Hvis du fortsætter slettes påfyldningen helt. Tryk istedet på 'Afslut påfyldning' for at gemme evt. ændringer.");
+            alert.setTitle("Bekræftelse");
+            alert.setHeaderText("Er du sikker på du lukke vinduet?");
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                anullerPåfyldning();
+                this.close();
+            }
+        });
         this.setScene(scene);
     }
 
@@ -163,6 +176,10 @@ public class VindueOpretPåfyldning extends Stage {
     private void afslutPåfyldningAction() {
         Controller.afslutPåfyldning(txaKommentar.getText(), medarbejderComboBox.getValue(), fad);
         this.close();
+    }
+
+    private void anullerPåfyldning() {
+        Controller.anullerPåfyldning(fad);
     }
 
     private void visDestillatMængdeTilbage(Destillat destillat) {

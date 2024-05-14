@@ -42,6 +42,18 @@ public class Fad {
         }
     }
 
+    public void anullerPåfyldning() {
+        Påfyldning dagensPåfyldning = dagensPåfyldning();
+        if (dagensPåfyldning != null) {
+            for (Påfyldning påfyldning : påfyldninger) {
+                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
+                    destillatAndel.getDestillat().removeDestillatAndel(destillatAndel);
+                    påfyldning.removeDestillatAndel(destillatAndel);
+                }
+            }
+        }
+    }
+
     public double pladsTilbage() {
         double pladsTilbage = størrelse;
         for (Påfyldning påfyldning : påfyldninger) {
@@ -102,6 +114,4 @@ public class Fad {
     public double getStørrelse() {
         return størrelse;
     }
-
-
 }
