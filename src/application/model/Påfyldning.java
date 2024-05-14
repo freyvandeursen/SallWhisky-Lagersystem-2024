@@ -43,7 +43,7 @@ public class Påfyldning {
 
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        this.kommentar = this.kommentar  + "\n" +
+        this.kommentar = this.kommentar +
                 "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
                 " Påfylder: " + medarbejder.getNavn() + "\n" +
                 kommentar + "\n";
@@ -65,5 +65,7 @@ public class Påfyldning {
         return kommentar;
     }
 
-
+    public Fad getFad() {
+        return fad;
+    }
 }

@@ -40,7 +40,6 @@ public class Fad {
         if (påfyldning.getDestillatAndele().isEmpty()) {
             removePåfyldning(påfyldning);
         }
-        System.out.println(påfyldninger);
     }
 
     public double pladsTilbage() {
@@ -78,6 +77,10 @@ public class Fad {
 
     public boolean erLedig() {
         return pladsTilbage() > 0;
+    }
+
+    public List<Påfyldning> getPåfyldninger() {
+        return påfyldninger;
     }
 
     public int getFadnr() {
