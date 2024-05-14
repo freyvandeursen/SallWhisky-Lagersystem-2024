@@ -6,10 +6,7 @@ import application.model.Fad;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -25,14 +22,14 @@ public class VindueOpretProdukt extends Stage {
     private TextField txtLiter = new TextField();
     private TextField txtNavn = new TextField();
     private TextField txtVand = new TextField();
+    private TextArea txaKommentar = new TextArea();
 
     public VindueOpretProdukt(String title) {
         // visuelle stil
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
         this.setMinHeight(100);
-        this.setMinWidth(100);
-        this.setResizable(false);
+        this.setMinWidth(500);
         boolean gridlines = false;
         //_________________________________________________________
         // Opbygning
@@ -42,6 +39,7 @@ public class VindueOpretProdukt extends Stage {
         pane.setPadding(new Insets(20));
         Scene scene = new Scene(pane);
         this.setScene(scene);
+        pane.setGridLinesVisible(true);
 
         //Center
         //pane.setGridLinesVisible(true);
@@ -62,6 +60,7 @@ public class VindueOpretProdukt extends Stage {
 
         pane.add(lswFad, 0, 2, 1, 4);
         lswFad.setPrefHeight(200);
+        lswFad.setPrefWidth(200);
 
         Label lblLiter = new Label("Liter:");
 
@@ -86,6 +85,8 @@ public class VindueOpretProdukt extends Stage {
 
         pane.add(lswAftapninger, 2, 2, 1, 4);
         lswAftapninger.setPrefHeight(200);
+        lswAftapninger.setPrefWidth(200);
+
         //Obs tag string med værdier + opdater ved setOnAction
         Label lblMængde = new Label("Mængde");
         pane.add(lblMængde, 0, 6);
@@ -97,12 +98,23 @@ public class VindueOpretProdukt extends Stage {
         Label lblNavn = new Label("Navn");
         lblNavn.setPadding(new Insets(20, 0, 0, 0));
         pane.add(lblNavn, 0, 7);
+        txtNavn.setPrefWidth(100);
         pane.add(txtNavn, 0, 8);
+
+        Label lblKommentar = new Label("Kommentar");
+        pane.add(lblKommentar, 2, 7);
+        pane.add(txaKommentar, 2, 8, 1, 6);
+        txaKommentar.setPrefWidth(100);
+        txaKommentar.setPrefHeight(200);
+
 
         //Tager kun tal selvf
         Label lblVandmængde = new Label("Vandmængde");
         pane.add(lblVandmængde, 0, 9);
         pane.add(txtVand, 0, 10);
+        txtVand.setPrefWidth(80);
+
+
 
         //Skal tage string - alle tre**
         Label lblTotalMængde = new Label("Total Mængde:");
