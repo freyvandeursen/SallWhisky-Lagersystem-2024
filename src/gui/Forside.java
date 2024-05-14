@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import javafx.scene.layout.GridPane;
+import jdk.jfr.Event;
 import storage.Storage;
 
 public class Forside extends Application {
@@ -49,7 +50,17 @@ public class Forside extends Application {
         Button btnOpretPåfyldning = new Button("Registrer påfyldning");
         btnOpretPåfyldning.setOnAction(event -> openVindueOpretPåfyldning());
         gridpane.add(btnOpretPåfyldning,0, 6);
+
+        //Færdig produkt; edit
+        Button btnOpretProdukt = new Button("Registrer færdigt produkt");
+        btnOpretProdukt.setOnAction(e -> openVindueOpretProdukt());
+        gridpane.add(btnOpretProdukt, 0, 7);
         //________________________________________________
+    }
+
+    private void openVindueOpretProdukt() {
+        gui.VindueOpretProdukt vindueOpretProdukt = new gui.VindueOpretProdukt("Opret produkt");
+        vindueOpretProdukt.showAndWait();
     }
 
     private void openVindueOpretPåfyldning() {
