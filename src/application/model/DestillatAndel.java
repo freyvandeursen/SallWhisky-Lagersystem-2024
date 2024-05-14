@@ -23,4 +23,9 @@ public class DestillatAndel {
     public Påfyldning getPåfyldning() {
         return påfyldning;
     }
+
+    @Override
+    public String toString() {
+        return mængde + ", " + destillat;
+    }
 }

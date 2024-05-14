@@ -130,5 +130,4 @@ public class Controller {
     public static List<Maltbatch> getMaltbatches() {
         return Storage.getMaltbatches();
     }
-
 }
