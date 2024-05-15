@@ -14,6 +14,7 @@ public class Påfyldning {
     private Fad fad;
     private LocalDate dato = LocalDate.now();
     private String kommentar = "";
+    private VæskePåFad væskePåFad;
 
     public Påfyldning(Fad fad, Medarbejder medarbejder) {
         this.fad = fad;

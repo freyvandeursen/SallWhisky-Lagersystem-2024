@@ -28,4 +28,8 @@ public class DestillatAndel {
     public String toString() {
         return mængde + ", " + destillat;
     }
+
+    public double getAlkoholMængde() {
+        return destillat.getAlkoholprocent() / 100 * mængde;
+    }
 }
