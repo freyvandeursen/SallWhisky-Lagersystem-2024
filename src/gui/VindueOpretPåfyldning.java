@@ -146,7 +146,7 @@ public class VindueOpretPåfyldning extends Stage {
         txaKommentar.setWrapText(true);
         VBox vLeft = new VBox(5, new Label("Kommentar:"), txaKommentar);
         vLeft.setPrefSize(170, height);
-        bottomPane.add(vLeft, 0, 0);
+        bottomPane.add(vLeft, 2, 0);
 
         GridPane leftContainer = new GridPane();
         medarbejderComboBox.setPrefWidth(170);
@@ -161,7 +161,7 @@ public class VindueOpretPåfyldning extends Stage {
         leftContainer.add(vRight, 0, 0);
         leftContainer.add(btnAfslutPåfyldning, 0, 1);
 
-        bottomPane.add(leftContainer, 2, 0);
+        bottomPane.add(leftContainer, 0, 0);
 
         ColumnConstraints col1 = new ColumnConstraints(170);
         col1.setHalignment(HPos.LEFT);
