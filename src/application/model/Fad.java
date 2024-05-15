@@ -114,4 +114,12 @@ public class Fad {
     public double getStørrelse() {
         return størrelse;
     }
+
+    public boolean erWhisky(){
+        if (!erLedig()) {
+            if (påfyldninger.getLast().getDato().plusYears(3).isAfter(LocalDate.now())) {
+                return true;
+            }
+        } return false;
+    }
 }
