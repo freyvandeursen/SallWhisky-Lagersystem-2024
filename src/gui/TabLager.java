@@ -26,11 +26,21 @@ public class TabLager extends GridPane {
         this.add(btnOpretLager,2,0);
         btnOpretLager.setOnAction(event -> openOpretLager());
 
+        Button btnOpretProdukt = new Button("Opret Produkt");
+        this.add(btnOpretProdukt, 3, 0);
+        btnOpretProdukt.setOnAction(e -> openOpretProdukt());
+
         //_____________________________________________________________________________
         //Listview med insert
         fadListView.getItems().setAll(Controller.ikkeFyldteFade());
         this.add(fadListView, 0, 1, 2, 4);
     }
+
+    private void openOpretProdukt() {
+        VindueOpretProdukt vindueOpretProdukt = new VindueOpretProdukt("Opret produkt");
+        vindueOpretProdukt.showAndWait();
+    }
+
     private void openVindueOpretFad() {
         VindueOpretFad vindueOpretFad = new VindueOpretFad();
         vindueOpretFad.showAndWait();
