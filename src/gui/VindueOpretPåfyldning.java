@@ -16,14 +16,13 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import storage.Storage;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Optional;
 
 public class VindueOpretPåfyldning extends Stage {
     private Fad fad;
     private final Label lblFadnr = new Label();
-    private final TextField txtDestillatTilbage = new TextField();
-    private final TextField txtFadPladsTilbage = new TextField();
+    private final Label lblDestillatTilbage = new Label("l. tilbage: ");
+    private final Label lblPladsTilbagePåFad = new Label();
     private final NumericTextField txtMængde = new NumericTextField();
     private final TextArea txaKommentar = new TextArea();
     private final ListView<Destillat> destillatListView = new ListView<>();
@@ -33,10 +32,21 @@ public class VindueOpretPåfyldning extends Stage {
     public VindueOpretPåfyldning(Fad fad) {
         this.fad = fad;
         initStage();
-        int prefWidth = 470, prefHeight = 470;
+        int prefWidth = 480, prefHeight = 440;
         BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
         borderPane.setPrefSize(prefWidth, prefHeight);
         Scene scene = new Scene(borderPane, prefWidth, prefHeight);
+        this.setOnCloseRequest(event -> {
+            event.consume();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION,"Hvis du fortsætter slettes påfyldningen helt. Tryk istedet på 'Afslut påfyldning' for at gemme evt. ændringer.");
+            alert.setTitle("Bekræftelse");
+            alert.setHeaderText("Er du sikker på du lukke vinduet?");
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                anullerPåfyldning();
+                this.close();
+            }
+        });
         this.setScene(scene);
     }
 
@@ -50,13 +60,13 @@ public class VindueOpretPåfyldning extends Stage {
     private BorderPane createMainLayout(int prefWidth, int prefHeight) {
         BorderPane borderPane = new BorderPane();
         borderPane.setPadding(new Insets(20));
-        borderPane.setTop(createTopLayout(prefWidth));
-        borderPane.setCenter(createCenterLayout(prefWidth));
-        borderPane.setBottom(createBottomLayout(prefWidth));
+        borderPane.setTop(createTopLayout());
+        borderPane.setCenter(createCenterLayout());
+        borderPane.setBottom(createBottomLayout());
         return borderPane;
     }
 
-    private GridPane createTopLayout(int prefWidth) {
+    private GridPane createTopLayout() {
         GridPane topPane = new GridPane();
         ColumnConstraints columnConstraints = new ColumnConstraints();
         columnConstraints.setHgrow(Priority.ALWAYS);
@@ -71,21 +81,24 @@ public class VindueOpretPåfyldning extends Stage {
         return topPane;
     }
 
-    private GridPane createCenterLayout(int prefWidth) {
+    private GridPane createCenterLayout() {
         GridPane centerPane = new GridPane();
         centerPane.setVgap(5);
         centerPane.setHgap(20);
         centerPane.setPadding(new Insets(15, 0, 0, 0));
-        int width = 170;
-
+        int widthSide = 170;
+        int widthCenter = 60;
+        int height = 200;
         GridPane transferContainer = new GridPane();
         transferContainer.setPrefSize(60, 200);
 
+        txtMængde.setPrefWidth(50);
+        HBox mængdeBox = new HBox(5, txtMængde, new Label("l."));
+        mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
+
         RowConstraints row1 = new RowConstraints();
-        row1.setValignment(VPos.TOP);
-        RowConstraints row2 = new RowConstraints();
-        row2.setVgrow(Priority.ALWAYS);
-        transferContainer.getRowConstraints().addAll(row1, row2);
+        row1.setVgrow(Priority.ALWAYS);
+        transferContainer.getRowConstraints().addAll(row1);
 
         Button btnTransfer = new Button("->>");
         btnTransfer.setOnAction(event -> opretDestillatOverførsel());
@@ -95,98 +108,86 @@ public class VindueOpretPåfyldning extends Stage {
         btnRemove.setOnAction(event -> fortrydDestillatOverførsel());
         btnRemove.setPrefWidth(60);
 
-        VBox transferButtons = new VBox();
-        transferButtons.setSpacing(10);
-        transferButtons.setAlignment(Pos.BOTTOM_CENTER);
-        transferButtons.getChildren().addAll(btnTransfer, btnRemove);
+        VBox transferButtons = new VBox(10, mængdeBox, btnTransfer, btnRemove);
 
-        txtMængde.setPrefWidth(50);
-        HBox mængdeBox = new HBox(5, txtMængde, new Label("l."));
-        mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
-        transferContainer.add(mængdeBox, 0, 0);
         transferContainer.add(transferButtons, 0, 1);
 
-        destillatListView.setPrefSize(width, 200);
+        destillatListView.setPrefSize(widthSide, 200);
         destillatListView.getItems().setAll(Controller.ikkeFordelteDestillater());
         destillatListView.getSelectionModel().selectedItemProperty().addListener((observable, oldDestillat, newDestillat) -> {
             visDestillatMængdeTilbage(newDestillat);
         });
-        destillatAndelListView.setPrefSize(width, 200);
+        destillatAndelListView.setPrefSize(widthSide, 200);
         destillatAndelListView.getItems().setAll(Controller.dagensPåfyldninger(fad));
 
-        centerPane.add(new Label("Destillater"), 0, 0);
+        centerPane.add(new Label("Destillater:"), 0, 0);
         centerPane.add(destillatListView, 0, 1);
 
         centerPane.add(transferContainer, 1, 1);
 
-        centerPane.add(new Label("Påfyldninger i dag"), 2, 0);
+        centerPane.add(new Label("Påfyldninger i dag:"), 2, 0);
         centerPane.add(destillatAndelListView, 2, 1);
 
-        txtDestillatTilbage.setPrefWidth(50);
-        txtDestillatTilbage.setEditable(false);
-        HBox box1 = new HBox(5, txtDestillatTilbage, new Label("l. tilbage"));
-        box1.setAlignment(Pos.BOTTOM_LEFT);
-        centerPane.add(box1, 0, 2);
+        centerPane.add(lblDestillatTilbage, 0, 2);
 
-        txtFadPladsTilbage.setPrefWidth(50);
-        txtFadPladsTilbage.setEditable(false);
-        txtFadPladsTilbage.setText("" + fad.pladsTilbage());
-        HBox box2 = new HBox(5, txtFadPladsTilbage, new Label("l. tilbage på fad"));
-        box2.setAlignment(Pos.BOTTOM_LEFT);
-        centerPane.add(box2, 2, 2);
+        lblPladsTilbagePåFad.setText("l. tilbage på fad: " + fad.pladsTilbage());
+        centerPane.add(lblPladsTilbagePåFad, 2, 2);
         return centerPane;
     }
 
-    private GridPane createBottomLayout(int prefWidth) {
+    private GridPane createBottomLayout() {
         GridPane bottomPane = new GridPane();
-        bottomPane.setPadding(new Insets(0, 0, 0, 0));
+        bottomPane.setVgap(5);
+        bottomPane.setHgap(20);
+        int height = 90;
+
+        bottomPane.setPrefHeight(height);
         txaKommentar.setMaxWidth(170);
-        VBox vLeft = new VBox(5, new Label("Kommentar"), txaKommentar);
-        vLeft.setPrefSize(170, 100);
+        txaKommentar.setWrapText(true);
+        VBox vLeft = new VBox(5, new Label("Kommentar:"), txaKommentar);
+        vLeft.setPrefSize(170, height);
         bottomPane.add(vLeft, 0, 0);
 
         GridPane leftContainer = new GridPane();
-        leftContainer.setPrefSize(170, 100);
-        Button btnAfslutPåfyldning = new Button("Afslut påfyldning");
-        btnAfslutPåfyldning.setOnAction(event -> afslutPåfyldningAction());
-        btnAfslutPåfyldning.setPrefWidth(110);
-        medarbejderComboBox.setPrefWidth(110);
+        medarbejderComboBox.setPrefWidth(170);
         medarbejderComboBox.getItems().setAll(Storage.getMedarbejdere());
         medarbejderComboBox.getSelectionModel().selectFirst();
-        VBox vRight = new VBox(5, new Label("Medarbejder"), medarbejderComboBox);
-        vRight.setPrefHeight(100);
+        VBox vRight = new VBox(5, new Label("Medarbejder:"), medarbejderComboBox);
+
+        Button btnAfslutPåfyldning = new Button("Afslut påfyldning");
+        btnAfslutPåfyldning.setOnAction(event -> afslutPåfyldningAction());
+        btnAfslutPåfyldning.setPrefWidth(170);
+        vRight.setPrefHeight(height);
         leftContainer.add(vRight, 0, 0);
         leftContainer.add(btnAfslutPåfyldning, 0, 1);
 
-        RowConstraints row1 = new RowConstraints();
-        row1.setValignment(VPos.TOP);
-        RowConstraints row2 = new RowConstraints();
-        row2.setVgrow(Priority.ALWAYS);
-        leftContainer.getRowConstraints().addAll(row1, row2);
+        bottomPane.add(leftContainer, 2, 0);
 
-        ColumnConstraints col1 = new ColumnConstraints();
-        col1.setHgrow(Priority.ALWAYS);
-        ColumnConstraints col2 = new ColumnConstraints();
-        col2.setHalignment(HPos.RIGHT);
+        ColumnConstraints col1 = new ColumnConstraints(170);
+        col1.setHalignment(HPos.LEFT);
+        ColumnConstraints col2 = new ColumnConstraints(60);
+        ColumnConstraints col3 = new ColumnConstraints(170);
+        col3.setHalignment(HPos.RIGHT);
 
-        bottomPane.getColumnConstraints().addAll(col1, col2);
-
-        bottomPane.add(leftContainer, 1, 0);
+        bottomPane.getColumnConstraints().addAll(col1, col2, col3);
         return bottomPane;
     }
 
     private void afslutPåfyldningAction() {
         Controller.afslutPåfyldning(txaKommentar.getText(), medarbejderComboBox.getValue(), fad);
-        System.out.println(fad.dagensPåfyldning().getKommentar());
         this.close();
     }
 
+    private void anullerPåfyldning() {
+        Controller.anullerPåfyldning(fad);
+    }
+
     private void visDestillatMængdeTilbage(Destillat destillat) {
-        txtDestillatTilbage.setText(destillat.mængdeTilbage() + "");
+        lblDestillatTilbage.setText("l. tilbage: " + destillat.mængdeTilbage());
     }
 
     private void visPladsTilbage() {
-        txtFadPladsTilbage.setText(fad.pladsTilbage() + "");
+        lblPladsTilbagePåFad.setText("l. tilbage på fad: " + fad.pladsTilbage());
     }
 
     private void fortrydDestillatOverførsel() {

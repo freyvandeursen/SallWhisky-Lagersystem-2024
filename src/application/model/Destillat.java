@@ -65,6 +65,10 @@ public class Destillat {
         this.kommentar = kommentar;
     }
 
+    public List<DestillatAndel> getDestillatAndele() {
+        return destillatAndele;
+    }
+
     public LocalDate getStartDato() {
         return startDato;
     }
@@ -87,10 +91,6 @@ public class Destillat {
 
     public Medarbejder getMedarbejder() {
         return medarbejder;
-    }
-
-    public String getKommentar() {
-        return kommentar;
     }
 
     @Override

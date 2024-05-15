@@ -53,6 +53,10 @@ public class Controller {
         fad.tilføjKommentarTilPåfyldning(kommentar, medarbejder);
     }
 
+    public static void anullerPåfyldning(Fad fad) {
+        fad.anullerPåfyldning();
+    }
+
     public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
         Maltbatch maltbatch = new Maltbatch(kornsort, mark);
         Storage.addMaltbatch(maltbatch);
@@ -130,5 +134,4 @@ public class Controller {
     public static List<Maltbatch> getMaltbatches() {
         return Storage.getMaltbatches();
     }
-
 }
