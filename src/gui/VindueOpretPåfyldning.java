@@ -6,7 +6,6 @@ import gui.util.NumericTextField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -21,7 +20,7 @@ import java.util.Optional;
 public class VindueOpretPåfyldning extends Stage {
     private Fad fad;
     private final Label lblFadnr = new Label();
-    private final Label lblDestillatTilbage = new Label("l. tilbage: ");
+    private final Label lblDestillatTilbage = new Label("l tilbage: ");
     private final Label lblPladsTilbagePåFad = new Label();
     private final NumericTextField txtMængde = new NumericTextField();
     private final TextArea txaKommentar = new TextArea();
@@ -93,18 +92,18 @@ public class VindueOpretPåfyldning extends Stage {
         transferContainer.setPrefSize(60, 200);
 
         txtMængde.setPrefWidth(50);
-        HBox mængdeBox = new HBox(5, txtMængde, new Label("l."));
+        HBox mængdeBox = new HBox(5, txtMængde, new Label("l"));
         mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
 
         RowConstraints row1 = new RowConstraints();
         row1.setVgrow(Priority.ALWAYS);
         transferContainer.getRowConstraints().addAll(row1);
 
-        Button btnTransfer = new Button("->>");
+        Button btnTransfer = new Button("»");
         btnTransfer.setOnAction(event -> opretDestillatOverførsel());
         btnTransfer.setPrefWidth(60);
 
-        Button btnRemove = new Button("<<-");
+        Button btnRemove = new Button("«");
         btnRemove.setOnAction(event -> fortrydDestillatOverførsel());
         btnRemove.setPrefWidth(60);
 
@@ -130,7 +129,7 @@ public class VindueOpretPåfyldning extends Stage {
 
         centerPane.add(lblDestillatTilbage, 0, 2);
 
-        lblPladsTilbagePåFad.setText("l. tilbage på fad: " + fad.pladsTilbage());
+        lblPladsTilbagePåFad.setText("l tilbage på fad: " + fad.pladsTilbage());
         centerPane.add(lblPladsTilbagePåFad, 2, 2);
         return centerPane;
     }
@@ -183,11 +182,11 @@ public class VindueOpretPåfyldning extends Stage {
     }
 
     private void visDestillatMængdeTilbage(Destillat destillat) {
-        lblDestillatTilbage.setText("l. tilbage: " + destillat.mængdeTilbage());
+        lblDestillatTilbage.setText("l tilbage: " + destillat.mængdeTilbage());
     }
 
     private void visPladsTilbage() {
-        lblPladsTilbagePåFad.setText("l. tilbage på fad: " + fad.pladsTilbage());
+        lblPladsTilbagePåFad.setText("l tilbage på fad: " + fad.pladsTilbage());
     }
 
     private void fortrydDestillatOverførsel() {
