@@ -40,7 +40,18 @@ public class Fad {
         if (påfyldning.getDestillatAndele().isEmpty()) {
             removePåfyldning(påfyldning);
         }
-        System.out.println(påfyldninger);
+    }
+
+    public void anullerPåfyldning() {
+        Påfyldning dagensPåfyldning = dagensPåfyldning();
+        if (dagensPåfyldning != null) {
+            for (Påfyldning påfyldning : påfyldninger) {
+                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
+                    destillatAndel.getDestillat().removeDestillatAndel(destillatAndel);
+                    påfyldning.removeDestillatAndel(destillatAndel);
+                }
+            }
+        }
     }
 
     public double pladsTilbage() {
@@ -80,6 +91,10 @@ public class Fad {
         return pladsTilbage() > 0;
     }
 
+    public List<Påfyldning> getPåfyldninger() {
+        return påfyldninger;
+    }
+
     public int getFadnr() {
         return fadnr;
     }
@@ -100,5 +115,11 @@ public class Fad {
         return størrelse;
     }
 
-
+    public boolean erWhisky(){
+        if (!erLedig()) {
+            if (påfyldninger.getLast().getDato().plusYears(3).isAfter(LocalDate.now())) {
+                return true;
+            }
+        } return false;
+    }
 }

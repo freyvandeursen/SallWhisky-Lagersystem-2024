@@ -14,6 +14,7 @@ public class Påfyldning {
     private Fad fad;
     private LocalDate dato = LocalDate.now();
     private String kommentar = "";
+    private VæskePåFad væskePåFad;
 
     public Påfyldning(Fad fad, Medarbejder medarbejder) {
         this.fad = fad;
@@ -43,7 +44,7 @@ public class Påfyldning {
 
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        this.kommentar = this.kommentar  + "\n" +
+        this.kommentar = this.kommentar +
                 "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
                 " Påfylder: " + medarbejder.getNavn() + "\n" +
                 kommentar + "\n";
@@ -65,5 +66,7 @@ public class Påfyldning {
         return kommentar;
     }
 
-
+    public Fad getFad() {
+        return fad;
+    }
 }

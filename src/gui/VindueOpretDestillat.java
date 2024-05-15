@@ -24,6 +24,7 @@ import storage.Storage;
 import java.util.ArrayList;
 import java.util.function.UnaryOperator;
 
+
 public class VindueOpretDestillat extends Stage {
     private DatePicker dpStartDato = new DatePicker();
     private DatePicker dpSlutDato = new DatePicker();
@@ -38,27 +39,36 @@ public class VindueOpretDestillat extends Stage {
     private ObjectProperty<Double> valuePropertyMængde = new SimpleObjectProperty<Double>();
     private ObjectProperty<Double> valuePropertyProcent = new SimpleObjectProperty<Double>();
 
-    public VindueOpretDestillat(String title) {
+    public VindueOpretDestillat () {
         // visuelle stil
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
+        this.setResizable(false);
+        this.setTitle("Opret Destillat");
+
         this.setMinHeight(100);
         this.setMinWidth(100);
-        this.setResizable(false);
-        boolean gridlines = false;
         //_________________________________________________________
         // Opbygning
-        this.setTitle("Opret destillat");
         GridPane pane = new GridPane();
         pane.setPadding(new Insets(20));
         Scene scene = new Scene(pane);
+        this.initContent(pane);
         this.setScene(scene);
+
+    }
+
+    private void initContent(GridPane pane) {
+
+
+
 
         //Center
         //pane.setGridLinesVisible(true);
         pane.setVgap(5);
         pane.setHgap(20);
         //Right
+
 
         //__________________________________________________________
         // Overskrift
@@ -122,7 +132,6 @@ public class VindueOpretDestillat extends Stage {
         cmbMedarbejder.getItems().setAll(Storage.getMedarbejdere());
 
 
-
         pane.add(cbRøget, 0, 11);
         cbRøget.setPadding(new Insets(20, 0, 0, 0));
         cbRøget.setOnAction(e -> unlockRøget());
@@ -143,8 +152,6 @@ public class VindueOpretDestillat extends Stage {
         txaKommentar.setMaxWidth(170);
 
 
-
-
         //__________________________________________________________
         // Buttons
 
@@ -160,7 +167,7 @@ public class VindueOpretDestillat extends Stage {
         hBox.getChildren().setAll(btnAnnuller, btnOpret);
 
         btnAnnuller.setMinWidth(90);
-        btnAnnuller.setOnAction(e -> close());
+        //btnAnnuller.setOnAction(e -> close());
 
         btnOpret.setMinWidth(90);
         btnOpret.setOnAction(e -> opretEtDestillat());
@@ -244,7 +251,7 @@ public class VindueOpretDestillat extends Stage {
             String infoString = destillat.toString();
             infoAlert.setContentText(infoString);
             infoAlert.showAndWait();
-            close();
+            //close();
         }
 
 
@@ -292,7 +299,5 @@ public class VindueOpretDestillat extends Stage {
             return change; // Allow non-content changes
         }
     }
-
-
 }
 

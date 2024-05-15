@@ -42,7 +42,6 @@ public class Controller {
     }
 
 
-
     public static void removeDestillatAndel(Fad fad, DestillatAndel destillatAndel) {
         fad.fjernDestillatAndelFraPåfyldning(destillatAndel);
         Destillat destillat = destillatAndel.getDestillat();
@@ -51,6 +50,10 @@ public class Controller {
 
     public static void afslutPåfyldning(String kommentar, Medarbejder medarbejder, Fad fad) {
         fad.tilføjKommentarTilPåfyldning(kommentar, medarbejder);
+    }
+
+    public static void anullerPåfyldning(Fad fad) {
+        fad.anullerPåfyldning();
     }
 
     public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
@@ -130,5 +133,4 @@ public class Controller {
     public static List<Maltbatch> getMaltbatches() {
         return Storage.getMaltbatches();
     }
-
 }
