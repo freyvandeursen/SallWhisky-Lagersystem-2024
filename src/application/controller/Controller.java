@@ -42,7 +42,6 @@ public class Controller {
     }
 
 
-
     public static void removeDestillatAndel(Fad fad, DestillatAndel destillatAndel) {
         fad.fjernDestillatAndelFraPåfyldning(destillatAndel);
         Destillat destillat = destillatAndel.getDestillat();
