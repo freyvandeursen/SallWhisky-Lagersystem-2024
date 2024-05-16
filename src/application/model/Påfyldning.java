@@ -28,9 +28,7 @@ public class Påfyldning {
     }
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
-        if (destillatAndele.contains(destillatAndel)) {
-            destillatAndele.remove(destillatAndel);
-        }
+
     }
 
     public double mængdePåfyldt() {
@@ -47,6 +45,14 @@ public class Påfyldning {
                 "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
                 " Påfylder: " + medarbejder.getNavn() + "\n" +
                 kommentar + "\n";
+    }
+
+    public String getVæskeBlandning() {
+        String væskeBlandning = destillatAndele.getFirst().getDestillat().getNewMake();
+        for (int i = 1; i < destillatAndele.size(); i++) {
+            væskeBlandning += ", " + destillatAndele.get(i).getDestillat().getNewMake();
+        }
+        return væskeBlandning;
     }
 
     public List<DestillatAndel> getDestillatAndele() {
@@ -67,5 +73,8 @@ public class Påfyldning {
 
     public Fad getFad() {
         return fad;
+    }
+
+    public void setVæskePåFad(VæskePåFad væskePåFad) {
     }
 }

@@ -29,29 +29,49 @@ public class Controller {
         return fad;
     }
 
-    public static Påfyldning opretPåfyldning(Fad fad, Destillat destillat, Medarbejder medarbejder, double mængde) {
+    public static Påfyldning opretPåfyldning(Fad fad, Medarbejder medarbejder) {
+       return fad.opretPåfyldning(medarbejder);
+    }
+
+    public static void SetVæskePåFad(Fad fad, VæskePåFad væskePåFad) {
+        fad.setVæskePåFad(væskePåFad);
+    }
+
+    public static VæskePåFad opretVæskePåFad() {
+        return new VæskePåFad();
+    }
+
+    public static DestillatAndel opretDestillatAndel(Fad fad, Destillat destillat, double mængde, Påfyldning påfyldning) {
         if (mængde > fad.pladsTilbage()) {
             throw new IllegalArgumentException("Der er ikke plads til den mængde på fadet");
         }
-        Påfyldning påfyldning = fad.dagensPåfyldning();
-        if (påfyldning == null) {
-           påfyldning = fad.opretPåfyldning(medarbejder);
-        }
-        destillat.opretDestillatAndel(mængde, påfyldning);
-        return påfyldning;
+        return destillat.opretDestillatAndel(mængde, påfyldning);
     }
 
+    public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
+        if (!påfyldning.getDestillatAndele().isEmpty()) {
+            påfyldning.tilføjKommentar(kommentar, medarbejder);
 
-    public static void removeDestillatAndel(Fad fad, DestillatAndel destillatAndel) {
-        fad.fjernDestillatAndelFraPåfyldning(destillatAndel);
+            VæskePåFad væskePåFad = fad.getVæskePåFad();
+
+            if (væskePåFad == null) {
+                væskePåFad = opretVæskePåFad();
+                væskePåFad.addFad(fad);
+            }
+
+            væskePåFad.addPåfyldning(påfyldning);
+        } else {
+            fad.removePåfyldning(påfyldning);
+        }
+    }
+
+    public static void removeDestillatAndel(Påfyldning påfyldning, DestillatAndel destillatAndel) {
+        påfyldning.removeDestillatAndel(destillatAndel);
         Destillat destillat = destillatAndel.getDestillat();
         destillat.removeDestillatAndel(destillatAndel);
     }
 
-    public static void afslutPåfyldning(String kommentar, Medarbejder medarbejder, Fad fad) {
-        fad.tilføjKommentarTilPåfyldning(kommentar, medarbejder);
-    }
-
+    // TODO: 16/05/2024 Skal muligvis skiftes ud / udvides
     public static void anullerPåfyldning(Fad fad) {
         fad.anullerPåfyldning();
     }

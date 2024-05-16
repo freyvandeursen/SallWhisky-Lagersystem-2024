@@ -6,6 +6,7 @@ import java.util.List;
 
 public class Fad {
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
+    private VæskePåFad væskePåFad;
     private static int fadnrCounter = 0;
     private int fadnr;
     private String leverandør;
@@ -21,6 +22,10 @@ public class Fad {
         this.størrelse = størrelse;
     }
 
+    public void setVæskePåFad(VæskePåFad væskePåFad) {
+        this.væskePåFad = væskePåFad;
+    }
+
     public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
         Påfyldning påfyldning = new Påfyldning(this, medarbejder);
         påfyldninger.add(påfyldning);
@@ -33,15 +38,7 @@ public class Fad {
         }
     }
 
-    public void fjernDestillatAndelFraPåfyldning(DestillatAndel destillatAndel) {
-        Påfyldning påfyldning = dagensPåfyldning();
-        påfyldning.removeDestillatAndel(destillatAndel);
-
-        if (påfyldning.getDestillatAndele().isEmpty()) {
-            removePåfyldning(påfyldning);
-        }
-    }
-
+    // TODO: 16/05/2024 Dagens påfyldning skal laves om, måske er metoden ikke nødvendig
     public void anullerPåfyldning() {
         Påfyldning dagensPåfyldning = dagensPåfyldning();
         if (dagensPåfyldning != null) {
@@ -54,6 +51,7 @@ public class Fad {
         }
     }
 
+    // TODO: 16/05/2024 Skal bruge væske på fad istedet for
     public double pladsTilbage() {
         double pladsTilbage = størrelse;
         for (Påfyldning påfyldning : påfyldninger) {
@@ -80,12 +78,8 @@ public class Fad {
     }
 
     public void tilføjKommentarTilPåfyldning(String kommentar, Medarbejder medarbejder) {
-        Påfyldning påfyldning = dagensPåfyldning();
-        if (påfyldning != null) {
-            påfyldning.tilføjKommentar(kommentar, medarbejder);
-        }
+            dagensPåfyldning().tilføjKommentar(kommentar, medarbejder);
     }
-
 
     public boolean erLedig() {
         return pladsTilbage() > 0;
@@ -115,11 +109,8 @@ public class Fad {
         return størrelse;
     }
 
-    public boolean erWhisky(){
-        if (!erLedig()) {
-            if (påfyldninger.getLast().getDato().plusYears(3).isAfter(LocalDate.now())) {
-                return true;
-            }
-        } return false;
+    public VæskePåFad getVæskePåFad() {
+        return væskePåFad;
     }
+
 }
