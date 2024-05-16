@@ -5,25 +5,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VæskePåFad {
-    private final List<Fad> fade = new ArrayList<>();
+    private Fad fad;
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
     private final List<Aftapning> aftapninger = new ArrayList<>();
     private double mængde;
 
-    public void addFad(Fad fad) {
-        if (!fade.contains(fad)) {
-            if (!fade.isEmpty()) {
-                nuværendeFad().setVæskePåFad(null);
-            }
-            fade.add(fad);
-            fad.setVæskePåFad(this);
-        }
+    public VæskePåFad(Fad fad) {
+        this.fad = fad;
+    }
+
+    public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
+        Påfyldning påfyldning = new Påfyldning(fad, medarbejder, this);
+        påfyldninger.add(påfyldning);
+        return påfyldning;
     }
 
     public void addPåfyldning(Påfyldning påfyldning) {
         if (!påfyldninger.contains(påfyldning)) {
             påfyldninger.add(påfyldning);
-            påfyldning.setVæskePåFad(this);
         }
         mængde += påfyldning.mængdePåfyldt();
     }
@@ -41,7 +40,7 @@ public class VæskePåFad {
         mængde -= aftapning.getMængde();
 
         if (mængde == 0) {
-            påfyldninger.clear();
+            fad.opretVæskePåFad();
         }
     }
 
@@ -59,9 +58,9 @@ public class VæskePåFad {
     public boolean erWhisky() {
         return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
     }
-    
-    public Fad nuværendeFad() {
-        return fade.getLast();
+
+    public Fad getFad() {
+        return fad;
     }
 
     public double getMængde() {

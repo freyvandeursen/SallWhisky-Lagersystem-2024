@@ -5,8 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Fad {
-    private final List<Påfyldning> påfyldninger = new ArrayList<>();
-    private VæskePåFad væskePåFad;
+    private final List<VæskePåFad> væskerPåFad = new ArrayList<>();
     private static int fadnrCounter = 0;
     private int fadnr;
     private String leverandør;
@@ -22,71 +21,26 @@ public class Fad {
         this.størrelse = størrelse;
     }
 
-    public void setVæskePåFad(VæskePåFad væskePåFad) {
-        this.væskePåFad = væskePåFad;
+    public VæskePåFad opretVæskePåFad() {
+        VæskePåFad væskePåFad = new VæskePåFad(this);
+        væskerPåFad.add(væskePåFad);
+        return væskePåFad;
     }
 
-    public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
-        Påfyldning påfyldning = new Påfyldning(this, medarbejder);
-        påfyldninger.add(påfyldning);
-        return påfyldning;
-    }
-
-    public void removePåfyldning(Påfyldning påfyldning) {
-        if (påfyldninger.contains(påfyldning)) {
-            påfyldninger.remove(påfyldning);
-        }
-    }
-
-    // TODO: 16/05/2024 Dagens påfyldning skal laves om, måske er metoden ikke nødvendig
-    public void anullerPåfyldning() {
-        Påfyldning dagensPåfyldning = dagensPåfyldning();
-        if (dagensPåfyldning != null) {
-            for (Påfyldning påfyldning : påfyldninger) {
-                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
-                    destillatAndel.getDestillat().removeDestillatAndel(destillatAndel);
-                    påfyldning.removeDestillatAndel(destillatAndel);
-                }
-            }
-        }
-    }
-
-    // TODO: 16/05/2024 Skal bruge væske på fad istedet for
     public double pladsTilbage() {
-        double pladsTilbage = størrelse;
-        for (Påfyldning påfyldning : påfyldninger) {
-            pladsTilbage -= påfyldning.mængdePåfyldt();
-        }
-        return pladsTilbage;
-    }
-
-    public Påfyldning sidstePåfyldning() {
-        return påfyldninger.getLast();
-    }
-
-    public Påfyldning dagensPåfyldning() {
-        if (!påfyldninger.isEmpty()) {
-            Påfyldning last = påfyldninger.getLast();
-            if (last.getDato().equals(LocalDate.now())) {
-                return last;
-            } else {
-                return null;
-            }
-        } else {
-            return null;
-        }
-    }
-
-    public void tilføjKommentarTilPåfyldning(String kommentar, Medarbejder medarbejder) {
-            dagensPåfyldning().tilføjKommentar(kommentar, medarbejder);
+        return størrelse - nuværendeVæskePåFad().getMængde();
     }
 
     public boolean erLedig() {
         return pladsTilbage() > 0;
     }
 
-    public List<Påfyldning> getPåfyldninger() {
-        return påfyldninger;
+    public VæskePåFad nuværendeVæskePåFad() {
+        return væskerPåFad.getLast();
+    }
+
+    public List<VæskePåFad> getVæskerPåFad() {
+        return væskerPåFad;
     }
 
     public int getFadnr() {
@@ -108,9 +62,4 @@ public class Fad {
     public double getStørrelse() {
         return størrelse;
     }
-
-    public VæskePåFad getVæskePåFad() {
-        return væskePåFad;
-    }
-
 }
