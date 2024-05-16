@@ -28,7 +28,9 @@ public class Påfyldning {
     }
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
-
+        if (destillatAndele.contains(destillatAndel)) {
+            destillatAndele.remove(destillatAndel);
+        }
     }
 
     public double mængdePåfyldt() {

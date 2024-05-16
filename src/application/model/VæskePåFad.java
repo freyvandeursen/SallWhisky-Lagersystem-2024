@@ -67,4 +67,8 @@ public class VæskePåFad {
     public double getMængde() {
         return mængde;
     }
+
+    public List<Påfyldning> getPåfyldninger() {
+        return påfyldninger;
+    }
 }

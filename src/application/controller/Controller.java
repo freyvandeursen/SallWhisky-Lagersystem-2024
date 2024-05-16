@@ -49,6 +49,7 @@ public class Controller {
     }
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
+
         if (!påfyldning.getDestillatAndele().isEmpty()) {
             påfyldning.tilføjKommentar(kommentar, medarbejder);
 
@@ -60,9 +61,13 @@ public class Controller {
             }
 
             væskePåFad.addPåfyldning(påfyldning);
+
+            System.out.println("VæskePåFad påfyldninger: " + væskePåFad.getPåfyldninger());
         } else {
             fad.removePåfyldning(påfyldning);
         }
+
+        System.out.println("fad påfyldninger: " + fad.getPåfyldninger());
     }
 
     public static void removeDestillatAndel(Påfyldning påfyldning, DestillatAndel destillatAndel) {
