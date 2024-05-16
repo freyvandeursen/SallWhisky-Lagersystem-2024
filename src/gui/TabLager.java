@@ -49,7 +49,7 @@ public class TabLager extends GridPane {
         Fad fad = GuiUtil.getSelectedItem(fadListView);
 
         if (fad != null) {
-            gui.VindueOpretPåfyldning vindueOpretPåfyldning = new gui.VindueOpretPåfyldning(fad);
+            VindueOpretPåfyldning vindueOpretPåfyldning = new VindueOpretPåfyldning(fad);
             vindueOpretPåfyldning.showAndWait();
         } else {
             Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge et fad");

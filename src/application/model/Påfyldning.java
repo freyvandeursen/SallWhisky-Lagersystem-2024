@@ -42,10 +42,12 @@ public class Påfyldning {
 
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        this.kommentar = this.kommentar +
-                "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
-                " Påfylder: " + medarbejder.getNavn() + "\n" +
-                kommentar + "\n";
+        if (!kommentar.isEmpty()) {
+            this.kommentar = this.kommentar +
+                    "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
+                    " Påfylder: " + medarbejder.getNavn() + "\n" +
+                    kommentar + "\n";
+        }
     }
 
     public String getVæskeBlandning() {
@@ -54,6 +56,10 @@ public class Påfyldning {
             væskeBlandning += ", " + destillatAndele.get(i).getDestillat().getNewMake();
         }
         return væskeBlandning;
+    }
+
+    public boolean erTom() {
+        return destillatAndele.isEmpty();
     }
 
     public List<DestillatAndel> getDestillatAndele() {

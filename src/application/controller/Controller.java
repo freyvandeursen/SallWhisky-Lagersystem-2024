@@ -43,7 +43,7 @@ public class Controller {
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
         VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
-        if (!påfyldning.getDestillatAndele().isEmpty()) {
+        if (!påfyldning.erTom()) {
 
             // TODO: 16/05/2024 Medarbejder bør muligvis ikke sendes med her
             påfyldning.tilføjKommentar(kommentar, medarbejder);

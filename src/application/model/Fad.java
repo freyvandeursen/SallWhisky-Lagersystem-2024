@@ -62,4 +62,9 @@ public class Fad {
     public double getStørrelse() {
         return størrelse;
     }
+
+    @Override
+    public String toString() {
+        return "fadnr: " + fadnr + " " + fadtype + " " + oprindelsesland;
+    }
 }
