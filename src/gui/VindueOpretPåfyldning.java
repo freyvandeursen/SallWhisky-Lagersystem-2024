@@ -45,8 +45,8 @@ public class VindueOpretPåfyldning extends Stage {
             alert.setHeaderText("Er du sikker på du lukke vinduet?");
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
-                anullerPåfyldning();
                 this.close();
+                fad.nuværendeVæskePåFad().removePåfyldning(påfyldning);
             }
         });
         this.setScene(scene);
@@ -180,16 +180,12 @@ public class VindueOpretPåfyldning extends Stage {
         this.close();
     }
 
-    private void anullerPåfyldning() {
-        Controller.anullerPåfyldning(fad);
-    }
-
     private void visDestillatMængdeTilbage(Destillat destillat) {
         lblDestillatTilbage.setText("l tilbage: " + destillat.mængdeTilbage());
     }
 
     private void visPladsTilbage() {
-        lblPladsTilbagePåFad.setText("l tilbage på fad: " + fad.pladsTilbage());
+        lblPladsTilbagePåFad.setText("l tilbage på fad: " + (fad.pladsTilbage() - påfyldning.mængdePåfyldt()));
     }
 
     private void fortrydDestillatOverførsel() {
@@ -213,7 +209,7 @@ public class VindueOpretPåfyldning extends Stage {
             alert.showAndWait();
         }
 
-        if (errorNotOcurred && mængde > fad.pladsTilbage()) {
+        if (errorNotOcurred && mængde > (fad.pladsTilbage() - påfyldning.mængdePåfyldt())) {
             errorNotOcurred = false;
             alert.setContentText("Der er ikke plads i fadet til den angivet mængde");
             alert.showAndWait();
@@ -231,7 +227,12 @@ public class VindueOpretPåfyldning extends Stage {
         double mængde = txtMængde.getDoubleValue();
         Destillat destillat = destillatListView.getSelectionModel().getSelectedItem();
         if (validateInput(destillat, mængde)) {
-            Controller.opretDestillatAndel(fad, destillat, mængde, påfyldning);
+            try {
+                Controller.opretDestillatAndel(fad, destillat, mængde, påfyldning);
+            } catch (IllegalArgumentException e) {
+                Alert alert = new Alert(Alert.AlertType.WARNING, "Der er ikke nok destillat tilbage til at oprette påfyldningen");
+                alert.show();
+            }
             updateFields(destillat);
         }
     }
@@ -239,7 +240,7 @@ public class VindueOpretPåfyldning extends Stage {
     private void updateFields(Destillat destillat) {
         visDestillatMængdeTilbage(destillat);
         visPladsTilbage();
-        destillatAndelListView.getItems().setAll(Controller.dagensPåfyldninger(fad));
+        destillatAndelListView.getItems().setAll(påfyldning.getDestillatAndele());
     }
 
 }

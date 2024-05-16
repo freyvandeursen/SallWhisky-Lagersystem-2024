@@ -38,7 +38,7 @@ public class FærdigProdukt {
         for (Aftapning aftapning : aftapninger) {
             totalmængde += aftapning.getMængde();
         }
-        return totalmængde;
+        return totalmængde + vandMængde;
     }
 
     public int muligeFlaskeFyldninger(double flaskeStørrelse) {

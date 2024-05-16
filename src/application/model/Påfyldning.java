@@ -3,19 +3,18 @@ package application.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class Påfyldning {
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
-    private Medarbejder medarbejder;
     private Fad fad;
-    private LocalDate dato = LocalDate.now();
+    private VæskePåFad væskePåFad;
+    private Medarbejder medarbejder;
     private String kommentar = "";
+    private LocalDate dato = LocalDate.now();
 
-    public Påfyldning(Fad fad, Medarbejder medarbejder) {
+    public Påfyldning(Fad fad, Medarbejder medarbejder, VæskePåFad væskePåFad) {
         this.fad = fad;
         this.medarbejder = medarbejder;
         medarbejder.addPåfyldning(this);
@@ -28,7 +27,9 @@ public class Påfyldning {
     }
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
-
+        if (destillatAndele.contains(destillatAndel)) {
+            destillatAndele.remove(destillatAndel);
+        }
     }
 
     public double mængdePåfyldt() {
@@ -73,8 +74,5 @@ public class Påfyldning {
 
     public Fad getFad() {
         return fad;
-    }
-
-    public void setVæskePåFad(VæskePåFad væskePåFad) {
     }
 }

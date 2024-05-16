@@ -97,7 +97,4 @@ public class Destillat {
     public String toString() {
         return getNewMake();
     }
-
-
-
 }

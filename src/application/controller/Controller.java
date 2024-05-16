@@ -25,55 +25,39 @@ public class Controller {
 
     public static Fad opretFad(String leverandør, String oprindelsesland, String fadtype, double størrelse) {
         Fad fad = new Fad(leverandør, oprindelsesland, fadtype, størrelse);
+        fad.opretVæskePåFad();
         Storage.addFad(fad);
         return fad;
     }
 
     public static Påfyldning opretPåfyldning(Fad fad, Medarbejder medarbejder) {
-       return fad.opretPåfyldning(medarbejder);
+       return fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
     }
 
-    public static void SetVæskePåFad(Fad fad, VæskePåFad væskePåFad) {
-        fad.setVæskePåFad(væskePåFad);
-    }
-
-    public static VæskePåFad opretVæskePåFad() {
-        return new VæskePåFad();
-    }
-
-    public static DestillatAndel opretDestillatAndel(Fad fad, Destillat destillat, double mængde, Påfyldning påfyldning) {
-        if (mængde > fad.pladsTilbage()) {
+    public static DestillatAndel opretDestillatAndel(Fad fad, Destillat destillat, double mængde, Påfyldning påfyldning) throws IllegalArgumentException {
+        if ((mængde > fad.pladsTilbage() - påfyldning.mængdePåfyldt()) || mængde > destillat.mængdeTilbage()) {
             throw new IllegalArgumentException("Der er ikke plads til den mængde på fadet");
         }
         return destillat.opretDestillatAndel(mængde, påfyldning);
     }
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
+        VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
         if (!påfyldning.getDestillatAndele().isEmpty()) {
+
+            // TODO: 16/05/2024 Medarbejder bør muligvis ikke sendes med her
             påfyldning.tilføjKommentar(kommentar, medarbejder);
-
-            VæskePåFad væskePåFad = fad.getVæskePåFad();
-
-            if (væskePåFad == null) {
-                væskePåFad = opretVæskePåFad();
-                væskePåFad.addFad(fad);
-            }
-
             væskePåFad.addPåfyldning(påfyldning);
         } else {
-            fad.removePåfyldning(påfyldning);
+            væskePåFad.removePåfyldning(påfyldning);
         }
     }
+
 
     public static void removeDestillatAndel(Påfyldning påfyldning, DestillatAndel destillatAndel) {
         påfyldning.removeDestillatAndel(destillatAndel);
         Destillat destillat = destillatAndel.getDestillat();
         destillat.removeDestillatAndel(destillatAndel);
-    }
-
-    // TODO: 16/05/2024 Skal muligvis skiftes ud / udvides
-    public static void anullerPåfyldning(Fad fad) {
-        fad.anullerPåfyldning();
     }
 
     public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
@@ -100,6 +84,7 @@ public class Controller {
         Destillat destillat1 = opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79, med1, mb1);
         Destillat destillat2 = opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, med2, mb2);
         Destillat destillat3 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3, mb3);
+        Destillat destillat4 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 30, 52, med3, mb3);
 
         setRygemateriale(destillat3, "Halm");
         setKommentar(destillat1, "Se! En kommentar på destillat 1");
@@ -127,15 +112,6 @@ public class Controller {
             }
         }
         return ikkeFyldteFade;
-    }
-
-    public static List<DestillatAndel> dagensPåfyldninger(Fad fad) {
-        List<DestillatAndel> destillatAndele = new ArrayList<>();
-        Påfyldning påfyldning = fad.dagensPåfyldning();
-        if (påfyldning != null) {
-            destillatAndele.addAll(påfyldning.getDestillatAndele());
-        }
-        return destillatAndele;
     }
 
     public static List<Destillat> getDestillater() {
