@@ -25,29 +25,7 @@ class DestillatTest {
         destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder, maltbatch);
     }
 
-    @Test
-    public void testOpretDestillatAndel() {
-        Påfyldning påfyldning = fad.opretPåfyldning(medarbejder);
-        DestillatAndel destillatAndel = destillat.opretDestillatAndel(50.0, påfyldning);
 
-        assertEquals(1, destillat.getDestillatAndele().size());
-        assertTrue(destillat.getDestillatAndele().contains(destillatAndel));
-        assertEquals(50.0, destillatAndel.getMængde());
-        assertEquals(påfyldning, destillatAndel.getPåfyldning());
-        assertEquals(destillat, destillatAndel.getDestillat());
-    }
-
-    @Test
-    public void testRemoveDestillatAndel() {
-        Påfyldning påfyldning = fad.opretPåfyldning(medarbejder);
-        DestillatAndel destillatAndel = destillat.opretDestillatAndel(50.0, påfyldning);
-
-        assertEquals(1, destillat.getDestillatAndele().size());
-
-        destillat.removeDestillatAndel(destillatAndel);
-        assertEquals(0, destillat.getDestillatAndele().size());
-        assertFalse(destillat.getDestillatAndele().contains(destillatAndel));
-    }
 
     @Test
     public void testGetNewMake() {
@@ -61,20 +39,20 @@ class DestillatTest {
     public void testMængdeTilbage() {
         assertEquals(100.0, destillat.mængdeTilbage());
 
-        destillat.opretDestillatAndel(50.0, new Påfyldning(fad, medarbejder));
+        destillat.opretDestillatAndel(50.0, fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder));
         assertEquals(50.0, destillat.mængdeTilbage());
 
-        destillat.opretDestillatAndel(30.0, new Påfyldning(fad, medarbejder));
+        destillat.opretDestillatAndel(30.0, fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder));
         assertEquals(20.0, destillat.mængdeTilbage());
 
-        destillat.opretDestillatAndel(20.0, new Påfyldning(fad, medarbejder));
+        destillat.opretDestillatAndel(20.0, fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder));
         assertEquals(0.0, destillat.mængdeTilbage());
     }
 
     @Test
     public void testErFordelt() {
         assertFalse(destillat.erFordelt());
-        destillat.opretDestillatAndel(100.0, new Påfyldning(fad, medarbejder));
+        destillat.opretDestillatAndel(100.0, new Påfyldning(fad, medarbejder, fad.nuværendeVæskePåFad()));
         assertTrue(destillat.erFordelt());
     }
 

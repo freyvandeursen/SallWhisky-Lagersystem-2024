@@ -24,7 +24,7 @@ class PåfyldningTest {
         maltbatch = new Maltbatch("Byg", "Peters mark");
         destillat = new Destillat(LocalDate.of(2021, 05, 13), LocalDate.of(2024, 05, 13), 30, 60, medarbejder, maltbatch);
         fad = new Fad("Barrels", "Spanien", "Cherry", 30);
-        påfyldning = new Påfyldning(fad, medarbejder);
+        påfyldning = fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
     }
 
     @Test

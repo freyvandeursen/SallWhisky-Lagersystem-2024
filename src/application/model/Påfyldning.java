@@ -3,20 +3,18 @@ package application.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class Påfyldning {
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
-    private Medarbejder medarbejder;
     private Fad fad;
-    private LocalDate dato = LocalDate.now();
-    private String kommentar = "";
     private VæskePåFad væskePåFad;
+    private Medarbejder medarbejder;
+    private String kommentar = "";
+    private LocalDate dato = LocalDate.now();
 
-    public Påfyldning(Fad fad, Medarbejder medarbejder) {
+    public Påfyldning(Fad fad, Medarbejder medarbejder, VæskePåFad væskePåFad) {
         this.fad = fad;
         this.medarbejder = medarbejder;
         medarbejder.addPåfyldning(this);
@@ -44,10 +42,24 @@ public class Påfyldning {
 
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        this.kommentar = this.kommentar +
-                "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
-                " Påfylder: " + medarbejder.getNavn() + "\n" +
-                kommentar + "\n";
+        if (!kommentar.isEmpty()) {
+            this.kommentar = this.kommentar +
+                    "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
+                    " Påfylder: " + medarbejder.getNavn() + "\n" +
+                    kommentar + "\n";
+        }
+    }
+
+    public String getVæskeBlandning() {
+        String væskeBlandning = destillatAndele.getFirst().getDestillat().getNewMake();
+        for (int i = 1; i < destillatAndele.size(); i++) {
+            væskeBlandning += ", " + destillatAndele.get(i).getDestillat().getNewMake();
+        }
+        return væskeBlandning;
+    }
+
+    public boolean erTom() {
+        return destillatAndele.isEmpty();
     }
 
     public List<DestillatAndel> getDestillatAndele() {

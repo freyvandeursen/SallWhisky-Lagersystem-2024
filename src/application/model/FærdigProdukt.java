@@ -7,46 +7,49 @@ import java.util.List;
 public class FærdigProdukt {
     private final List<Flaske> flasker = new ArrayList<>();
     private final List<Aftapning> aftapninger = new ArrayList<>();
+    private static int whiskyIdCounter = 0;
+    private int whiskyId;
     private String navn;
     private double vandMængde;
     private LocalDate dato;
 
-
-    public FærdigProdukt(String navn, double vandMængde, double totalMængde, double alkoholProcent, LocalDate dato) {
+    public FærdigProdukt(String navn, double vandMængde, LocalDate dato) {
+        this.whiskyId = ++whiskyIdCounter;
         this.navn = navn;
         this.vandMængde = vandMængde;
         this.dato = dato;
     }
 
+    public Aftapning opretAftapning(VæskePåFad væskePåFad, double mængde) {
+        Aftapning aftapning = new Aftapning(væskePåFad, mængde, this);
+        aftapninger.add(aftapning);
+        return aftapning;
+    }
+
     public Flaske opretFlaske(double størrelse) {
-        Flaske flaske = new Flaske(størrelse);
+        Flaske flaske = new Flaske(størrelse, (flasker.size() + 1), this);
         flasker.add(flaske);
         return flaske;
     }
 
-    public double getTotalMængde() {
-        double totalMængde = 0;
-        if (aftapninger != null) {
-            for (Aftapning aftapning : aftapninger) {
-                totalMængde += aftapning.getMængde();
-            }
-        } return totalMængde;
+    public int fyldteFlasker() {
+        return flasker.size();
     }
 
-    public double getTotalMængdeMVand() {
-        return getTotalMængde() + vandMængde;
-    }
-
-    public double getAlkoholProcent() {
-        double totalAlkoholProcent = 0;
-        double mængdeWhisky = 0;
-        int sizeMeasure = 0;
+    public double whiskyMængde() {
+        double totalmængde = 0;
         for (Aftapning aftapning : aftapninger) {
-            totalAlkoholProcent += aftapning.getVæskePåFad().getAlkoholProcent();
-            sizeMeasure++;
+            totalmængde += aftapning.getMængde();
         }
-        totalAlkoholProcent = totalAlkoholProcent / sizeMeasure;
-        double totalMængdeAlkohol = totalAlkoholProcent / 100 * getTotalMængde();
-        return totalMængdeAlkohol / getTotalMængdeMVand() * 100;
+        return totalmængde;
     }
+
+    public double totalMængde() {
+        return whiskyMængde() + vandMængde;
+    }
+
+    public int muligeFlaskeFyldninger(double flaskeStørrelse) {
+        return (int) (whiskyMængde() / flaskeStørrelse);
+    }
+
 }
