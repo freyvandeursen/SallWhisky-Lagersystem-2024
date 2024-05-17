@@ -64,4 +64,28 @@ public class FærdigProdukt {
     public void setVandMængde(double vandMængde) {
         this.vandMængde = vandMængde;
     }
+
+    public List<Aftapning> getAftapninger() {
+        List<Aftapning> aftapninger = new ArrayList<>();
+        for (Aftapning aftapning : aftapninger) {
+            if (aftapning != null) {
+                aftapninger.add(aftapning);
+            }
+        }
+        return aftapninger;
+    }
+
+    public Double getAlkoholProcent() {
+        double alkoholProcent = 0;
+        double totalAlkoholMængde = 0;
+        for (Aftapning aftapning : aftapninger) {
+            for (Påfyldning påfyldning : aftapning.getVæskePåFad().getPåfyldninger()) {
+                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
+                    totalAlkoholMængde += destillatAndel.getAlkoholMængde();
+                }
+            }
+        }
+        alkoholProcent = totalAlkoholMængde / totalMængde() + 100;
+        return null;
+    }
 }

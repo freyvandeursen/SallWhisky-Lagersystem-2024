@@ -21,8 +21,9 @@ public class VindueOpretProdukt extends Stage {
     private final ComboBox<Medarbejder> medarbejderComboBox = new ComboBox<>();
     private TextField txtVand = new TextField();
     private TextArea txaKommentar = new TextArea();
-
-    //Sorry
+    private Label lblMængde = new Label("Mængde: ");
+    private Label lblTotalFlasker = new Label("Flasker: ");
+    private Label lblAlkoholProcent = new Label("Alkoholprocent: ");
     FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
 
     public VindueOpretProdukt(String title) {
@@ -114,7 +115,7 @@ public class VindueOpretProdukt extends Stage {
         centerPane.add(transferContainer, 1, 1);
 
         //Højre side
-        centerPane.add(new Label("Færdig proddukt: "), 2, 0);
+        centerPane.add(new Label("Færdig produkt: "), 2, 0);
         centerPane.add(lswAftapninger, 2, 1);
         centerPane.add(new Label("Produkt mængde: "), 2, 2);
 
@@ -136,8 +137,17 @@ public class VindueOpretProdukt extends Stage {
             errorOccured = true;
         }
         Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
-        lswAftapninger.getItems().add(aftapning);
+        updateFields();
+
     }
+
+    private void updateFields() {
+        lswAftapninger.getItems().setAll(færdigProdukt.getAftapninger());
+        lblMængde.setText("Mængde: " + færdigProdukt.totalMængde());
+        lblAlkoholProcent.setText("Alkohol procent: " + færdigProdukt.getAlkoholProcent());
+        lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.75));
+    }
+
 
     private GridPane createBottomLayout() {
         GridPane bottomPane = new GridPane();
@@ -163,9 +173,6 @@ public class VindueOpretProdukt extends Stage {
         vLeft.setPrefHeight(height);
 
         //Labels + button under medarbejder combobox
-        Label lblTotalMængde = new Label("Total mængde: ");
-        Label lblAlkoholProcent = new Label("Alkohol procent: ");
-        Label lblFlasker = new Label("Flasker: ");
         Button btnAnnuller = new Button("Annuller");
 
 
@@ -173,9 +180,12 @@ public class VindueOpretProdukt extends Stage {
         leftContainer.add(vLeft,0,0);
         leftContainer.add(new Label("Vandmængde: "),0,1);
         leftContainer.add(txtVand,0,2);
-        leftContainer.add(lblTotalMængde,0,3);
+        txtVand.textProperty().addListener((observable, ov, nv) -> {
+            updateFields();
+        });
+        leftContainer.add(lblMængde,0,3);
         leftContainer.add(lblAlkoholProcent,0,4);
-        leftContainer.add(lblFlasker,0,5);
+        leftContainer.add(lblTotalFlasker,0,5);
         leftContainer.add(btnAnnuller,0,6);
 
         //Diverse tilføjelse til pane

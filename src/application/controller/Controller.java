@@ -71,7 +71,7 @@ public class Controller {
     }
 
     public static Aftapning opretAftapning(VæskePåFad væskePåFad, double mængde, FærdigProdukt færdigProdukt) {
-        Aftapning aftapning = new Aftapning(væskePåFad, mængde, færdigProdukt);
+        Aftapning aftapning = færdigProdukt.opretAftapning(væskePåFad, mængde);
         return aftapning;
     }
 

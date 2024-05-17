@@ -37,7 +37,7 @@ public class TabDestillater extends GridPane {
     }
 
     private void openVindueOpretDestillat() {
-        VindueOpretDestillat vindueOpretDestillat = new VindueOpretDestillat();
+        VindueOpretDestillat vindueOpretDestillat = new VindueOpretDestillat("Opret Destillat");
         vindueOpretDestillat.showAndWait();
     }
     private void openVindueOpretMaltbach(){

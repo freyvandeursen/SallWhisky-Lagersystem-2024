@@ -17,6 +17,14 @@ public class Aftapning {
         return mængde;
     }
 
+    public VæskePåFad getVæskePåFad() {
+        return væskePåFad;
+    }
+
+    public FærdigProdukt getFærdigProdukt() {
+        return færdigProdukt;
+    }
+
     @Override
     public String toString() {
         return "Aftapning{" +

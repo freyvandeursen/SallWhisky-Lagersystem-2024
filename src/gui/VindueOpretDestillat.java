@@ -39,12 +39,12 @@ public class VindueOpretDestillat extends Stage {
     private ObjectProperty<Double> valuePropertyMængde = new SimpleObjectProperty<Double>();
     private ObjectProperty<Double> valuePropertyProcent = new SimpleObjectProperty<Double>();
 
-    public VindueOpretDestillat () {
+    public VindueOpretDestillat (String title) {
         // visuelle stil
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
         this.setResizable(false);
-        this.setTitle("Opret Destillat");
+        this.setTitle(title);
 
         this.setMinHeight(100);
         this.setMinWidth(100);
