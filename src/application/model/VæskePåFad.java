@@ -1,13 +1,67 @@
 package application.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class VæskePåFad {
+    private Fad fad;
+    private final List<Påfyldning> påfyldninger = new ArrayList<>();
+    private final List<Aftapning> aftapninger = new ArrayList<>();
     private double mængde;
-    private List<Påfyldning> påfyldninger = new ArrayList<>();
-    private List<Fad> fade = new ArrayList<>();
-    private List<Aftapning> aftapninger = new ArrayList<>();
+
+    public VæskePåFad(Fad fad) {
+        this.fad = fad;
+    }
+
+    public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
+        Påfyldning påfyldning = new Påfyldning(fad, medarbejder, this);
+        påfyldninger.add(påfyldning);
+        return påfyldning;
+    }
+
+    public void addPåfyldning(Påfyldning påfyldning) {
+        if (!påfyldninger.contains(påfyldning)) {
+            påfyldninger.add(påfyldning);
+        }
+        mængde += påfyldning.mængdePåfyldt();
+    }
+
+    public void removePåfyldning(Påfyldning påfyldning) {
+        if (påfyldninger.contains(påfyldning)) {
+            påfyldninger.remove(påfyldning);
+        }
+    }
+
+    public void addAftapning(Aftapning aftapning) {
+        if (!aftapninger.contains(aftapning)) {
+            aftapninger.add(aftapning);
+        }
+        mængde -= aftapning.getMængde();
+
+        if (mængde == 0) {
+            fad.opretVæskePåFad();
+        }
+    }
+
+    public String getVæske() {
+        String væske = "Fadet er tomt";
+        if (!påfyldninger.isEmpty()) {
+            væske = påfyldninger.getFirst().getVæskeBlandning();
+            for (int i = 1; i < påfyldninger.size(); i++) {
+                væske += påfyldninger.get(i).getVæskeBlandning();
+            }
+        }
+        return væske;
+    }
+
+    public boolean erWhisky() {
+        return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
+    }
+
+    public Fad getFad() {
+        return fad;
+    }
 
     public double getMængde() {
         return mængde;
@@ -15,24 +69,5 @@ public class VæskePåFad {
 
     public List<Påfyldning> getPåfyldninger() {
         return påfyldninger;
-    }
-
-    public List<Fad> getFade() {
-        return fade;
-    }
-
-    public List<Aftapning> getAftapninger() {
-        return aftapninger;
-    }
-
-    public double getAlkoholProcent(){
-        double alkoholProcent = 0;
-        int sizeMeasure = 0;
-        for (Påfyldning påfyldning : påfyldninger) {
-            for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
-                alkoholProcent += destillatAndel.getDestillat().getAlkoholprocent();
-                sizeMeasure++;
-            }
-        } return alkoholProcent / sizeMeasure;
     }
 }

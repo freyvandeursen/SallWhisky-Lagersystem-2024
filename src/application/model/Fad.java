@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Fad {
-    private final List<Påfyldning> påfyldninger = new ArrayList<>();
+    private final List<VæskePåFad> væskerPåFad = new ArrayList<>();
     private static int fadnrCounter = 0;
     private int fadnr;
     private String leverandør;
@@ -21,78 +21,26 @@ public class Fad {
         this.størrelse = størrelse;
     }
 
-    public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
-        Påfyldning påfyldning = new Påfyldning(this, medarbejder);
-        påfyldninger.add(påfyldning);
-        return påfyldning;
-    }
-
-    public void removePåfyldning(Påfyldning påfyldning) {
-        if (påfyldninger.contains(påfyldning)) {
-            påfyldninger.remove(påfyldning);
-        }
-    }
-
-    public void fjernDestillatAndelFraPåfyldning(DestillatAndel destillatAndel) {
-        Påfyldning påfyldning = dagensPåfyldning();
-        påfyldning.removeDestillatAndel(destillatAndel);
-
-        if (påfyldning.getDestillatAndele().isEmpty()) {
-            removePåfyldning(påfyldning);
-        }
-    }
-
-    public void anullerPåfyldning() {
-        Påfyldning dagensPåfyldning = dagensPåfyldning();
-        if (dagensPåfyldning != null) {
-            for (Påfyldning påfyldning : påfyldninger) {
-                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
-                    destillatAndel.getDestillat().removeDestillatAndel(destillatAndel);
-                    påfyldning.removeDestillatAndel(destillatAndel);
-                }
-            }
-        }
+    public VæskePåFad opretVæskePåFad() {
+        VæskePåFad væskePåFad = new VæskePåFad(this);
+        væskerPåFad.add(væskePåFad);
+        return væskePåFad;
     }
 
     public double pladsTilbage() {
-        double pladsTilbage = størrelse;
-        for (Påfyldning påfyldning : påfyldninger) {
-            pladsTilbage -= påfyldning.mængdePåfyldt();
-        }
-        return pladsTilbage;
+        return størrelse - nuværendeVæskePåFad().getMængde();
     }
-
-    public Påfyldning sidstePåfyldning() {
-        return påfyldninger.getLast();
-    }
-
-    public Påfyldning dagensPåfyldning() {
-        if (!påfyldninger.isEmpty()) {
-            Påfyldning last = påfyldninger.getLast();
-            if (last.getDato().equals(LocalDate.now())) {
-                return last;
-            } else {
-                return null;
-            }
-        } else {
-            return null;
-        }
-    }
-
-    public void tilføjKommentarTilPåfyldning(String kommentar, Medarbejder medarbejder) {
-        Påfyldning påfyldning = dagensPåfyldning();
-        if (påfyldning != null) {
-            påfyldning.tilføjKommentar(kommentar, medarbejder);
-        }
-    }
-
 
     public boolean erLedig() {
         return pladsTilbage() > 0;
     }
 
-    public List<Påfyldning> getPåfyldninger() {
-        return påfyldninger;
+    public VæskePåFad nuværendeVæskePåFad() {
+        return væskerPåFad.getLast();
+    }
+
+    public List<VæskePåFad> getVæskerPåFad() {
+        return væskerPåFad;
     }
 
     public int getFadnr() {
@@ -115,11 +63,8 @@ public class Fad {
         return størrelse;
     }
 
-    public boolean erWhisky(){
-        if (!erLedig()) {
-            if (påfyldninger.getLast().getDato().plusYears(3).isAfter(LocalDate.now())) {
-                return true;
-            }
-        } return false;
+    @Override
+    public String toString() {
+        return "fadnr: " + fadnr + " " + fadtype + " " + oprindelsesland;
     }
 }

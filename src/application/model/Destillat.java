@@ -50,7 +50,7 @@ public class Destillat {
     }
 
     public String getNewMake() {
-        return rygemateriale != null ? "New make " + this.newMake + "P" : "New make " + this.newMake + "";
+        return rygemateriale != null ? "NM " + this.newMake + "P" : "NM " + this.newMake + "";
     }
 
     public boolean erFordelt() {
@@ -97,7 +97,4 @@ public class Destillat {
     public String toString() {
         return getNewMake();
     }
-
-
-
 }

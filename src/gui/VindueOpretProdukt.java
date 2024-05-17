@@ -1,0 +1,165 @@
+package gui;
+
+import application.model.Aftapning;
+import application.model.DestillatAndel;
+import application.model.Fad;
+import application.model.Medarbejder;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.text.Font;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import storage.Storage;
+
+public class VindueOpretProdukt extends Stage {
+
+    private ListView<Fad> lswFad = new ListView<>();
+    private ListView<Aftapning> lswAftapninger = new ListView<>();
+    private TextField txtLiter = new TextField();
+    private final ComboBox<Medarbejder> medarbejderComboBox = new ComboBox<>();
+    private TextField txtVand = new TextField();
+    private TextArea txaKommentar = new TextArea();
+
+    public VindueOpretProdukt(String title) {
+        initStage();
+        int prefWidth = 480, prefHeight = 540;
+        BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
+        borderPane.setPrefSize(prefWidth, prefHeight);
+        Scene scene = new Scene(borderPane, prefWidth, prefHeight);
+        this.setScene(scene);
+    }
+
+    private void initStage() {
+        this.initStyle(StageStyle.UTILITY);
+        this.initModality(Modality.APPLICATION_MODAL);
+        this.setResizable(false);
+        this.setTitle("Opret Færdig Produkt");
+    }
+
+    private BorderPane createMainLayout(int prefWidth, int prefHeight) {
+        BorderPane borderPane = new BorderPane();
+        borderPane.setPadding(new Insets(20));
+        borderPane.setTop(createTopLayout());
+        borderPane.setCenter(createCenterLayout());
+        borderPane.setBottom(createBottomLayout());
+        return borderPane;
+    }
+
+    private GridPane createTopLayout() {
+        GridPane topPane = new GridPane();
+        ColumnConstraints columnConstraints = new ColumnConstraints();
+        columnConstraints.setHgrow(Priority.ALWAYS);
+        topPane.getColumnConstraints().addAll(columnConstraints);
+
+        Label lblTitel = new Label("Opret Færdig Produkt");
+        lblTitel.setFont(new Font(24));
+
+        topPane.add(lblTitel, 0, 0);
+        return topPane;
+    }
+
+    private GridPane createCenterLayout() {
+        GridPane centerPane = new GridPane();
+        centerPane.setVgap(5);
+        centerPane.setHgap(20);
+        centerPane.setVgap(5);
+        centerPane.setHgap(20);
+        centerPane.setPadding(new Insets(15, 0, 0, 0));
+        int widthSide = 170;
+        int widthCenter = 60;
+        int height = 200;
+        GridPane transferContainer = new GridPane();
+        transferContainer.setPrefSize(60, 200);
+
+        RowConstraints row1 = new RowConstraints();
+        row1.setVgrow(Priority.ALWAYS);
+        transferContainer.getRowConstraints().addAll(row1);
+
+        //Textfield i midten
+        txtLiter.setPrefWidth(50);
+        HBox mængdeBox = new HBox(5, txtLiter, new Label("l."));
+        mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
+
+        //Centerknapper
+        Button btnTransfer = new Button("->>");
+        btnTransfer.setPrefWidth(60);
+
+        Button btnRemove = new Button("<<-");
+        btnRemove.setPrefWidth(60);
+
+        VBox transferButtons = new VBox(10, mængdeBox, btnTransfer, btnRemove);
+
+        transferContainer.add(transferButtons, 0, 1);
+
+        lswFad.setPrefSize(widthSide, 200);
+        lswAftapninger.setPrefSize(widthSide, 200);
+
+        // Tilføjelse af diverse til pane
+
+        //Venstre side
+        centerPane.add(new Label("Fade: "), 0, 0);
+        centerPane.add(lswFad, 0, 1);
+        centerPane.add(new Label("Mængde: "), 0, 2);
+
+        //Midten
+        centerPane.add(transferContainer, 1, 1);
+
+        //Højre side
+        centerPane.add(new Label("Færdig proddukt: "), 2, 0);
+        centerPane.add(lswAftapninger, 2, 1);
+        centerPane.add(new Label("Produkt mængde: "), 2, 2);
+
+        //Return
+        return centerPane;
+    }
+
+    private GridPane createBottomLayout() {
+        GridPane bottomPane = new GridPane();
+        bottomPane.setVgap(5);
+        bottomPane.setHgap(20);
+        int height = 90;
+        bottomPane.setPrefHeight(height);
+
+        //Opsætning af kommentar felt / højre side
+        txaKommentar.setMaxWidth(170);
+        txaKommentar.setWrapText(true);
+        Button btnOpret = new Button("Opret");
+        VBox vRight = new VBox(5, new Label("Kommentar:"), txaKommentar, btnOpret);
+        vRight.setPrefSize(170, height);
+
+        //Opsætning af venstre side af bottom
+        GridPane leftContainer = new GridPane();
+        leftContainer.setPrefHeight(height);
+        medarbejderComboBox.setPrefWidth(170);
+        medarbejderComboBox.getItems().setAll(Storage.getMedarbejdere());
+        medarbejderComboBox.getSelectionModel().selectFirst();
+        VBox vLeft = new VBox(5, new Label("Medarbejder:"), medarbejderComboBox);
+        vLeft.setPrefHeight(height);
+
+        //Labels + button under medarbejder combobox
+        Label lblTotalMængde = new Label("Total mængde: ");
+        Label lblAlkoholProcent = new Label("Alkohol procent: ");
+        Label lblFlasker = new Label("Flasker: ");
+        Button btnAnnuller = new Button("Annuller");
+
+
+        //LeftContainer add
+        leftContainer.add(vLeft,0,0);
+        leftContainer.add(new Label("Vandmængde: "),0,1);
+        leftContainer.add(txtVand,0,2);
+        leftContainer.add(lblTotalMængde,0,3);
+        leftContainer.add(lblAlkoholProcent,0,4);
+        leftContainer.add(lblFlasker,0,5);
+        leftContainer.add(btnAnnuller,0,6);
+
+        //Diverse tilføjelse til pane
+        bottomPane.add(vRight, 5, 0);
+        bottomPane.add(leftContainer,0,0);
+
+        return bottomPane;
+    }
+}

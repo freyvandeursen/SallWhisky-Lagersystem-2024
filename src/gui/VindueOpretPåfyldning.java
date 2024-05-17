@@ -6,7 +6,6 @@ import gui.util.NumericTextField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -20,8 +19,9 @@ import java.util.Optional;
 
 public class VindueOpretPåfyldning extends Stage {
     private Fad fad;
+    private Påfyldning påfyldning;
     private final Label lblFadnr = new Label();
-    private final Label lblDestillatTilbage = new Label("l. tilbage: ");
+    private final Label lblDestillatTilbage = new Label("l tilbage: ");
     private final Label lblPladsTilbagePåFad = new Label();
     private final NumericTextField txtMængde = new NumericTextField();
     private final TextArea txaKommentar = new TextArea();
@@ -31,6 +31,8 @@ public class VindueOpretPåfyldning extends Stage {
 
     public VindueOpretPåfyldning(Fad fad) {
         this.fad = fad;
+        // TODO: 16/05/2024 Log in så en medarbejder også sendes med til vinduet
+        this.påfyldning = Controller.opretPåfyldning(fad, new Medarbejder("Venter på todo"));
         initStage();
         int prefWidth = 480, prefHeight = 440;
         BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
@@ -43,8 +45,8 @@ public class VindueOpretPåfyldning extends Stage {
             alert.setHeaderText("Er du sikker på du lukke vinduet?");
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
-                anullerPåfyldning();
                 this.close();
+                fad.nuværendeVæskePåFad().removePåfyldning(påfyldning);
             }
         });
         this.setScene(scene);
@@ -93,18 +95,18 @@ public class VindueOpretPåfyldning extends Stage {
         transferContainer.setPrefSize(60, 200);
 
         txtMængde.setPrefWidth(50);
-        HBox mængdeBox = new HBox(5, txtMængde, new Label("l."));
+        HBox mængdeBox = new HBox(5, txtMængde, new Label("l"));
         mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
 
         RowConstraints row1 = new RowConstraints();
         row1.setVgrow(Priority.ALWAYS);
         transferContainer.getRowConstraints().addAll(row1);
 
-        Button btnTransfer = new Button("->>");
+        Button btnTransfer = new Button("»");
         btnTransfer.setOnAction(event -> opretDestillatOverførsel());
         btnTransfer.setPrefWidth(60);
 
-        Button btnRemove = new Button("<<-");
+        Button btnRemove = new Button("«");
         btnRemove.setOnAction(event -> fortrydDestillatOverførsel());
         btnRemove.setPrefWidth(60);
 
@@ -118,7 +120,7 @@ public class VindueOpretPåfyldning extends Stage {
             visDestillatMængdeTilbage(newDestillat);
         });
         destillatAndelListView.setPrefSize(widthSide, 200);
-        destillatAndelListView.getItems().setAll(Controller.dagensPåfyldninger(fad));
+        destillatAndelListView.getItems().setAll(påfyldning.getDestillatAndele());
 
         centerPane.add(new Label("Destillater:"), 0, 0);
         centerPane.add(destillatListView, 0, 1);
@@ -130,7 +132,7 @@ public class VindueOpretPåfyldning extends Stage {
 
         centerPane.add(lblDestillatTilbage, 0, 2);
 
-        lblPladsTilbagePåFad.setText("l. tilbage på fad: " + fad.pladsTilbage());
+        lblPladsTilbagePåFad.setText("l tilbage på fad: " + fad.pladsTilbage());
         centerPane.add(lblPladsTilbagePåFad, 2, 2);
         return centerPane;
     }
@@ -146,7 +148,7 @@ public class VindueOpretPåfyldning extends Stage {
         txaKommentar.setWrapText(true);
         VBox vLeft = new VBox(5, new Label("Kommentar:"), txaKommentar);
         vLeft.setPrefSize(170, height);
-        bottomPane.add(vLeft, 0, 0);
+        bottomPane.add(vLeft, 2, 0);
 
         GridPane leftContainer = new GridPane();
         medarbejderComboBox.setPrefWidth(170);
@@ -161,7 +163,7 @@ public class VindueOpretPåfyldning extends Stage {
         leftContainer.add(vRight, 0, 0);
         leftContainer.add(btnAfslutPåfyldning, 0, 1);
 
-        bottomPane.add(leftContainer, 2, 0);
+        bottomPane.add(leftContainer, 0, 0);
 
         ColumnConstraints col1 = new ColumnConstraints(170);
         col1.setHalignment(HPos.LEFT);
@@ -174,26 +176,22 @@ public class VindueOpretPåfyldning extends Stage {
     }
 
     private void afslutPåfyldningAction() {
-        Controller.afslutPåfyldning(txaKommentar.getText(), medarbejderComboBox.getValue(), fad);
+        Controller.afslutPåfyldning(påfyldning, txaKommentar.getText(), medarbejderComboBox.getValue(), fad);
         this.close();
     }
 
-    private void anullerPåfyldning() {
-        Controller.anullerPåfyldning(fad);
-    }
-
     private void visDestillatMængdeTilbage(Destillat destillat) {
-        lblDestillatTilbage.setText("l. tilbage: " + destillat.mængdeTilbage());
+        lblDestillatTilbage.setText("l tilbage: " + destillat.mængdeTilbage());
     }
 
     private void visPladsTilbage() {
-        lblPladsTilbagePåFad.setText("l. tilbage på fad: " + fad.pladsTilbage());
+        lblPladsTilbagePåFad.setText("l tilbage på fad: " + (fad.pladsTilbage() - påfyldning.mængdePåfyldt()));
     }
 
     private void fortrydDestillatOverførsel() {
         DestillatAndel destillatAndel = destillatAndelListView.getSelectionModel().getSelectedItem();
         if (destillatAndel != null) {
-            Controller.removeDestillatAndel(fad, destillatAndel);
+            Controller.removeDestillatAndel(påfyldning, destillatAndel);
             updateFields(destillatAndel.getDestillat());
         } else {
             Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en påfyldning der skal fjernes");
@@ -211,7 +209,7 @@ public class VindueOpretPåfyldning extends Stage {
             alert.showAndWait();
         }
 
-        if (errorNotOcurred && mængde > fad.pladsTilbage()) {
+        if (errorNotOcurred && mængde > (fad.pladsTilbage() - påfyldning.mængdePåfyldt())) {
             errorNotOcurred = false;
             alert.setContentText("Der er ikke plads i fadet til den angivet mængde");
             alert.showAndWait();
@@ -229,7 +227,12 @@ public class VindueOpretPåfyldning extends Stage {
         double mængde = txtMængde.getDoubleValue();
         Destillat destillat = destillatListView.getSelectionModel().getSelectedItem();
         if (validateInput(destillat, mængde)) {
-            Controller.opretPåfyldning(fad, destillat, medarbejderComboBox.getValue(), mængde);
+            try {
+                Controller.opretDestillatAndel(fad, destillat, mængde, påfyldning);
+            } catch (IllegalArgumentException e) {
+                Alert alert = new Alert(Alert.AlertType.WARNING, "Der er ikke nok destillat tilbage til at oprette påfyldningen");
+                alert.show();
+            }
             updateFields(destillat);
         }
     }
@@ -237,7 +240,7 @@ public class VindueOpretPåfyldning extends Stage {
     private void updateFields(Destillat destillat) {
         visDestillatMængdeTilbage(destillat);
         visPladsTilbage();
-        destillatAndelListView.getItems().setAll(Controller.dagensPåfyldninger(fad));
+        destillatAndelListView.getItems().setAll(påfyldning.getDestillatAndele());
     }
 
 }
