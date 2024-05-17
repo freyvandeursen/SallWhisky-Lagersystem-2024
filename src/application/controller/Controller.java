@@ -3,6 +3,7 @@ package application.controller;
 import application.model.*;
 import storage.Storage;
 
+import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,9 @@ public class Controller {
     }
 
     public static Påfyldning opretPåfyldning(Fad fad, Medarbejder medarbejder) {
-       return fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
+       Påfyldning påfyldning = fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
+       Storage.addPåfyldning(påfyldning);
+       return påfyldning;
     }
 
     public static DestillatAndel opretDestillatAndel(Fad fad, Destillat destillat, double mængde, Påfyldning påfyldning) throws IllegalArgumentException {
@@ -51,6 +54,31 @@ public class Controller {
         } else {
             væskePåFad.removePåfyldning(påfyldning);
         }
+    }
+
+    public static ArrayList<VæskePåFad> getVæskerSomErWhisky() {
+        ArrayList<VæskePåFad> væskerPåfadMedWhisky = new ArrayList<>();
+        for (Fad fad : Storage.getFade()) {
+            if (!fad.getVæskerPåFad().isEmpty()) {
+            for (VæskePåFad væskePåFad : fad.getVæskerPåFad()) {
+                if (væskePåFad.erWhisky()) {
+                    væskerPåfadMedWhisky.add(væskePåFad);
+                }
+            }
+            }
+        }
+        return væskerPåfadMedWhisky;
+    }
+
+    public static Aftapning opretAftapning(VæskePåFad væskePåFad, double mængde, FærdigProdukt færdigProdukt) {
+        Aftapning aftapning = new Aftapning(væskePåFad, mængde, færdigProdukt);
+        return aftapning;
+    }
+
+    public static FærdigProdukt opretFærdigProdukt() {
+        FærdigProdukt færdigProdukt = new FærdigProdukt();
+        Storage.addFærdigProdukt(færdigProdukt);
+        return færdigProdukt;
     }
 
 
@@ -82,16 +110,23 @@ public class Controller {
         Maltbatch mb3 = opretMaltbatch("Strå", "Lars mark no.5", 2);
 
         Destillat destillat1 = opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79, med1, mb1);
-        Destillat destillat2 = opretDestillat(LocalDate.of(2024, 4, 7), LocalDate.of(2024, 4, 8), 150, 70, med2, mb2);
+        Destillat destillat2 = opretDestillat(LocalDate.of(2020, 4, 7), LocalDate.of(2020, 4, 8), 150, 70, med2, mb2);
         Destillat destillat3 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3, mb3);
         Destillat destillat4 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 30, 52, med3, mb3);
 
         setRygemateriale(destillat3, "Halm");
         setKommentar(destillat1, "Se! En kommentar på destillat 1");
 
-        opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
-        opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
-        opretFad("Tony Soprano", "Italien", "Bourbon", 30);
+        Fad fad1 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
+        Fad fad2 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
+        Fad fad3 = opretFad("Tony Soprano", "Italien", "Bourbon", 30);
+
+        Påfyldning påfyldning = opretPåfyldning(fad1, med1);
+
+        påfyldning.setDato(LocalDate.of(2020, 10, 1));
+
+
+
     }
 
     public static List<Destillat> ikkeFordelteDestillater() {
@@ -113,6 +148,7 @@ public class Controller {
         }
         return ikkeFyldteFade;
     }
+
 
     public static List<Destillat> getDestillater() {
         return Storage.getDestillater();

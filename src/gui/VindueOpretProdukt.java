@@ -1,9 +1,7 @@
 package gui;
 
-import application.model.Aftapning;
-import application.model.DestillatAndel;
-import application.model.Fad;
-import application.model.Medarbejder;
+import application.controller.Controller;
+import application.model.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -17,12 +15,15 @@ import storage.Storage;
 
 public class VindueOpretProdukt extends Stage {
 
-    private ListView<Fad> lswFad = new ListView<>();
+    private ListView<VæskePåFad> lswVæskerSomErWhisky = new ListView<>();
     private ListView<Aftapning> lswAftapninger = new ListView<>();
     private TextField txtLiter = new TextField();
     private final ComboBox<Medarbejder> medarbejderComboBox = new ComboBox<>();
     private TextField txtVand = new TextField();
     private TextArea txaKommentar = new TextArea();
+
+    //Sorry
+    FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
 
     public VindueOpretProdukt(String title) {
         initStage();
@@ -75,6 +76,8 @@ public class VindueOpretProdukt extends Stage {
         GridPane transferContainer = new GridPane();
         transferContainer.setPrefSize(60, 200);
 
+
+
         RowConstraints row1 = new RowConstraints();
         row1.setVgrow(Priority.ALWAYS);
         transferContainer.getRowConstraints().addAll(row1);
@@ -85,24 +88,26 @@ public class VindueOpretProdukt extends Stage {
         mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
 
         //Centerknapper
-        Button btnTransfer = new Button("->>");
+        Button btnTransfer = new Button(">>");
         btnTransfer.setPrefWidth(60);
+        btnTransfer.setOnAction(e -> addAftapning());
 
-        Button btnRemove = new Button("<<-");
+        Button btnRemove = new Button("<<");
         btnRemove.setPrefWidth(60);
 
         VBox transferButtons = new VBox(10, mængdeBox, btnTransfer, btnRemove);
 
         transferContainer.add(transferButtons, 0, 1);
 
-        lswFad.setPrefSize(widthSide, 200);
+        lswVæskerSomErWhisky.setPrefSize(widthSide, 200);
         lswAftapninger.setPrefSize(widthSide, 200);
 
         // Tilføjelse af diverse til pane
 
         //Venstre side
         centerPane.add(new Label("Fade: "), 0, 0);
-        centerPane.add(lswFad, 0, 1);
+        centerPane.add(lswVæskerSomErWhisky, 0, 1);
+        lswVæskerSomErWhisky.getItems().setAll(Controller.getVæskerSomErWhisky());
         centerPane.add(new Label("Mængde: "), 0, 2);
 
         //Midten
@@ -115,6 +120,23 @@ public class VindueOpretProdukt extends Stage {
 
         //Return
         return centerPane;
+    }
+
+    private void addAftapning() {
+        Alert alert;
+        Boolean errorOccured = false;
+        if (txtLiter.getText().isEmpty()) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge mængde for overførsel");
+            alert.showAndWait();
+            errorOccured = true;
+        }
+        if (lswVæskerSomErWhisky.getSelectionModel().getSelectedItem() == null && !errorOccured) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en væske til overførsel");
+            alert.showAndWait();
+            errorOccured = true;
+        }
+        Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
+        lswAftapninger.getItems().add(aftapning);
     }
 
     private GridPane createBottomLayout() {

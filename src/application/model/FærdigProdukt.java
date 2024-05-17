@@ -20,6 +20,11 @@ public class FærdigProdukt {
         this.dato = dato;
     }
 
+    public FærdigProdukt() {
+        this.whiskyId = ++whiskyIdCounter;
+        this.dato = LocalDate.now();
+    }
+
     public Aftapning opretAftapning(VæskePåFad væskePåFad, double mængde) {
         Aftapning aftapning = new Aftapning(væskePåFad, mængde, this);
         aftapninger.add(aftapning);
@@ -52,4 +57,11 @@ public class FærdigProdukt {
         return (int) (whiskyMængde() / flaskeStørrelse);
     }
 
+    public void setNavn(String navn) {
+        this.navn = navn;
+    }
+
+    public void setVandMængde(double vandMængde) {
+        this.vandMængde = vandMængde;
+    }
 }

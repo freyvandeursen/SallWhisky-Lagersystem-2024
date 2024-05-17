@@ -16,4 +16,13 @@ public class Aftapning {
     public double getMængde() {
         return mængde;
     }
+
+    @Override
+    public String toString() {
+        return "Aftapning{" +
+                "væskePåFad=" + væskePåFad +
+                ", færdigProdukt=" + færdigProdukt +
+                ", mængde=" + mængde +
+                '}';
+    }
 }

@@ -56,7 +56,10 @@ public class VæskePåFad {
     }
 
     public boolean erWhisky() {
-        return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
+        if (!påfyldninger.isEmpty()) {
+            return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
+        }
+        else return false;
     }
 
     public Fad getFad() {
@@ -69,5 +72,15 @@ public class VæskePåFad {
 
     public List<Påfyldning> getPåfyldninger() {
         return påfyldninger;
+    }
+
+    @Override
+    public String toString() {
+        return "VæskePåFad{" +
+                "fad=" + fad +
+                ", påfyldninger=" + påfyldninger +
+                ", aftapninger=" + aftapninger +
+                ", mængde=" + mængde +
+                '}';
     }
 }

@@ -10,6 +10,11 @@ public class Påfyldning {
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
     private Fad fad;
     private VæskePåFad væskePåFad;
+
+    public void setDato(LocalDate dato) {
+        this.dato = dato;
+    }
+
     private Medarbejder medarbejder;
     private String kommentar = "";
     private LocalDate dato = LocalDate.now();
