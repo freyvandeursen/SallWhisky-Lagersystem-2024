@@ -27,10 +27,6 @@ public class Aftapning {
 
     @Override
     public String toString() {
-        return "Aftapning{" +
-                "væskePåFad=" + væskePåFad +
-                ", færdigProdukt=" + færdigProdukt +
-                ", mængde=" + mængde +
-                '}';
+        return "Aftapning:::: væske fra fadnr" + (væskePåFad.getFad() != null ? væskePåFad.getFad().getFadnr() : "null") + "}";
     }
 }

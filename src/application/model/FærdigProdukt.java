@@ -66,13 +66,7 @@ public class FærdigProdukt {
     }
 
     public List<Aftapning> getAftapninger() {
-        List<Aftapning> aftapninger = new ArrayList<>();
-        for (Aftapning aftapning : aftapninger) {
-            if (aftapning != null) {
-                aftapninger.add(aftapning);
-            }
-        }
-        return aftapninger;
+        return new ArrayList<>(aftapninger);
     }
 
     public Double getAlkoholProcent() {
