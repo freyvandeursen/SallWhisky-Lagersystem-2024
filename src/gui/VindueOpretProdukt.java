@@ -142,7 +142,13 @@ public class VindueOpretProdukt extends Stage {
             alert.showAndWait();
             errorOccured = true;
         }
-        Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
+        try {
+            Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
+        } catch (IllegalArgumentException e) {
+            alert = new Alert(Alert.AlertType.WARNING, "Angivet mængde overskrider fadmængde");
+            alert.showAndWait();
+        }
+
         updateFields();
 
     }
