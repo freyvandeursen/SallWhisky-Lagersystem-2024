@@ -222,7 +222,7 @@ public class VindueOpretProdukt extends Stage {
             close();
         }
         if (!errorOccured) {
-            færdigProdukt = Controller.færdiggørFærdigProdukt(Double.parseDouble(txtVand.getText()), txtNavn.getText(), færdigProdukt);
+            færdigProdukt = Controller.færdiggørFærdigProdukt(Double.parseDouble(txtVand.getText()), txtNavn.getText(), Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())), færdigProdukt);
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Færdig produkt oprettet");
             String infoString = færdigProdukt.toString();

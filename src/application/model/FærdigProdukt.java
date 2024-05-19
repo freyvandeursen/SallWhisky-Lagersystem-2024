@@ -12,6 +12,11 @@ public class FærdigProdukt {
     private String navn;
     private double vandMængde;
     private LocalDate dato;
+    private double ABV;
+
+    public void setABV(double ABV) {
+        this.ABV = ABV;
+    }
 
     public FærdigProdukt(String navn, double vandMængde, LocalDate dato) {
         this.whiskyId = ++whiskyIdCounter;
@@ -90,7 +95,7 @@ public class FærdigProdukt {
                 ", aftapninger=" + aftapninger +
                 ", whiskyId=" + whiskyId +
                 ", vandMængde=" + vandMængde +
-                "ABV=" + getAlkoholProcent() +
+                "ABV=" + ABV +
                 ", dato=" + dato +
                 '}';
     }

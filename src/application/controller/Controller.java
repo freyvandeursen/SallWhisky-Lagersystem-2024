@@ -109,8 +109,9 @@ public class Controller {
         return (alkoholProcent / 100 * mængde / (mængde + vandmængde) * 100);
     }
 
-    public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, String navn, FærdigProdukt færdigProdukt) {
+    public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, String navn, double abv, FærdigProdukt færdigProdukt) {
         færdigProdukt.setVandMængde(vandmængde);
+        færdigProdukt.setABV(abv);
         Storage.addFærdigProdukt(færdigProdukt);
         færdigProdukt.setNavn(navn);
         return færdigProdukt;
