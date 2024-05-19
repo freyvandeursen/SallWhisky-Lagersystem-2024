@@ -153,7 +153,7 @@ public class VindueOpretProdukt extends Stage {
 
         if (!txtAlkoholProcentVæske.getText().isEmpty() && !txtVand.getText().isEmpty()) {
             lblAlkoholProcent.setText("Alkohol procent: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
-        } else lblAlkoholProcent.setText(txtAlkoholProcentVæske.getText());
+        } else lblAlkoholProcent.setText("Alkohol Procent: ");
 
         lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.75));
     }

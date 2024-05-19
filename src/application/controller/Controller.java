@@ -71,8 +71,12 @@ public class Controller {
     }
 
     public static Aftapning opretAftapning(VæskePåFad væskePåFad, double mængde, FærdigProdukt færdigProdukt) {
-        Aftapning aftapning = færdigProdukt.opretAftapning(væskePåFad, mængde);
-        return aftapning;
+        if (mængde > væskePåFad.getMængde()) {
+            throw new IllegalArgumentException("Angivet mængde overskrider fadmængden");
+        } else {
+            Aftapning aftapning = færdigProdukt.opretAftapning(væskePåFad, mængde);
+            return aftapning;
+        }
     }
 
     public static FærdigProdukt opretFærdigProdukt() {
@@ -131,7 +135,10 @@ public class Controller {
         Fad fad3 = opretFad("Tony Soprano", "Italien", "Bourbon", 30);
 
 
+        //how-do?
+        fad1.opretVæskePåFad();
         Påfyldning påfyldning = opretPåfyldning(fad1, med1);
+        destillat1.opretDestillatAndel(20, påfyldning);
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
 
 
