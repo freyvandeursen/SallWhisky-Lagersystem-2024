@@ -30,9 +30,24 @@ public class Destillat {
 
     public DestillatAndel opretDestillatAndel(double mængde, Påfyldning påfyldning) {
         DestillatAndel destillatAndel = new DestillatAndel(mængde, påfyldning, this);
-        destillatAndele.add(destillatAndel);
-        påfyldning.addDestillatAndel(destillatAndel);
+        addDestillatAndel(destillatAndel);
         return destillatAndel;
+    }
+
+    public void addDestillatAndel(DestillatAndel nyAndel) {
+        boolean found = false;
+        int i = 0;
+        while (!found && i < destillatAndele.size()) {
+            DestillatAndel andel = destillatAndele.get(i);
+            if (andel.getPåfyldning().equals(nyAndel.getPåfyldning())) {
+//                andel.tilføjMængde(nyAndel.getMængde());
+                found = true;
+            }
+            i++;
+        }
+        if (!found) {
+            destillatAndele.add(nyAndel);
+        }
     }
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
@@ -91,6 +106,10 @@ public class Destillat {
 
     public Medarbejder getMedarbejder() {
         return medarbejder;
+    }
+
+    public Maltbatch getMaltbatch() {
+        return maltbatch;
     }
 
     @Override

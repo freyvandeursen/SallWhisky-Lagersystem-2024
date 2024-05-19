@@ -2,12 +2,15 @@ package application.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class VæskePåFad {
     private Fad fad;
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
     private final List<Aftapning> aftapninger = new ArrayList<>();
+    private final List<Destillat> destillatBlandning = new ArrayList<>();
     private double mængde;
 
     public VæskePåFad(Fad fad) {
@@ -16,13 +19,13 @@ public class VæskePåFad {
 
     public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
         Påfyldning påfyldning = new Påfyldning(fad, medarbejder, this);
-        påfyldninger.add(påfyldning);
         return påfyldning;
     }
 
     public void addPåfyldning(Påfyldning påfyldning) {
         if (!påfyldninger.contains(påfyldning)) {
             påfyldninger.add(påfyldning);
+            destillatBlandning.addAll(påfyldning.getDestillatBlandning());
         }
         mængde += påfyldning.mængdePåfyldt();
     }
@@ -72,6 +75,10 @@ public class VæskePåFad {
 
     public List<Påfyldning> getPåfyldninger() {
         return påfyldninger;
+    }
+
+    public List<Destillat> getDestillatBlandning() {
+        return destillatBlandning;
     }
 
     @Override

@@ -28,7 +28,7 @@ public class VindueOpretProdukt extends Stage {
     private Label lblAlkoholProcent = new Label("ABV: ");
     private NumericTextField txtAlkoholProcentVæske = new NumericTextField();
     private TextField txtNavn = new TextField();
-    FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
+    private FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
 
     public VindueOpretProdukt(String title) {
         initStage();
@@ -158,7 +158,7 @@ public class VindueOpretProdukt extends Stage {
             lblAlkoholProcent.setText("ABV: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
         } else lblAlkoholProcent.setText("ABV: ");
 
-        lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.75));
+        lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.70));
     }
 
 

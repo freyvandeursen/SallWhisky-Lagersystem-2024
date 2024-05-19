@@ -6,6 +6,7 @@ import storage.Storage;
 import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Controller {
@@ -41,7 +42,8 @@ public class Controller {
         if ((mængde > fad.pladsTilbage() - påfyldning.mængdePåfyldt()) || mængde > destillat.mængdeTilbage()) {
             throw new IllegalArgumentException("Der er ikke plads til den mængde på fadet");
         }
-        return destillat.opretDestillatAndel(mængde, påfyldning);
+        DestillatAndel destillatAndel = destillat.opretDestillatAndel(mængde, påfyldning);
+        return destillatAndel;
     }
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
@@ -54,6 +56,19 @@ public class Controller {
         } else {
             væskePåFad.removePåfyldning(påfyldning);
         }
+    }
+
+    public static void annullerPåfyldning(Påfyldning påfyldning, Fad fad) {
+        for (Destillat destillat : Storage.getDestillater()) {
+            Iterator<DestillatAndel> iterator = destillat.getDestillatAndele().iterator();
+            while (iterator.hasNext()) {
+                DestillatAndel destillatAndel = iterator.next();
+                if (destillatAndel.getPåfyldning().equals(påfyldning)) {
+                    iterator.remove();
+                }
+            }
+        }
+        fad.nuværendeVæskePåFad().removePåfyldning(påfyldning);
     }
 
     public static ArrayList<VæskePåFad> getVæskerSomErWhisky() {
@@ -139,11 +154,11 @@ public class Controller {
 
 
         //how-do?
-        fad1.opretVæskePåFad();
         Påfyldning påfyldning = opretPåfyldning(fad1, med1);
         destillat1.opretDestillatAndel(20, påfyldning);
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
         afslutPåfyldning(påfyldning, "Yes", med1, fad1);
+
 
 
 

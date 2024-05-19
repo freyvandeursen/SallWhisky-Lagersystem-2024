@@ -33,14 +33,32 @@ public class controllerTest {
 
         //how-do?
         Påfyldning påfyldning = opretPåfyldning(fad1, med1);
-        destillat1.opretDestillatAndel(20, påfyldning);
-        System.out.println(påfyldning.mængdePåfyldt());
-        System.out.println("Påfyldning tilføjet til væske på fad " + fad1.nuværendeVæskePåFad().getPåfyldninger());
-        fad1.nuværendeVæskePåFad().addPåfyldning(påfyldning);
-        System.out.println(fad1.nuværendeVæskePåFad().getMængde());
-        System.out.println("Påfyldning har en destillatAndel tilføjet " +  påfyldning.getDestillatAndele());
+        opretDestillatAndel(fad1, destillat1, 5, påfyldning);
+        opretDestillatAndel(fad1, destillat1, 5, påfyldning);
+        opretDestillatAndel(fad1, destillat1, 5, påfyldning);
+
+
+        System.out.println("Påfyldningens andele " + påfyldning.getDestillatAndele());
+        System.out.println("Destillatets andele " + destillat1.getDestillatAndele());
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
-        System.out.println("Her sætter du datoen for påfyldningen " + påfyldning.getDato());
+        afslutPåfyldning(påfyldning, " ", med1, fad1);
+
+        System.out.println("Mængde på fad1 " + fad1.nuværendeVæskePåFad().getMængde());
+
+        FærdigProdukt færdigProdukt = opretFærdigProdukt();
+        opretAftapning(fad1.nuværendeVæskePåFad(), 15, færdigProdukt);
+        fad1.nuværendeVæskePåFad().getMængde();
+        opretAftapning(fad1.nuværendeVæskePåFad(), 5, færdigProdukt);
+
+        færdiggørFærdigProdukt(0, "Muld", 61.3, færdigProdukt);
+
+        System.out.println(færdigProdukt);
+
+        WhiskyHistorikGenerator whiskyHistorikGenerator = new WhiskyHistorikGenerator();
+
+        whiskyHistorikGenerator.genererWhiskyHistorik(færdigProdukt);
+
+//        System.out.println(whiskyHistorikGenerator.genererWhiskyHistorik(færdigProdukt));
 
 
 

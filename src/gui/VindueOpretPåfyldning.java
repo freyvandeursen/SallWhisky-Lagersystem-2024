@@ -45,8 +45,9 @@ public class VindueOpretPåfyldning extends Stage {
             alert.setHeaderText("Er du sikker på du lukke vinduet?");
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
+                Controller.annullerPåfyldning(påfyldning, fad);
                 this.close();
-                fad.nuværendeVæskePåFad().removePåfyldning(påfyldning);
+
             }
         });
         this.setScene(scene);
@@ -227,6 +228,7 @@ public class VindueOpretPåfyldning extends Stage {
         double mængde = txtMængde.getDoubleValue();
         Destillat destillat = destillatListView.getSelectionModel().getSelectedItem();
         if (validateInput(destillat, mængde)) {
+            System.out.println(mængde);
             try {
                 Controller.opretDestillatAndel(fad, destillat, mængde, påfyldning);
             } catch (IllegalArgumentException e) {
