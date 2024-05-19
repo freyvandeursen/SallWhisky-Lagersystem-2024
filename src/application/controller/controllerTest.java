@@ -33,8 +33,11 @@ public class controllerTest {
 
         //how-do?
         Påfyldning påfyldning = opretPåfyldning(fad1, med1);
-        System.out.println("Påfyldning tilføjet til væske på fad " + fad1.nuværendeVæskePåFad().getPåfyldninger());
         destillat1.opretDestillatAndel(20, påfyldning);
+        System.out.println(påfyldning.mængdePåfyldt());
+        System.out.println("Påfyldning tilføjet til væske på fad " + fad1.nuværendeVæskePåFad().getPåfyldninger());
+        fad1.nuværendeVæskePåFad().addPåfyldning(påfyldning);
+        System.out.println(fad1.nuværendeVæskePåFad().getMængde());
         System.out.println("Påfyldning har en destillatAndel tilføjet " +  påfyldning.getDestillatAndele());
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
         System.out.println("Her sætter du datoen for påfyldningen " + påfyldning.getDato());
