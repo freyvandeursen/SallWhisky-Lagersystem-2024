@@ -25,7 +25,7 @@ public class VindueOpretProdukt extends Stage {
     private TextArea txaKommentar = new TextArea();
     private Label lblMængde = new Label("Mængde: ");
     private Label lblTotalFlasker = new Label("Flasker: ");
-    private Label lblAlkoholProcent = new Label("Alkoholprocent: ");
+    private Label lblAlkoholProcent = new Label("ABV: ");
     private NumericTextField txtAlkoholProcentVæske = new NumericTextField();
     private TextField txtNavn = new TextField();
     FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
@@ -155,8 +155,8 @@ public class VindueOpretProdukt extends Stage {
         lswVæskerSomErWhisky.getItems().setAll(Controller.getVæskerSomErWhisky());
 
         if (!txtAlkoholProcentVæske.getText().isEmpty() && !txtVand.getText().isEmpty()) {
-            lblAlkoholProcent.setText("Alkohol procent: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
-        } else lblAlkoholProcent.setText("Alkohol Procent: ");
+            lblAlkoholProcent.setText("ABV: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
+        } else lblAlkoholProcent.setText("ABV: ");
 
         lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.75));
     }
@@ -179,7 +179,7 @@ public class VindueOpretProdukt extends Stage {
         GridPane leftContainer = new GridPane();
         leftContainer.setPrefHeight(height);
         txtAlkoholProcentVæske.setPrefWidth(170);
-        VBox vLeft = new VBox(5, new Label("Målt alkoholprocent på væske:"), txtAlkoholProcentVæske);
+        VBox vLeft = new VBox(5, new Label("Målt ABV U/vand:"), txtAlkoholProcentVæske);
         txtAlkoholProcentVæske.textProperty().addListener((observable, ov, nv) -> {
             updateFields();
         });

@@ -90,6 +90,7 @@ public class FærdigProdukt {
                 ", aftapninger=" + aftapninger +
                 ", whiskyId=" + whiskyId +
                 ", vandMængde=" + vandMængde +
+                "ABV=" + getAlkoholProcent() +
                 ", dato=" + dato +
                 '}';
     }
