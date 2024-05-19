@@ -100,6 +100,15 @@ public class Controller {
         return medarbejder;
     }
 
+    public static Double beregnAlkoholProcentPåFærdigtProdukt(double mængde, double vandmængde, double alkoholProcent) {
+        return (alkoholProcent / 100 * mængde / (mængde + vandmængde) * 100);
+    }
+
+    public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, FærdigProdukt færdigProdukt) {
+        færdigProdukt.setVandMængde(vandmængde);
+        Storage.addFærdigProdukt(færdigProdukt);
+        return færdigProdukt;
+    }
     public static void initStorage() {
         Medarbejder med1 = opretMedarbejder("Snyder");
         Medarbejder med2 = opretMedarbejder("Snæver");
@@ -121,9 +130,10 @@ public class Controller {
         Fad fad2 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
         Fad fad3 = opretFad("Tony Soprano", "Italien", "Bourbon", 30);
 
-        Påfyldning påfyldning = opretPåfyldning(fad1, med1);
 
+        Påfyldning påfyldning = opretPåfyldning(fad1, med1);
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
+
 
 
 

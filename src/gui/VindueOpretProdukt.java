@@ -2,6 +2,9 @@ package gui;
 
 import application.controller.Controller;
 import application.model.*;
+import gui.util.NumericTextField;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -17,13 +20,13 @@ public class VindueOpretProdukt extends Stage {
 
     private ListView<VæskePåFad> lswVæskerSomErWhisky = new ListView<>();
     private ListView<Aftapning> lswAftapninger = new ListView<>();
-    private TextField txtLiter = new TextField();
-    private final ComboBox<Medarbejder> medarbejderComboBox = new ComboBox<>();
-    private TextField txtVand = new TextField();
+    private NumericTextField txtLiter = new NumericTextField();
+    private NumericTextField txtVand = new NumericTextField();
     private TextArea txaKommentar = new TextArea();
     private Label lblMængde = new Label("Mængde: ");
     private Label lblTotalFlasker = new Label("Flasker: ");
     private Label lblAlkoholProcent = new Label("Alkoholprocent: ");
+    private TextField txtAlkoholProcentVæske = new TextField();
     FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
 
     public VindueOpretProdukt(String title) {
@@ -77,8 +80,6 @@ public class VindueOpretProdukt extends Stage {
         GridPane transferContainer = new GridPane();
         transferContainer.setPrefSize(60, 200);
 
-
-
         RowConstraints row1 = new RowConstraints();
         row1.setVgrow(Priority.ALWAYS);
         transferContainer.getRowConstraints().addAll(row1);
@@ -94,6 +95,7 @@ public class VindueOpretProdukt extends Stage {
         btnTransfer.setOnAction(e -> addAftapning());
 
         Button btnRemove = new Button("<<");
+        btnRemove.setOnAction(e -> removeAftapning());
         btnRemove.setPrefWidth(60);
 
         VBox transferButtons = new VBox(10, mængdeBox, btnTransfer, btnRemove);
@@ -123,6 +125,10 @@ public class VindueOpretProdukt extends Stage {
         return centerPane;
     }
 
+    private void removeAftapning() {
+
+    }
+
     private void addAftapning() {
         Alert alert;
         Boolean errorOccured = false;
@@ -144,7 +150,11 @@ public class VindueOpretProdukt extends Stage {
     private void updateFields() {
         lswAftapninger.getItems().setAll(færdigProdukt.getAftapninger());
         lblMængde.setText("Mængde: " + færdigProdukt.totalMængde());
-        lblAlkoholProcent.setText("Alkohol procent: " + færdigProdukt.getAlkoholProcent());
+
+        if (!txtAlkoholProcentVæske.getText().isEmpty() && !txtVand.getText().isEmpty()) {
+            lblAlkoholProcent.setText("Alkohol procent: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
+        } else lblAlkoholProcent.setText(txtAlkoholProcentVæske.getText());
+
         lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.75));
     }
 
@@ -160,20 +170,23 @@ public class VindueOpretProdukt extends Stage {
         txaKommentar.setMaxWidth(170);
         txaKommentar.setWrapText(true);
         Button btnOpret = new Button("Opret");
+        btnOpret.setOnAction(e -> opretFærdigtProdukt());
         VBox vRight = new VBox(5, new Label("Kommentar:"), txaKommentar, btnOpret);
         vRight.setPrefSize(170, height);
 
         //Opsætning af venstre side af bottom
         GridPane leftContainer = new GridPane();
         leftContainer.setPrefHeight(height);
-        medarbejderComboBox.setPrefWidth(170);
-        medarbejderComboBox.getItems().setAll(Storage.getMedarbejdere());
-        medarbejderComboBox.getSelectionModel().selectFirst();
-        VBox vLeft = new VBox(5, new Label("Medarbejder:"), medarbejderComboBox);
+        txtAlkoholProcentVæske.setPrefWidth(170);
+        VBox vLeft = new VBox(5, new Label("Målt alkoholprocent på væske:"), txtAlkoholProcentVæske);
+        txtAlkoholProcentVæske.textProperty().addListener((observable, ov, nv) -> {
+            updateFields();
+        });
         vLeft.setPrefHeight(height);
 
         //Labels + button under medarbejder combobox
         Button btnAnnuller = new Button("Annuller");
+        btnAnnuller.setOnAction(e -> close());
 
 
         //LeftContainer add
@@ -193,5 +206,15 @@ public class VindueOpretProdukt extends Stage {
         bottomPane.add(leftContainer,0,0);
 
         return bottomPane;
+    }
+
+    private void opretFærdigtProdukt() {
+        færdigProdukt = Controller.færdiggørFærdigProdukt(Double.parseDouble(txtVand.getText()), færdigProdukt);
+        Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
+        infoAlert.setTitle("Færdig produkt oprettet");
+        String infoString = færdigProdukt.toString();
+        infoAlert.setContentText(infoString);
+        infoAlert.showAndWait();
+        close();
     }
 }

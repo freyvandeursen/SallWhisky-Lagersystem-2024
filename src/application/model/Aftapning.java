@@ -27,6 +27,6 @@ public class Aftapning {
 
     @Override
     public String toString() {
-        return "Aftapning:::: væske fra fadnr" + (væskePåFad.getFad() != null ? væskePåFad.getFad().getFadnr() : "null") + "}";
+        return "fadnr: " + (væskePåFad.getFad() != null ? væskePåFad.getFad().getFadnr() : "null") + "Mængde: " + mængde;
     }
 }

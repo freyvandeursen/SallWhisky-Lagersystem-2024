@@ -76,8 +76,7 @@ public class VæskePåFad {
 
     @Override
     public String toString() {
-        return "VæskePåFad{" +
-                "fad=" + fad.getFadnr() +
+        return "fad=" + fad.getFadnr() +
                 ", mængde=" + mængde +
                 '}';
     }

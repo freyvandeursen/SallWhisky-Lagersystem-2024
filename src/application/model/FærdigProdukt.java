@@ -37,11 +37,12 @@ public class FærdigProdukt {
         return flaske;
     }
 
+
     public int fyldteFlasker() {
         return flasker.size();
     }
 
-    public double whiskyMængde() {
+    public double whiskyMængdeUVand() {
         double totalmængde = 0;
         for (Aftapning aftapning : aftapninger) {
             totalmængde += aftapning.getMængde();
@@ -50,11 +51,11 @@ public class FærdigProdukt {
     }
 
     public double totalMængde() {
-        return whiskyMængde() + vandMængde;
+        return whiskyMængdeUVand() + vandMængde;
     }
 
     public int muligeFlaskeFyldninger(double flaskeStørrelse) {
-        return (int) (whiskyMængde() / flaskeStørrelse);
+        return (int) (whiskyMængdeUVand() / flaskeStørrelse);
     }
 
     public void setNavn(String navn) {
