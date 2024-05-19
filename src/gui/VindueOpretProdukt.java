@@ -26,7 +26,7 @@ public class VindueOpretProdukt extends Stage {
     private Label lblMængde = new Label("Mængde: ");
     private Label lblTotalFlasker = new Label("Flasker: ");
     private Label lblAlkoholProcent = new Label("Alkoholprocent: ");
-    private TextField txtAlkoholProcentVæske = new TextField();
+    private NumericTextField txtAlkoholProcentVæske = new NumericTextField();
     private TextField txtNavn = new TextField();
     FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
 
@@ -227,6 +227,7 @@ public class VindueOpretProdukt extends Stage {
             infoAlert.setTitle("Færdig produkt oprettet");
             String infoString = færdigProdukt.toString();
             infoAlert.setContentText(infoString);
+            infoAlert.setResizable(true);
             infoAlert.showAndWait();
             close();
         }

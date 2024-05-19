@@ -86,11 +86,9 @@ public class FærdigProdukt {
 
     @Override
     public String toString() {
-        return "FærdigProdukt{" +
-                "flasker=" + flasker +
+        return ", navn='" + navn + '\'' +
                 ", aftapninger=" + aftapninger +
                 ", whiskyId=" + whiskyId +
-                ", navn='" + navn + '\'' +
                 ", vandMængde=" + vandMængde +
                 ", dato=" + dato +
                 '}';
