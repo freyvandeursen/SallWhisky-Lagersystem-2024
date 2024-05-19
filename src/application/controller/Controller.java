@@ -75,6 +75,7 @@ public class Controller {
             throw new IllegalArgumentException("Angivet mængde overskrider fadmængden");
         } else {
             Aftapning aftapning = færdigProdukt.opretAftapning(væskePåFad, mængde);
+            væskePåFad.addAftapning(aftapning);
             return aftapning;
         }
     }
@@ -108,9 +109,10 @@ public class Controller {
         return (alkoholProcent / 100 * mængde / (mængde + vandmængde) * 100);
     }
 
-    public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, FærdigProdukt færdigProdukt) {
+    public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, String navn, FærdigProdukt færdigProdukt) {
         færdigProdukt.setVandMængde(vandmængde);
         Storage.addFærdigProdukt(færdigProdukt);
+        færdigProdukt.setNavn(navn);
         return færdigProdukt;
     }
     public static void initStorage() {
@@ -140,6 +142,7 @@ public class Controller {
         Påfyldning påfyldning = opretPåfyldning(fad1, med1);
         destillat1.opretDestillatAndel(20, påfyldning);
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
+        afslutPåfyldning(påfyldning, "Yes", med1, fad1);
 
 
 

@@ -27,6 +27,7 @@ public class VindueOpretProdukt extends Stage {
     private Label lblTotalFlasker = new Label("Flasker: ");
     private Label lblAlkoholProcent = new Label("Alkoholprocent: ");
     private TextField txtAlkoholProcentVæske = new TextField();
+    private TextField txtNavn = new TextField();
     FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
 
     public VindueOpretProdukt(String title) {
@@ -90,15 +91,11 @@ public class VindueOpretProdukt extends Stage {
         mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
 
         //Centerknapper
-        Button btnTransfer = new Button(">>");
+        Button btnTransfer = new Button("Aftap");
         btnTransfer.setPrefWidth(60);
         btnTransfer.setOnAction(e -> addAftapning());
 
-        Button btnRemove = new Button("<<");
-        btnRemove.setOnAction(e -> removeAftapning());
-        btnRemove.setPrefWidth(60);
-
-        VBox transferButtons = new VBox(10, mængdeBox, btnTransfer, btnRemove);
+        VBox transferButtons = new VBox(10, mængdeBox, btnTransfer);
 
         transferContainer.add(transferButtons, 0, 1);
 
@@ -111,7 +108,6 @@ public class VindueOpretProdukt extends Stage {
         centerPane.add(new Label("Fade: "), 0, 0);
         centerPane.add(lswVæskerSomErWhisky, 0, 1);
         lswVæskerSomErWhisky.getItems().setAll(Controller.getVæskerSomErWhisky());
-        centerPane.add(new Label("Mængde: "), 0, 2);
 
         //Midten
         centerPane.add(transferContainer, 1, 1);
@@ -119,7 +115,7 @@ public class VindueOpretProdukt extends Stage {
         //Højre side
         centerPane.add(new Label("Færdig produkt: "), 2, 0);
         centerPane.add(lswAftapninger, 2, 1);
-        centerPane.add(new Label("Produkt mængde: "), 2, 2);
+
 
         //Return
         return centerPane;
@@ -142,20 +138,21 @@ public class VindueOpretProdukt extends Stage {
             alert.showAndWait();
             errorOccured = true;
         }
-        try {
-            Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
-        } catch (IllegalArgumentException e) {
-            alert = new Alert(Alert.AlertType.WARNING, "Angivet mængde overskrider fadmængde");
-            alert.showAndWait();
+        if (!errorOccured) {
+            try {
+                Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
+            } catch (IllegalArgumentException e) {
+                alert = new Alert(Alert.AlertType.WARNING, "Angivet mængde overskrider fadmængde");
+                alert.showAndWait();
+            }
+            updateFields();
         }
-
-        updateFields();
-
     }
 
     private void updateFields() {
         lswAftapninger.getItems().setAll(færdigProdukt.getAftapninger());
         lblMængde.setText("Mængde: " + færdigProdukt.totalMængde());
+        lswVæskerSomErWhisky.getItems().setAll(Controller.getVæskerSomErWhisky());
 
         if (!txtAlkoholProcentVæske.getText().isEmpty() && !txtVand.getText().isEmpty()) {
             lblAlkoholProcent.setText("Alkohol procent: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
@@ -175,10 +172,8 @@ public class VindueOpretProdukt extends Stage {
         //Opsætning af kommentar felt / højre side
         txaKommentar.setMaxWidth(170);
         txaKommentar.setWrapText(true);
-        Button btnOpret = new Button("Opret");
+        Button btnOpret = new Button("Færdiggør");
         btnOpret.setOnAction(e -> opretFærdigtProdukt());
-        VBox vRight = new VBox(5, new Label("Kommentar:"), txaKommentar, btnOpret);
-        vRight.setPrefSize(170, height);
 
         //Opsætning af venstre side af bottom
         GridPane leftContainer = new GridPane();
@@ -191,36 +186,49 @@ public class VindueOpretProdukt extends Stage {
         vLeft.setPrefHeight(height);
 
         //Labels + button under medarbejder combobox
-        Button btnAnnuller = new Button("Annuller");
-        btnAnnuller.setOnAction(e -> close());
-
 
         //LeftContainer add
-        leftContainer.add(vLeft,0,0);
-        leftContainer.add(new Label("Vandmængde: "),0,1);
-        leftContainer.add(txtVand,0,2);
+        leftContainer.add(new Label("Navn: "), 0, 0);
+        leftContainer.add(txtNavn, 0, 1);
+        leftContainer.add(vLeft, 0, 2);
+        leftContainer.add(new Label("Vandmængde: "), 0, 3);
+        leftContainer.add(txtVand, 0, 4);
         txtVand.textProperty().addListener((observable, ov, nv) -> {
             updateFields();
         });
-        leftContainer.add(lblMængde,0,3);
-        leftContainer.add(lblAlkoholProcent,0,4);
-        leftContainer.add(lblTotalFlasker,0,5);
-        leftContainer.add(btnAnnuller,0,6);
+        leftContainer.add(lblMængde, 0, 5);
+        leftContainer.add(lblAlkoholProcent, 0, 6);
+        leftContainer.add(lblTotalFlasker, 0, 7);
+
 
         //Diverse tilføjelse til pane
-        bottomPane.add(vRight, 5, 0);
-        bottomPane.add(leftContainer,0,0);
-
+        bottomPane.add(leftContainer, 0, 0);
+        bottomPane.add(btnOpret, 2, 4);
         return bottomPane;
     }
 
     private void opretFærdigtProdukt() {
-        færdigProdukt = Controller.færdiggørFærdigProdukt(Double.parseDouble(txtVand.getText()), færdigProdukt);
-        Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
-        infoAlert.setTitle("Færdig produkt oprettet");
-        String infoString = færdigProdukt.toString();
-        infoAlert.setContentText(infoString);
-        infoAlert.showAndWait();
-        close();
+        Alert alert;
+        Boolean errorOccured = false;
+        if (txtNavn.getText().isEmpty()) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at angive navn");
+            alert.showAndWait();
+            errorOccured = true;
+        }
+        if (!errorOccured && lswAftapninger.getItems().isEmpty()) {
+            alert = new Alert(Alert.AlertType.WARNING, "Ingen aftapninger tilføjet. \nProduktet blev ikke oprettet.");
+            alert.showAndWait();
+            errorOccured = true;
+            close();
+        }
+        if (!errorOccured) {
+            færdigProdukt = Controller.færdiggørFærdigProdukt(Double.parseDouble(txtVand.getText()), txtNavn.getText(), færdigProdukt);
+            Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
+            infoAlert.setTitle("Færdig produkt oprettet");
+            String infoString = færdigProdukt.toString();
+            infoAlert.setContentText(infoString);
+            infoAlert.showAndWait();
+            close();
+        }
     }
 }

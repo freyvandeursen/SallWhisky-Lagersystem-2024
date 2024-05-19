@@ -83,4 +83,16 @@ public class FærdigProdukt {
         alkoholProcent = totalAlkoholMængde / totalMængde() + 100;
         return null;
     }
+
+    @Override
+    public String toString() {
+        return "FærdigProdukt{" +
+                "flasker=" + flasker +
+                ", aftapninger=" + aftapninger +
+                ", whiskyId=" + whiskyId +
+                ", navn='" + navn + '\'' +
+                ", vandMængde=" + vandMængde +
+                ", dato=" + dato +
+                '}';
+    }
 }
