@@ -59,6 +59,7 @@ public class VindueOpretDestillat extends Stage {
         lblOverskrift.setFont(new Font(24));
         HBox hbOverskrift = new HBox(lblOverskrift);
         hbOverskrift.setAlignment(Pos.BASELINE_LEFT);
+        hbOverskrift.setPadding(new Insets(0, 0, 20, 0));
         gridPane.add(hbOverskrift, 0, 0);
         return gridPane;
     }
