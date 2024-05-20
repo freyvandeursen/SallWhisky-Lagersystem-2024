@@ -20,18 +20,16 @@ class DestillatTest {
         double mængde = 100.0;
         double alkoholprocent = 40.0;
         medarbejder = new Medarbejder("medarbejder");
-        Maltbatch maltbatch = new Maltbatch("Byg", "Peters mark");
+        Maltbatch maltbatch = new Maltbatch(new Korn("Vårbyg"), new Mark("Kvolbæk", "Lars"));
 
         destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder, maltbatch);
     }
-
-
 
     @Test
     public void testGetNewMake() {
         assertEquals("New make 1", destillat.getNewMake());
 
-        destillat.setRygemateriale("P");
+        destillat.setRygemateriale(new RygeMatriale("Tørv", "moseby"));
         assertEquals("New make 1P", destillat.getNewMake());
     }
 

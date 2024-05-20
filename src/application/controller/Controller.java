@@ -17,7 +17,13 @@ public class Controller {
         return destillat;
     }
 
-    public static void setRygemateriale(Destillat destillat, String rygemateriale) {
+    public static RygeMatriale opretRygematriale(String type, String oprindelse) {
+        RygeMatriale rygeMatriale = new RygeMatriale(type, oprindelse);
+        Storage.addRygeMatriale(rygeMatriale);
+        return rygeMatriale;
+    }
+
+    public static void setRygemateriale(Destillat destillat, RygeMatriale rygemateriale) {
         destillat.setRygemateriale(rygemateriale);
     }
 
@@ -33,9 +39,9 @@ public class Controller {
     }
 
     public static Påfyldning opretPåfyldning(Fad fad, Medarbejder medarbejder) {
-       Påfyldning påfyldning = fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
-       Storage.addPåfyldning(påfyldning);
-       return påfyldning;
+        Påfyldning påfyldning = fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
+        Storage.addPåfyldning(påfyldning);
+        return påfyldning;
     }
 
     public static DestillatAndel opretDestillatAndel(Fad fad, Destillat destillat, double mængde, Påfyldning påfyldning) throws IllegalArgumentException {
@@ -75,11 +81,11 @@ public class Controller {
         ArrayList<VæskePåFad> væskerPåfadMedWhisky = new ArrayList<>();
         for (Fad fad : Storage.getFade()) {
             if (!fad.getVæskerPåFad().isEmpty()) {
-            for (VæskePåFad væskePåFad : fad.getVæskerPåFad()) {
-                if (væskePåFad.erWhisky()) {
-                    væskerPåfadMedWhisky.add(væskePåFad);
+                for (VæskePåFad væskePåFad : fad.getVæskerPåFad()) {
+                    if (væskePåFad.erWhisky()) {
+                        væskerPåfadMedWhisky.add(væskePåFad);
+                    }
                 }
-            }
             }
         }
         return væskerPåfadMedWhisky;
@@ -108,11 +114,22 @@ public class Controller {
         destillat.removeDestillatAndel(destillatAndel);
     }
 
-    public static Maltbatch opretMaltbatch(String kornsort, String mark, int batchNummer) {
-        Maltbatch maltbatch = new Maltbatch(kornsort, mark);
+    public static Maltbatch opretMaltbatch(Korn korn, Mark mark) {
+        Maltbatch maltbatch = new Maltbatch(korn, mark);
         Storage.addMaltbatch(maltbatch);
         return maltbatch;
     }
+
+    public static Korn opretKorn(String type) {
+        Korn korn = new Korn(type);
+        return korn;
+    }
+
+    public static Mark opretMark(String lokation, String dyrker) {
+        Mark mark = new Mark(lokation, dyrker);
+        return mark;
+    }
+
 
     public static Medarbejder opretMedarbejder(String navn) {
         Medarbejder medarbejder = new Medarbejder(navn);
@@ -131,21 +148,27 @@ public class Controller {
         færdigProdukt.setNavn(navn);
         return færdigProdukt;
     }
+
     public static void initStorage() {
         Medarbejder med1 = opretMedarbejder("Snyder");
         Medarbejder med2 = opretMedarbejder("Snæver");
         Medarbejder med3 = opretMedarbejder("Sniper");
 
-        Maltbatch mb1 = opretMaltbatch("Byg", "Lars mark no.2", 1);
-        Maltbatch mb2 = opretMaltbatch("Byg", "Lars mark no.2", 5);
-        Maltbatch mb3 = opretMaltbatch("Strå", "Lars mark no.5", 2);
+        Korn korn = opretKorn("evergreen vårbyg");
+
+        Mark mark1 = opretMark("Kvolbæk", "Lars");
+        Mark mark2 = opretMark("Stadsgaard", "Lars");
+
+        Maltbatch mb1 = opretMaltbatch(korn, mark1);
+        Maltbatch mb2 = opretMaltbatch(korn, mark2);
+        Maltbatch mb3 = opretMaltbatch(korn, mark2);
 
         Destillat destillat1 = opretDestillat(LocalDate.of(2024, 5, 5), LocalDate.of(2024, 6, 6), 200, 79, med1, mb1);
         Destillat destillat2 = opretDestillat(LocalDate.of(2020, 4, 7), LocalDate.of(2020, 4, 8), 150, 70, med2, mb2);
         Destillat destillat3 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3, mb3);
         Destillat destillat4 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 30, 52, med3, mb3);
 
-        setRygemateriale(destillat3, "Halm");
+        setRygemateriale(destillat3, opretRygematriale("Tørv", "Moselauget i Moseby"));
         setKommentar(destillat1, "Se! En kommentar på destillat 1");
 
         Fad fad1 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
@@ -158,9 +181,6 @@ public class Controller {
         destillat1.opretDestillatAndel(20, påfyldning);
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
         afslutPåfyldning(påfyldning, "Yes", med1, fad1);
-
-
-
 
 
     }
@@ -200,5 +220,9 @@ public class Controller {
 
     public static List<Maltbatch> getMaltbatches() {
         return Storage.getMaltbatches();
+    }
+
+    public static List<RygeMatriale> getRygematrialer() {
+        return Storage.getRygematrialer();
     }
 }

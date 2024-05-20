@@ -12,7 +12,7 @@ public class Destillat {
     private LocalDate slutDato;
     private double mængde;
     private double alkoholprocent;
-    private String rygemateriale;
+    private RygeMatriale rygemateriale;
     private String kommentar;
     private int newMake;
     private static int newMakeCounter = 0;
@@ -40,7 +40,6 @@ public class Destillat {
         while (!found && i < destillatAndele.size()) {
             DestillatAndel andel = destillatAndele.get(i);
             if (andel.getPåfyldning().equals(nyAndel.getPåfyldning())) {
-//                andel.tilføjMængde(nyAndel.getMængde());
                 found = true;
             }
             i++;
@@ -72,7 +71,7 @@ public class Destillat {
         return mængdeTilbage() == 0;
     }
 
-    public void setRygemateriale(String rygemateriale) {
+    public void setRygemateriale(RygeMatriale rygemateriale) {
         this.rygemateriale = rygemateriale;
     }
 
@@ -100,7 +99,7 @@ public class Destillat {
         return alkoholprocent;
     }
 
-    public String getRygemateriale() {
+    public RygeMatriale getRygemateriale() {
         return rygemateriale;
     }
 

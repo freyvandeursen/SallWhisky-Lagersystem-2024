@@ -13,6 +13,7 @@ public class FærdigProdukt {
     private double vandMængde;
     private LocalDate dato;
     private double ABV;
+    private String serie;
 
     public FærdigProdukt(String navn, double vandMængde, LocalDate dato) {
         this.whiskyId = ++whiskyIdCounter;
@@ -73,6 +74,10 @@ public class FærdigProdukt {
 
     public List<Aftapning> getAftapninger() {
         return new ArrayList<>(aftapninger);
+    }
+
+    public String getSerie() {
+        return serie;
     }
 
     public Double getAlkoholProcent() {
