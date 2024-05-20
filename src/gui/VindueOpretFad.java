@@ -2,6 +2,7 @@ package gui;
 
 import application.controller.Controller;
 import application.model.Fad;
+import application.model.FadStørrelser;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,11 +14,15 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class VindueOpretFad extends Stage {
     private final TextField txtLevenrandør = new TextField();
     private final TextField txtOprindelsesLand = new TextField();
     private final TextField txtFadtype = new TextField();
-    private final ComboBox<Double> cbSizes = new ComboBox<>();
+    private final ComboBox<String> fadStørrelserComboBox = new ComboBox<>();
+    private final ArrayList<FadStørrelser> sizes = new ArrayList<>(List.of(FadStørrelser.values()));
 
     public VindueOpretFad() {
         this.initStyle(StageStyle.UTILITY);
@@ -36,40 +41,46 @@ public class VindueOpretFad extends Stage {
         Label lblTitel = new Label("Registrer Fad");
         lblTitel.setFont(new Font(24));
         HBox header = new HBox(lblTitel);
-        header.setPadding(new Insets(0, 0, 10, 0));
-        header.setAlignment(Pos.CENTER);
+        header.setPadding(new Insets(0, 0, 20, 0));
+        header.setAlignment(Pos.BASELINE_LEFT);
         borderPane.setTop(header);
 
         GridPane container = new GridPane();
+        ColumnConstraints col1 = new ColumnConstraints(85);
+        col1.setHalignment(HPos.LEFT);
+        ColumnConstraints col2 = new ColumnConstraints(85);
+        col2.setHalignment(HPos.RIGHT);
         container.setVgap(20);
-        container.add(new VBox(3, new Label("Levenrandør"), txtLevenrandør), 0, 0);
+        container.setHgap(5);
+        container.getColumnConstraints().setAll(col1, col2);
 
-        container.add(new VBox(3, new Label("OprindelsesLand"), txtOprindelsesLand), 0, 1);
+        container.add(new VBox(5, new Label("Levenrandør"), txtLevenrandør), 0, 0, 2, 1);
 
-        container.add(new VBox(3, new Label("Fadtype"), txtFadtype), 0, 2);
+        container.add(new VBox(5, new Label("OprindelsesLand"), txtOprindelsesLand), 0, 1, 2, 1);
 
-        cbSizes.getItems().addAll(30.0, 60.0, 100.0, 120.0, 200.0, 250.0);
-        cbSizes.getSelectionModel().selectFirst();
+        Label lblfadType = new Label("Fadtype");
+        container.add(new VBox(3,lblfadType, txtFadtype), 0, 2, 2, 1);
 
-        container.add(new VBox(3, new Label("Størrelser"), cbSizes), 0, 3);
-        borderPane.setCenter(container);
+        sizes.forEach(fadStørrelse -> fadStørrelserComboBox.getItems().add(fadStørrelse.getType()));
+        fadStørrelserComboBox.getSelectionModel().selectFirst();
+
+        container.add(new VBox(5, new Label("Størrelser"), fadStørrelserComboBox), 0, 3, 2, 1);
+
+
+        Button btnAnuller = new Button("Anuller");
+        btnAnuller.setOnAction(event -> close());
+        container.add(btnAnuller, 0, 4);
 
         Button btnOpretFad = new Button("Registrer fad");
         btnOpretFad.setOnAction(event -> opretFad());
-        Button btnAnuller = new Button("Anuller");
-        btnAnuller.setOnAction(event -> close());
+        container.add(btnOpretFad,1,4);
 
-        GridPane btnContainer = new GridPane();
-        ColumnConstraints columnConstraints = new ColumnConstraints();
-        columnConstraints.setHgrow(Priority.ALWAYS);
-        btnContainer.getColumnConstraints().add(columnConstraints);
-        btnContainer.add(btnAnuller, 0, 0);
-        btnContainer.add(btnOpretFad, 1, 0);
-        container.add(btnContainer, 0, 4);
+        borderPane.setCenter(container);
     }
 
     private void opretFad() {
-        double fadStørrelse = cbSizes.getSelectionModel().getSelectedItem();
+        int index = fadStørrelserComboBox.getSelectionModel().getSelectedIndex();
+        double fadStørrelse = sizes.get(index).getSize();
         Alert alert;
         boolean errorOccured = false;
 
@@ -96,7 +107,7 @@ public class VindueOpretFad extends Stage {
 
         if (!errorOccured) {
             Fad fad = Controller.opretFad(levenrandørText, oprindelsesLandText, fadtypeText, fadStørrelse);
-            alert = new Alert(Alert.AlertType.INFORMATION,"Fad oprettet med fadnr #" + fad.getFadnr());
+            alert = new Alert(Alert.AlertType.INFORMATION, "Fad oprettet med fadnr #" + fad.getFadnr());
             alert.showAndWait();
             close();
         }
