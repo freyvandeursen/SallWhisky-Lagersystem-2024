@@ -4,17 +4,14 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Påfyldning {
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
     private Fad fad;
     private VæskePåFad væskePåFad;
-
-    public void setDato(LocalDate dato) {
-        this.dato = dato;
-    }
-
     private Medarbejder medarbejder;
     private String kommentar = "";
     private LocalDate dato = LocalDate.now();
@@ -25,9 +22,20 @@ public class Påfyldning {
         medarbejder.addPåfyldning(this);
     }
 
-    public void addDestillatAndel(DestillatAndel destillatAndel) {
-        if (!destillatAndele.contains(destillatAndel)) {
-            destillatAndele.add(destillatAndel);
+    public void addDestillatAndel(DestillatAndel nyAndel) {
+        boolean found = false;
+        int i = 0;
+        while(!found && i < destillatAndele.size()) {
+            DestillatAndel andel = destillatAndele.get(i);
+            if (andel.getDestillat().equals(nyAndel.getDestillat())) {
+                andel.tilføjMængde(nyAndel.getMængde());
+                found = true;
+            }
+            i++;
+        }
+
+        if (!found) {
+            destillatAndele.add(nyAndel);
         }
     }
 
@@ -55,14 +63,6 @@ public class Påfyldning {
         }
     }
 
-    public String getVæskeBlandning() {
-        String væskeBlandning = destillatAndele.getFirst().getDestillat().getNewMake();
-        for (int i = 1; i < destillatAndele.size(); i++) {
-            væskeBlandning += ", " + destillatAndele.get(i).getDestillat().getNewMake();
-        }
-        return væskeBlandning;
-    }
-
     public boolean erTom() {
         return destillatAndele.isEmpty();
     }
@@ -75,6 +75,10 @@ public class Påfyldning {
         return dato;
     }
 
+    public void setDato(LocalDate dato) {
+        this.dato = dato;
+    }
+
     public Medarbejder getMedarbejder() {
         return medarbejder;
     }
@@ -85,5 +89,11 @@ public class Påfyldning {
 
     public Fad getFad() {
         return fad;
+    }
+
+    public Set<Destillat> getDestillatBlandning() {
+        Set<Destillat> destillater = new HashSet<>();
+        destillatAndele.forEach(destillatAndel -> destillater.add(destillatAndel.getDestillat()));
+        return destillater;
     }
 }

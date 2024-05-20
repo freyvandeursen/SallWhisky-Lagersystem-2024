@@ -2,7 +2,9 @@ package application.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class VæskePåFad {
     private Fad fad;
@@ -16,7 +18,6 @@ public class VæskePåFad {
 
     public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
         Påfyldning påfyldning = new Påfyldning(fad, medarbejder, this);
-        påfyldninger.add(påfyldning);
         return påfyldning;
     }
 
@@ -44,22 +45,23 @@ public class VæskePåFad {
         }
     }
 
-    public String getVæske() {
-        String væske = "Fadet er tomt";
-        if (!påfyldninger.isEmpty()) {
-            væske = påfyldninger.getFirst().getVæskeBlandning();
-            for (int i = 1; i < påfyldninger.size(); i++) {
-                væske += påfyldninger.get(i).getVæskeBlandning();
-            }
-        }
-        return væske;
-    }
-
     public boolean erWhisky() {
         if (!påfyldninger.isEmpty()) {
             return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
         }
         else return false;
+    }
+
+    public LocalDate sidstePåfyldningsDato() {
+        if (!påfyldninger.isEmpty()) {
+            return påfyldninger.getLast().getDato();
+        } else return null;
+    }
+
+    public Set<Destillat> getDestillatBlandning() {
+        Set<Destillat> destillater = new HashSet<>();
+        påfyldninger.forEach(påfyldning -> destillater.addAll(påfyldning.getDestillatBlandning()));
+        return destillater;
     }
 
     public Fad getFad() {

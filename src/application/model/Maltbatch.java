@@ -1,22 +1,22 @@
 package application.model;
 
 public class Maltbatch {
-    private String kornsort;
-    private String mark;
+    private Korn korn;
+    private Mark mark;
     private int batchNummer;
     private static int batchNummerCounter = 0;
 
-    public Maltbatch(String kornsort, String mark) {
-        this.kornsort = kornsort;
+    public Maltbatch(Korn korn, Mark mark) {
+        this.korn = korn;
         this.mark = mark;
         this.batchNummer = ++batchNummerCounter;
     }
 
-    public String getKornsort() {
-        return kornsort;
+    public Korn getKorn() {
+        return korn;
     }
 
-    public String getMark() {
+    public Mark getMark() {
         return mark;
     }
 
@@ -26,11 +26,7 @@ public class Maltbatch {
 
     @Override
     public String toString() {
-        return "Maltbatch{" +
-                "kornsort='" + kornsort + '\'' +
-                ", mark='" + mark + '\'' +
-                ", batchNummer=" + batchNummer +
-                '}';
+        return korn + " " + mark;
     }
 
 }

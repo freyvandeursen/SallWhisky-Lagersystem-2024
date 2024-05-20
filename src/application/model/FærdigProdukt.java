@@ -1,8 +1,12 @@
 package application.model;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalUnit;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class FærdigProdukt {
     private final List<Flaske> flasker = new ArrayList<>();
@@ -13,16 +17,13 @@ public class FærdigProdukt {
     private double vandMængde;
     private LocalDate dato;
     private double ABV;
+    private String serie;
 
-    public void setABV(double ABV) {
-        this.ABV = ABV;
-    }
-
-    public FærdigProdukt(String navn, double vandMængde, LocalDate dato) {
+    public FærdigProdukt(String navn, double vandMængde) {
         this.whiskyId = ++whiskyIdCounter;
         this.navn = navn;
         this.vandMængde = vandMængde;
-        this.dato = dato;
+        this.dato = LocalDate.now();
     }
 
     public FærdigProdukt() {
@@ -41,7 +42,6 @@ public class FærdigProdukt {
         flasker.add(flaske);
         return flaske;
     }
-
 
     public int fyldteFlasker() {
         return flasker.size();
@@ -67,27 +67,68 @@ public class FærdigProdukt {
         this.navn = navn;
     }
 
+    public String getNavn() {
+        return navn;
+    }
+
+    public void setABV(double ABV) {
+        this.ABV = ABV;
+    }
+
+    public double getABV() {
+        return ABV;
+    }
+
     public void setVandMængde(double vandMængde) {
         this.vandMængde = vandMængde;
+    }
+
+    public double getVandMængde() {
+        return vandMængde;
     }
 
     public List<Aftapning> getAftapninger() {
         return new ArrayList<>(aftapninger);
     }
 
-    public Double getAlkoholProcent() {
-        double alkoholProcent = 0;
-        double totalAlkoholMængde = 0;
-        for (Aftapning aftapning : aftapninger) {
-            for (Påfyldning påfyldning : aftapning.getVæskePåFad().getPåfyldninger()) {
-                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
-                    totalAlkoholMængde += destillatAndel.getAlkoholMængde();
-                }
-            }
-        }
-        alkoholProcent = totalAlkoholMængde / totalMængde() + 100;
+    public String getSerie() {
+        return serie;
+    }
+
+    public Set<VæskePåFad> getVæskeBlandning() {
+        Set<VæskePåFad> væskerPåFade = new HashSet<>();
+        aftapninger.forEach(aftapning -> væskerPåFade.add(aftapning.getVæskePåFad()));
+        return væskerPåFade;
+    }
+
+    public String singleCask() {
         return null;
     }
+
+    public double alder() {
+        Set<VæskePåFad> væskerPåFade = getVæskeBlandning();
+        LocalDate senestePåfyldningsDato = væskerPåFade.stream().
+                map(VæskePåFad::sidstePåfyldningsDato).
+                max(LocalDate::compareTo).orElse(null);
+
+        long dage = ChronoUnit.DAYS.between(senestePåfyldningsDato, this.dato);
+
+        return Math.floor(((double) dage / 365) * 100) / 100;
+    }
+
+//    public Double getAlkoholProcent() {
+//        double alkoholProcent = 0;
+//        double totalAlkoholMængde = 0;
+//        for (Aftapning aftapning : aftapninger) {
+//            for (Påfyldning påfyldning : aftapning.getVæskePåFad().getPåfyldninger()) {
+//                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
+//                    totalAlkoholMængde += destillatAndel.getAlkoholMængde();
+//                }
+//            }
+//        }
+//        alkoholProcent = totalAlkoholMængde / totalMængde() + 100;
+//        return null;
+//    }
 
     @Override
     public String toString() {

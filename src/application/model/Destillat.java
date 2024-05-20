@@ -12,7 +12,7 @@ public class Destillat {
     private LocalDate slutDato;
     private double mængde;
     private double alkoholprocent;
-    private String rygemateriale;
+    private RygeMatriale rygemateriale;
     private String kommentar;
     private int newMake;
     private static int newMakeCounter = 0;
@@ -30,9 +30,23 @@ public class Destillat {
 
     public DestillatAndel opretDestillatAndel(double mængde, Påfyldning påfyldning) {
         DestillatAndel destillatAndel = new DestillatAndel(mængde, påfyldning, this);
-        destillatAndele.add(destillatAndel);
-        påfyldning.addDestillatAndel(destillatAndel);
+        addDestillatAndel(destillatAndel);
         return destillatAndel;
+    }
+
+    public void addDestillatAndel(DestillatAndel nyAndel) {
+        boolean found = false;
+        int i = 0;
+        while (!found && i < destillatAndele.size()) {
+            DestillatAndel andel = destillatAndele.get(i);
+            if (andel.getPåfyldning().equals(nyAndel.getPåfyldning())) {
+                found = true;
+            }
+            i++;
+        }
+        if (!found) {
+            destillatAndele.add(nyAndel);
+        }
     }
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
@@ -50,14 +64,14 @@ public class Destillat {
     }
 
     public String getNewMake() {
-        return rygemateriale != null ? "NM " + this.newMake + "P" : "NM " + this.newMake + "";
+        return rygemateriale != null ? "NM" + this.newMake + "P" : "NM" + this.newMake + "";
     }
 
     public boolean erFordelt() {
         return mængdeTilbage() == 0;
     }
 
-    public void setRygemateriale(String rygemateriale) {
+    public void setRygemateriale(RygeMatriale rygemateriale) {
         this.rygemateriale = rygemateriale;
     }
 
@@ -85,12 +99,16 @@ public class Destillat {
         return alkoholprocent;
     }
 
-    public String getRygemateriale() {
+    public RygeMatriale getRygemateriale() {
         return rygemateriale;
     }
 
     public Medarbejder getMedarbejder() {
         return medarbejder;
+    }
+
+    public Maltbatch getMaltbatch() {
+        return maltbatch;
     }
 
     @Override

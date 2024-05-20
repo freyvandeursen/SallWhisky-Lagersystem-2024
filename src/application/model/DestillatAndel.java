@@ -32,4 +32,8 @@ public class DestillatAndel {
     public double getAlkoholMængde() {
         return destillat.getAlkoholprocent() / 100 * mængde;
     }
+
+    public void tilføjMængde(double mængde) {
+        this.mængde += mængde;
+    }
 }

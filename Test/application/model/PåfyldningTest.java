@@ -21,7 +21,7 @@ class PåfyldningTest {
     @BeforeEach
     public void setUp() {
         medarbejder = new Medarbejder("Dennis");
-        maltbatch = new Maltbatch("Byg", "Peters mark");
+        maltbatch = new Maltbatch(new Korn("Vårbyg"), new Mark("Kvolbæk", "Lars"));
         destillat = new Destillat(LocalDate.of(2021, 05, 13), LocalDate.of(2024, 05, 13), 30, 60, medarbejder, maltbatch);
         fad = new Fad("Barrels", "Spanien", "Cherry", 30);
         påfyldning = fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);

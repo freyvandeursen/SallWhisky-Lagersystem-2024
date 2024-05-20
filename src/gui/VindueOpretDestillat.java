@@ -1,19 +1,19 @@
 package gui;
-
 import application.controller.Controller;
 import application.model.Destillat;
 import application.model.Maltbatch;
 import application.model.Medarbejder;
+import application.model.RygeMatriale;
 import gui.util.GuiUtil;
+import gui.util.NumericTextField;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -24,170 +24,94 @@ import storage.Storage;
 import java.util.ArrayList;
 import java.util.function.UnaryOperator;
 
-
 public class VindueOpretDestillat extends Stage {
     private DatePicker dpStartDato = new DatePicker();
     private DatePicker dpSlutDato = new DatePicker();
     private ComboBox<Maltbatch> cmbMaltbatch = new ComboBox();
-    private TextField txtMængde = new TextField();
-    private TextField txtProcent = new TextField();
-    private CheckBox cbRøget = new CheckBox("Røget");
-    private TextField txtRøget = new TextField();
-    private TextField txtInitialer = new TextField();
+    private NumericTextField txtMængde = new NumericTextField();
+    private NumericTextField txtProcent = new NumericTextField();
+    private ComboBox<RygeMatriale> rygeMatrialeComboBox = new ComboBox<>();
     private TextArea txaKommentar = new TextArea();
     private ComboBox<Medarbejder> cmbMedarbejder = new ComboBox();
-    private ObjectProperty<Double> valuePropertyMængde = new SimpleObjectProperty<Double>();
-    private ObjectProperty<Double> valuePropertyProcent = new SimpleObjectProperty<Double>();
 
-    public VindueOpretDestillat (String title) {
-        // visuelle stil
+    public VindueOpretDestillat(String title) {
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
         this.setResizable(false);
         this.setTitle(title);
 
-        this.setMinHeight(100);
-        this.setMinWidth(100);
-        //_________________________________________________________
-        // Opbygning
-        GridPane pane = new GridPane();
+        BorderPane pane = createMainLayout();
         pane.setPadding(new Insets(20));
         Scene scene = new Scene(pane);
-        this.initContent(pane);
         this.setScene(scene);
-
     }
 
-    private void initContent(GridPane pane) {
+    private BorderPane createMainLayout() {
+        BorderPane borderPane = new BorderPane();
+        borderPane.setTop(createTopLayout());
+        borderPane.setCenter(createCenterLayout());
+        return borderPane;
+    }
 
-
-
-
-        //Center
-        //pane.setGridLinesVisible(true);
-        pane.setVgap(5);
-        pane.setHgap(20);
-        //Right
-
-
-        //__________________________________________________________
-        // Overskrift
+    private GridPane createTopLayout() {
+        GridPane gridPane = new GridPane();
         Label lblOverskrift = new Label("Opret Destillat");
         lblOverskrift.setFont(new Font(24));
         HBox hbOverskrift = new HBox(lblOverskrift);
-        hbOverskrift.setAlignment(Pos.CENTER);
-        pane.add(hbOverskrift, 0, 0, 2, 1);
+        hbOverskrift.setAlignment(Pos.BASELINE_LEFT);
+        gridPane.add(hbOverskrift, 0, 0);
+        return gridPane;
+    }
 
-        //__________________________________________________________
-        // Datepickers + label
-        Label lblStartDato = new Label("Start dato");
-        Label lblSlutDato = new Label("Slut dato");
-        pane.add(lblStartDato, 0, 1);
-        pane.add(lblSlutDato, 1, 1);
-        pane.add(dpStartDato, 0, 2);
-        pane.add(dpSlutDato, 1, 2);
-        //__________________________________________________________
-        // Textfields + labels
+    private GridPane createCenterLayout() {
+        GridPane pane = new GridPane();
+        pane.setHgap(20);
+        pane.setVgap(20);
+        ColumnConstraints col1 = new ColumnConstraints(170);
+        ColumnConstraints col2 = new ColumnConstraints(170);
+        pane.getColumnConstraints().addAll(col1, col2);
 
-        Label lblMaltBatch = new Label("Malt batch:");
-        pane.add(lblMaltBatch, 0, 3);
-        lblMaltBatch.setAlignment(Pos.BOTTOM_LEFT);
-        lblMaltBatch.setPadding(new Insets(20, 0, 0, 0));
+        VBox startdatoVbox = new VBox(5, new Label("Start dato"), dpStartDato);
+        pane.add(startdatoVbox, 0, 0);
+        VBox slutdatoVbox = new VBox(5, new Label("Slut dato"), dpSlutDato);
+        pane.add(slutdatoVbox, 1, 0);
 
-        pane.add(cmbMaltbatch, 0, 4);
-        cmbMaltbatch.setMaxWidth(170);
         cmbMaltbatch.getItems().setAll(Storage.getMaltbatches());
+        cmbMaltbatch.getSelectionModel().selectFirst();
+        VBox maltbatchVbox = new VBox(5, new Label("Malt batch:"), cmbMaltbatch);
+        pane.add(maltbatchVbox, 0, 1);
 
+        VBox mængdeVbox = new VBox(5, new Label("Mængde:"), txtMængde);
+        pane.add(mængdeVbox, 0, 2);
 
-        //TextFormatter
+        VBox procentVBox = new VBox(5, new Label("Procent:"), txtProcent);
+        pane.add(procentVBox, 0, 3);
 
+        cmbMedarbejder.getItems().setAll(Controller.getMedarbejdere());
+        cmbMedarbejder.getSelectionModel().selectFirst();
+        VBox medArbejderVBox = new VBox(5, new Label("Medarbejder:"), cmbMedarbejder);
+        pane.add(medArbejderVBox, 0, 4);
 
-        //@Todo: Skal kun tage tal s. 149
-        Label lblMængde = new Label("Mængde:");
-        pane.add(lblMængde, 0, 5);
-        lblMængde.setPadding(new Insets(20, 0, 0, 0));
+        rygeMatrialeComboBox.getItems().setAll(Controller.getRygematrialer());
+        VBox rygeMatrialeVbox = new VBox(5, new Label("RygeMatriale:"), rygeMatrialeComboBox);
+        pane.add(rygeMatrialeVbox, 0, 5);
 
-        pane.add(txtMængde, 0, 6);
-        TextFormatter<Double> textFormatterMængde = new TextFormatter(new PositiveDoubleStringConverter(), 0, new PositiveDoubleFilter());
-        textFormatterMængde.valueProperty().bindBidirectional(valuePropertyMængde);
-        txtMængde.setTextFormatter(textFormatterMængde);
-
-        //@Todo: Skal kun tage tal, ASCII < 48 & 57 <
-        Label lblProcent = new Label("Procent:");
-        pane.add(lblProcent, 0, 7);
-        lblProcent.setPadding(new Insets(20, 0, 0, 0));
-
-        pane.add(txtProcent, 0, 8);
-        TextFormatter<Double> textFormatterProcent = new TextFormatter(new PositiveDoubleStringConverter(), 0, new PositiveDoubleFilter());
-        textFormatterProcent.valueProperty().bindBidirectional(valuePropertyProcent);
-        txtProcent.setTextFormatter(textFormatterProcent);
-
-
-        Label lblMedarbejder = new Label("Medarbejder:");
-        pane.add(lblMedarbejder, 0, 9);
-        lblMedarbejder.setPadding(new Insets(20, 0, 0, 0));
-
-        pane.add(cmbMedarbejder, 0, 10);
-        cmbMedarbejder.setMaxWidth(170);
-        cmbMedarbejder.getItems().setAll(Storage.getMedarbejdere());
-
-
-        pane.add(cbRøget, 0, 11);
-        cbRøget.setPadding(new Insets(20, 0, 0, 0));
-        cbRøget.setOnAction(e -> unlockRøget());
-
-        pane.add(txtRøget, 0, 12);
-        txtRøget.setStyle("-fx-control-inner-background: #D3D3D3");
-        txtRøget.setEditable(false);
-        txtRøget.setDisable(true);
-        txtRøget.setVisible(true);
-        //__________________________________________________________
-
-        // Textarea + label
-        Label lblKommentar = new Label("Kommentar:");
-        lblKommentar.setPadding(new Insets(20, 0, 0, 0));
-        pane.add(lblKommentar, 1, 7);
-        lblKommentar.setAlignment(Pos.BOTTOM_LEFT);
-        pane.add(txaKommentar, 1, 8, 1, 5);
-        txaKommentar.setMaxWidth(170);
-
-
-        //__________________________________________________________
-        // Buttons
-
-        HBox hBox = new HBox();
-        hBox.setSpacing(20);
-        hBox.setPadding(new Insets(20, 0, 0, 0));
-        pane.add(hBox, 0, 14, 2, 1);
+        VBox txaVBox = new VBox(5, new Label("Kommentar:"), txaKommentar);
+        pane.add(txaVBox, 1, 3, 1, 3);
 
         Button btnAnnuller = new Button("Annuller");
-        Button btnOpret = new Button("Opret");
-
-        hBox.setSpacing(180);
-        hBox.getChildren().setAll(btnAnnuller, btnOpret);
-
         btnAnnuller.setMinWidth(90);
-        //btnAnnuller.setOnAction(e -> close());
+        btnAnnuller.setOnAction(e -> close());
+        pane.add(btnAnnuller, 0, 6);
+        pane.setHalignment(btnAnnuller, HPos.LEFT);
 
+        Button btnOpret = new Button("Opret");
         btnOpret.setMinWidth(90);
         btnOpret.setOnAction(e -> opretEtDestillat());
-
+        pane.add(btnOpret, 1, 6);
+        pane.setHalignment(btnOpret, HPos.RIGHT);
+        return pane;
     }
-
-    private void unlockRøget() {
-        if (cbRøget.isSelected()) {
-            txtRøget.setEditable(true);
-            txtRøget.setDisable(false);
-            txtRøget.setStyle("-fx-control-inner-background: #FFFFFF");
-
-        } else {
-            txtRøget.setEditable(false);
-            txtRøget.setDisable(true);
-            txtRøget.setStyle("-fx-control-inner-background: #D3D3D3");
-            txtRøget.clear();
-        }
-    }
-
 
     private void opretEtDestillat() {
         Alert alert;
@@ -225,25 +149,13 @@ public class VindueOpretDestillat extends Stage {
             errorOccured = true;
         }
 
-        if (cmbMedarbejder.getValue() == null && !errorOccured) {
-            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge medarbejder");
-            alert.showAndWait();
-            errorOccured = true;
-        }
-
-        if (!cmbMaltbatch.hasProperties() && !errorOccured) {
-            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge maltbatch");
-            alert.showAndWait();
-            errorOccured = true;
-        }
-
         if (!errorOccured) {
             Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), cmbMedarbejder.getSelectionModel().getSelectedItem(), cmbMaltbatch.getSelectionModel().getSelectedItem());
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Destillat oprettet");
 
-            if (txtRøget != null) {
-                Controller.setRygemateriale(destillat, txtRøget.getText());
+            if (rygeMatrialeComboBox.getValue() != null) {
+                Controller.setRygemateriale(destillat, rygeMatrialeComboBox.getValue());
             }
             if (txaKommentar != null) {
                 Controller.setKommentar(destillat, txaKommentar.getText());
@@ -251,52 +163,7 @@ public class VindueOpretDestillat extends Stage {
             String infoString = destillat.toString();
             infoAlert.setContentText(infoString);
             infoAlert.showAndWait();
-            //close();
-        }
-
-
-    }
-
-    public class PositiveDoubleStringConverter extends DoubleStringConverter {
-        @Override
-        public Double fromString(String value) {
-            if (value == null || value.isEmpty()) {
-                return 0.0;
-            }
-            try {
-                double result = super.fromString(value);
-                if (result < 0) {
-                    throw new NumberFormatException("Negative number");
-                }
-                return result;
-            } catch (NumberFormatException e) {
-                return 0.0;
-            }
-        }
-
-        @Override
-        public String toString(Double value) {
-            if (value == null || value < 0) {
-                return "0";
-            }
-            return super.toString(value);
-        }
-    }
-
-    public class PositiveDoubleFilter implements UnaryOperator<TextFormatter.Change> {
-        @Override
-        public TextFormatter.Change apply(TextFormatter.Change change) {
-            if (change.isContentChange()) {
-                String newText = change.getControlNewText();
-                if (newText.isEmpty()) {
-                    return change; // Allow empty text
-                }
-                if (newText.matches("[0-9]*([,.][0-9]*)?")) {
-                    return change; // Allow valid input
-                }
-                return null; // Disallow invalid input
-            }
-            return change; // Allow non-content changes
+            this.close();
         }
     }
 }
