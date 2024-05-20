@@ -112,7 +112,6 @@ public class Controller {
     public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, String navn, double abv, FærdigProdukt færdigProdukt) {
         færdigProdukt.setVandMængde(vandmængde);
         færdigProdukt.setABV(abv);
-        Storage.addFærdigProdukt(færdigProdukt);
         færdigProdukt.setNavn(navn);
         return færdigProdukt;
     }
