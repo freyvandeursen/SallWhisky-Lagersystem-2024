@@ -173,37 +173,43 @@ public class VindueOpretProdukt extends Stage {
         txaKommentar.setMaxWidth(170);
         txaKommentar.setWrapText(true);
         Button btnOpret = new Button("Færdiggør");
+        //btnOpret.setAlignment(Pos.CENTER_LEFT);
         btnOpret.setOnAction(e -> opretFærdigtProdukt());
 
         //Opsætning af venstre side af bottom
         GridPane leftContainer = new GridPane();
         leftContainer.setPrefHeight(height);
         txtAlkoholProcentVæske.setPrefWidth(170);
-        VBox vLeft = new VBox(5, new Label("Målt ABV U/vand:"), txtAlkoholProcentVæske);
+        VBox vBoxNavn = new VBox(new Label("Navn: "), txtNavn);
+        VBox vBoxAlkohol = new VBox(5, new Label("Målt ABV U/vand:"), txtAlkoholProcentVæske);
+        VBox vBoxVandmængde = new VBox(new Label("Vandmængde: "), txtVand);
+        VBox vBoxlabels = new VBox(lblMængde,lblAlkoholProcent,lblTotalFlasker);
+        int spacing = 8;
+        vBoxlabels.setPadding(new Insets(spacing, spacing,spacing,0));
+        vBoxNavn.setPadding(new Insets(spacing, spacing, spacing,0));
+        vBoxAlkohol.setPadding(new Insets(spacing, spacing,spacing,0));
+        vBoxVandmængde.setPadding(new Insets(spacing, spacing,spacing,0));
         txtAlkoholProcentVæske.textProperty().addListener((observable, ov, nv) -> {
             updateFields();
         });
-        vLeft.setPrefHeight(height);
+        vBoxAlkohol.setPrefHeight(height);
 
         //Labels + button under medarbejder combobox
 
         //LeftContainer add
-        leftContainer.add(new Label("Navn: "), 0, 0);
-        leftContainer.add(txtNavn, 0, 1);
-        leftContainer.add(vLeft, 0, 2);
-        leftContainer.add(new Label("Vandmængde: "), 0, 3);
-        leftContainer.add(txtVand, 0, 4);
+        leftContainer.add(vBoxNavn,0,1);
+        leftContainer.add(vBoxAlkohol, 0, 2);
+        leftContainer.add(vBoxVandmængde,0,3);
+        leftContainer.add(vBoxlabels,0,4);
         txtVand.textProperty().addListener((observable, ov, nv) -> {
             updateFields();
         });
-        leftContainer.add(lblMængde, 0, 5);
-        leftContainer.add(lblAlkoholProcent, 0, 6);
-        leftContainer.add(lblTotalFlasker, 0, 7);
+
 
 
         //Diverse tilføjelse til pane
         bottomPane.add(leftContainer, 0, 0);
-        bottomPane.add(btnOpret, 2, 4);
+        bottomPane.add(btnOpret, 1, 4);
         return bottomPane;
     }
 
