@@ -28,18 +28,17 @@ public class controllerTest {
         Destillat destillat3 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3, mb1);
         Destillat destillat4 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 30, 52, med3, mb3);
 
-        setRygemateriale(destillat3, opretRygematriale("Tørv", "Moselauget i Moseby"));
+        setRygemateriale(destillat3, opretRygematriale("Tørv", "Moseby"));
         setKommentar(destillat1, "Se! En kommentar på destillat 1");
 
-        Fad fad1 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
-        Fad fad2 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
+        Fad fad1 = opretFad("Fadpusher Javier", "Spanien", "Sherry", 30);
+        Fad fad2 = opretFad("Fadpusher Javier", "Spanien", "Sherry", 50);
         Fad fad3 = opretFad("Tony Soprano", "Italien", "Bourbon", 30);
-
 
         //how-do?
         Påfyldning påfyldning = opretPåfyldning(fad1, med1);
-        opretDestillatAndel(fad1, destillat1, 15, påfyldning);
-        opretDestillatAndel(fad1, destillat4, 15, påfyldning);
+        opretDestillatAndel(fad1, destillat2, 15, påfyldning);
+        opretDestillatAndel(fad1, destillat3, 15, påfyldning);
 
         påfyldning.setDato(LocalDate.of(2020, 10, 1));
         afslutPåfyldning(påfyldning, " ", med1, fad1);
@@ -52,13 +51,14 @@ public class controllerTest {
 
         færdiggørFærdigProdukt(0, "Muld", 61.3, færdigProdukt);
 
-        WhiskyHistorikGenerator whiskyHistorikGenerator = new WhiskyHistorikGenerator();
+        for (int i = 0; i < 100; i++) {
+            færdigProdukt.opretFlaske(0.7);
+        }
+
+        WhiskyHistorikGenerator whiskyHistorikGenerator = new WhiskyHistorikGenerator(færdigProdukt);
 
         System.out.println("Whisky historik:");
-        System.out.println(whiskyHistorikGenerator.genererWhiskyHistorik(færdigProdukt));
-
-
-
+        System.out.println(whiskyHistorikGenerator.genererWhiskyHistorik());
 
 
     }

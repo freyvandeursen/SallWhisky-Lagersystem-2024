@@ -10,7 +10,6 @@ import java.util.Set;
 
 public class Påfyldning {
     private final List<DestillatAndel> destillatAndele = new ArrayList<>();
-    private final Set<Destillat> destillatBlandning = new HashSet<>();
     private Fad fad;
     private VæskePåFad væskePåFad;
     private Medarbejder medarbejder;
@@ -37,16 +36,8 @@ public class Påfyldning {
 
         if (!found) {
             destillatAndele.add(nyAndel);
-            destillatBlandning.add(nyAndel.getDestillat());
         }
     }
-
-//    public void addDestillatAndel(DestillatAndel destillatAndel) {
-//        if (!destillatAndele.contains(destillatAndel)) {
-//            destillatAndele.add(destillatAndel);
-//        }
-//    }
-
 
     public void removeDestillatAndel(DestillatAndel destillatAndel) {
         if (destillatAndele.contains(destillatAndel)) {
@@ -70,14 +61,6 @@ public class Påfyldning {
                     " Påfylder: " + medarbejder.getNavn() + "\n" +
                     kommentar + "\n";
         }
-    }
-
-    public String getVæskeBlandning() {
-        String væskeBlandning = destillatAndele.getFirst().getDestillat().getNewMake();
-        for (int i = 1; i < destillatAndele.size(); i++) {
-            væskeBlandning += ", " + destillatAndele.get(i).getDestillat().getNewMake();
-        }
-        return væskeBlandning;
     }
 
     public boolean erTom() {
@@ -109,6 +92,8 @@ public class Påfyldning {
     }
 
     public Set<Destillat> getDestillatBlandning() {
-        return destillatBlandning;
+        Set<Destillat> destillater = new HashSet<>();
+        destillatAndele.forEach(destillatAndel -> destillater.add(destillatAndel.getDestillat()));
+        return destillater;
     }
 }

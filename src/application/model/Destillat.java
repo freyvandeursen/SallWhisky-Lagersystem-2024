@@ -64,7 +64,7 @@ public class Destillat {
     }
 
     public String getNewMake() {
-        return rygemateriale != null ? "NM " + this.newMake + "P" : "NM " + this.newMake + "";
+        return rygemateriale != null ? "NM" + this.newMake + "P" : "NM" + this.newMake + "";
     }
 
     public boolean erFordelt() {

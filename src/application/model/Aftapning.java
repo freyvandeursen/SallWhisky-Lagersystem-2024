@@ -1,16 +1,20 @@
 package application.model;
 
+import java.time.LocalDate;
+
 public class Aftapning {
 
     private VæskePåFad væskePåFad;
     private FærdigProdukt færdigProdukt;
     private double mængde;
+    private LocalDate dato;
 
     public Aftapning(VæskePåFad væskePåFad, double mængde, FærdigProdukt færdigProdukt) {
         this.væskePåFad = væskePåFad;
         væskePåFad.addAftapning(this);
         this.færdigProdukt = færdigProdukt;
         this.mængde = mængde;
+        this.dato = LocalDate.now();
     }
 
     public double getMængde() {
@@ -23,6 +27,10 @@ public class Aftapning {
 
     public FærdigProdukt getFærdigProdukt() {
         return færdigProdukt;
+    }
+
+    public LocalDate getDato() {
+        return dato;
     }
 
     @Override

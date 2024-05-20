@@ -10,7 +10,6 @@ public class VæskePåFad {
     private Fad fad;
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
     private final List<Aftapning> aftapninger = new ArrayList<>();
-    private final List<Destillat> destillatBlandning = new ArrayList<>();
     private double mængde;
 
     public VæskePåFad(Fad fad) {
@@ -25,7 +24,6 @@ public class VæskePåFad {
     public void addPåfyldning(Påfyldning påfyldning) {
         if (!påfyldninger.contains(påfyldning)) {
             påfyldninger.add(påfyldning);
-            destillatBlandning.addAll(påfyldning.getDestillatBlandning());
         }
         mængde += påfyldning.mængdePåfyldt();
     }
@@ -47,22 +45,23 @@ public class VæskePåFad {
         }
     }
 
-    public String getVæske() {
-        String væske = "Fadet er tomt";
-        if (!påfyldninger.isEmpty()) {
-            væske = påfyldninger.getFirst().getVæskeBlandning();
-            for (int i = 1; i < påfyldninger.size(); i++) {
-                væske += påfyldninger.get(i).getVæskeBlandning();
-            }
-        }
-        return væske;
-    }
-
     public boolean erWhisky() {
         if (!påfyldninger.isEmpty()) {
             return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
         }
         else return false;
+    }
+
+    public LocalDate sidstePåfyldningsDato() {
+        if (!påfyldninger.isEmpty()) {
+            return påfyldninger.getLast().getDato();
+        } else return null;
+    }
+
+    public Set<Destillat> getDestillatBlandning() {
+        Set<Destillat> destillater = new HashSet<>();
+        påfyldninger.forEach(påfyldning -> destillater.addAll(påfyldning.getDestillatBlandning()));
+        return destillater;
     }
 
     public Fad getFad() {
@@ -75,10 +74,6 @@ public class VæskePåFad {
 
     public List<Påfyldning> getPåfyldninger() {
         return påfyldninger;
-    }
-
-    public List<Destillat> getDestillatBlandning() {
-        return destillatBlandning;
     }
 
     @Override
