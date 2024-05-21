@@ -17,6 +17,7 @@ class PåfyldningTest {
     private Medarbejder medarbejder;
     private Maltbatch maltbatch;
     private Destillat destillat;
+    private VæskePåFad væskePåFad;
 
     @BeforeEach
     public void setUp() {
@@ -24,7 +25,9 @@ class PåfyldningTest {
         maltbatch = new Maltbatch(new Korn("Vårbyg"), new Mark("Kvolbæk", "Lars"));
         destillat = new Destillat(LocalDate.of(2021, 05, 13), LocalDate.of(2024, 05, 13), 30, 60, medarbejder, maltbatch);
         fad = new Fad("Barrels", "Spanien", "Cherry", 30);
-        påfyldning = fad.nuværendeVæskePåFad().opretPåfyldning(medarbejder);
+        væskePåFad = new VæskePåFad(fad);
+        påfyldning = new Påfyldning(fad,medarbejder,væskePåFad);
+
     }
 
     @Test

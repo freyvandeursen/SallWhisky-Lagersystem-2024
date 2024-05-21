@@ -11,6 +11,9 @@ class DestillatTest {
     private Destillat destillat;
     private Fad fad;
     Medarbejder medarbejder;
+    private VæskePåFad væskePåFad;
+    private Påfyldning påfyldning;
+    private DestillatAndel destillatAndel;
 
     @BeforeEach
     public void setUp() {
@@ -23,14 +26,16 @@ class DestillatTest {
         Maltbatch maltbatch = new Maltbatch(new Korn("Vårbyg"), new Mark("Kvolbæk", "Lars"));
 
         destillat = new Destillat(startDato, slutDato, mængde, alkoholprocent, medarbejder, maltbatch);
+        fad.opretVæskePåFad();
+
     }
 
     @Test
     public void testGetNewMake() {
-        assertEquals("New make 1", destillat.getNewMake());
+        assertEquals("NM1", destillat.getNewMake());
 
         destillat.setRygemateriale(new RygeMatriale("Tørv", "moseby"));
-        assertEquals("New make 1P", destillat.getNewMake());
+        assertEquals("NM1P", destillat.getNewMake());
     }
 
     @Test
