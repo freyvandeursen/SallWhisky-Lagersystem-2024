@@ -32,8 +32,6 @@ public class Startside extends Application {
 
     private CustomTabPane initTabPane() {
         CustomTabPane tabPane = new CustomTabPane();
-        tabPane.setSide(Side.LEFT);
-        tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         //Lager pane
         Tab tabLager = new Tab("Lager");

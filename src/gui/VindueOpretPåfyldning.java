@@ -45,7 +45,7 @@ public class VindueOpretPåfyldning extends Stage {
             alert.setHeaderText("Er du sikker på du lukke vinduet?");
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
-                Controller.annullerPåfyldning(påfyldning, fad);
+                Controller.annullerPåfyldning(påfyldning.getDestillatAndele());
                 this.close();
 
             }

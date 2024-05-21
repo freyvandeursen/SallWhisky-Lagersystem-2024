@@ -10,6 +10,9 @@ public class controllerTest {
 
     public static void main(String[] args) {
 
+        FærdigProduktController færdigProduktController = new FærdigProduktController();
+
+
         Medarbejder med1 = opretMedarbejder("Snyder");
         Medarbejder med2 = opretMedarbejder("Snæver");
         Medarbejder med3 = opretMedarbejder("Sniper");
@@ -45,15 +48,14 @@ public class controllerTest {
 
 
         FærdigProdukt færdigProdukt = opretFærdigProdukt();
-        opretAftapning(fad1.nuværendeVæskePåFad(), 15, færdigProdukt);
-        fad1.nuværendeVæskePåFad().getMængde();
-        opretAftapning(fad1.nuværendeVæskePåFad(), 5, færdigProdukt);
+        færdigProduktController.opretAftapning(fad1.nuværendeVæskePåFad(), 15, færdigProdukt);
+        færdigProduktController.opretAftapning(fad1.nuværendeVæskePåFad(), 15, færdigProdukt);
 
-        færdiggørFærdigProdukt(0, "Muld", 61.3, færdigProdukt);
+        færdigProduktController.færdiggørFærdigProdukt(færdigProdukt,"Muld", "2");
 
-        for (int i = 0; i < 100; i++) {
-            færdigProdukt.opretFlaske(0.7);
-        }
+//        for (int i = 0; i < 100; i++) {
+//            færdigProdukt.opretFlaske(0.7);
+//        }
 
         WhiskyHistorikGenerator whiskyHistorikGenerator = new WhiskyHistorikGenerator(færdigProdukt);
 

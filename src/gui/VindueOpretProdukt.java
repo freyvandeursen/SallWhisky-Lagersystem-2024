@@ -1,44 +1,55 @@
 package gui;
 
 import application.controller.Controller;
-import application.model.*;
+import application.controller.FærdigProduktController;
+import application.model.Aftapning;
+import application.model.FærdigProdukt;
+import application.model.VæskePåFad;
+import gui.util.controls.AftapningsTableView;
+import gui.util.controls.CustomGridPane;
 import gui.util.controls.NumericTextField;
+import gui.util.controls.VæskeTableView;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-public class VindueOpretProdukt extends Stage {
+import java.text.DecimalFormat;
 
-    private ListView<VæskePåFad> lswVæskerSomErWhisky = new ListView<>();
-    private ListView<Aftapning> lswAftapninger = new ListView<>();
-    private NumericTextField txtLiter = new NumericTextField();
-    private NumericTextField txtVand = new NumericTextField();
-    private TextArea txaKommentar = new TextArea();
-    private Label lblMængde = new Label("Mængde: ");
-    private Label lblTotalFlasker = new Label("Flasker: ");
-    private Label lblAlkoholProcent = new Label("ABV: ");
-    private NumericTextField txtAlkoholProcentVæske = new NumericTextField();
-    private TextField txtNavn = new TextField();
-    private FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
+public class VindueOpretProdukt extends Stage {
+    private final VæskeTableView væskeTableView = new VæskeTableView();
+    private final AftapningsTableView aftapningsView = new AftapningsTableView();
+    private final NumericTextField txtAftapningsMængde = new NumericTextField();
+    private final Label lblTotalMængde = new Label("Total Mængde: " + 0.0);
+    private final Label lblAlkoholProcent = new Label("Alkohol Procent: " + 0.0 + "%");
+    private final NumericTextField txtVandMængde = new NumericTextField();
+    private final TextField txtSerie = new TextField();
+    private final TextField txtNavn = new TextField();
+    private final CheckBox flaskeFyldningCheckBox = new CheckBox("Opret Flaske Fyldning");
+    private final FærdigProduktController færdigProduktController = new FærdigProduktController();
+    private FærdigProdukt færdigProdukt;
     private TabProdukt tabProdukt;
 
     public VindueOpretProdukt(TabProdukt tabProdukt) {
-        initStage();
+        this.færdigProdukt = færdigProduktController.opretFærdigProdukt();
         this.tabProdukt = tabProdukt;
-        int prefWidth = 480, prefHeight = 540;
-        BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
-        borderPane.setPrefSize(prefWidth, prefHeight);
-        Scene scene = new Scene(borderPane, prefWidth, prefHeight);
+        initStage();
+        BorderPane borderPane = createMainLayout();
+        borderPane.setPadding(new Insets(20));
+        Scene scene = new Scene(borderPane);
         this.setScene(scene);
         this.setOnCloseRequest(event -> {
             event.consume();
-            tabProdukt.updateFields();
+            færdigProduktController.anullerOpretelse(færdigProdukt.getAftapninger());
             this.close();
         });
     }
@@ -50,174 +61,132 @@ public class VindueOpretProdukt extends Stage {
         this.setTitle("Opret Færdig Produkt");
     }
 
-    private BorderPane createMainLayout(int prefWidth, int prefHeight) {
+    private BorderPane createMainLayout() {
         BorderPane borderPane = new BorderPane();
-        borderPane.setPadding(new Insets(20));
-        borderPane.setTop(createTopLayout());
+        borderPane.setTop(createToLayout());
         borderPane.setCenter(createCenterLayout());
-        borderPane.setBottom(createBottomLayout());
         return borderPane;
     }
 
-    private GridPane createTopLayout() {
-        GridPane topPane = new GridPane();
-        ColumnConstraints columnConstraints = new ColumnConstraints();
-        columnConstraints.setHgrow(Priority.ALWAYS);
-        topPane.getColumnConstraints().addAll(columnConstraints);
-
-        Label lblTitel = new Label("Opret Færdig Produkt");
-        lblTitel.setFont(new Font(24));
-
-        topPane.add(lblTitel, 0, 0);
-        return topPane;
+    private CustomGridPane createToLayout() {
+        CustomGridPane pane = new CustomGridPane();
+        Label lblTitle = new Label("Opret Færdig Produkt");
+        lblTitle.setFont(Font.font(24));
+        HBox top = new HBox(lblTitle);
+        top.setAlignment(Pos.BASELINE_LEFT);
+        top.setPadding(new Insets(0, 0, 20, 0));
+        pane.add(top, 0, 0);
+        return pane;
     }
 
-    private GridPane createCenterLayout() {
-        GridPane centerPane = new GridPane();
-        centerPane.setVgap(5);
-        centerPane.setHgap(20);
-        centerPane.setVgap(5);
-        centerPane.setHgap(20);
-        centerPane.setPadding(new Insets(15, 0, 0, 0));
-        int widthSide = 170;
-        int widthCenter = 60;
-        int height = 200;
-        GridPane transferContainer = new GridPane();
-        transferContainer.setPrefSize(60, 200);
+    private CustomGridPane createCenterLayout() {
+        CustomGridPane pane = new CustomGridPane();
+        ColumnConstraints col1 = new ColumnConstraints(175);
+        col1.setHalignment(HPos.LEFT);
+        ColumnConstraints col2 = new ColumnConstraints(175);
+        ColumnConstraints col3 = new ColumnConstraints(175);
+        col3.setHalignment(HPos.RIGHT);
+        pane.getColumnConstraints().addAll(col1, col2, col3);
 
-        RowConstraints row1 = new RowConstraints();
-        row1.setVgrow(Priority.ALWAYS);
-        transferContainer.getRowConstraints().addAll(row1);
+        væskeTableView.getItems().setAll(Controller.getVæskerSomErWhisky());
+        væskeTableView.setPrefHeight(100);
+        VBox væskeTableViewVBox = new VBox(5, new Label("Bland din whisky:"), væskeTableView);
+        pane.add(væskeTableViewVBox, 0, 0, 3, 1);
 
-        //Textfield i midten
-        txtLiter.setPrefWidth(50);
-        HBox mængdeBox = new HBox(5, txtLiter, new Label("l."));
-        mængdeBox.setAlignment(Pos.BOTTOM_LEFT);
+        Button btnOpretAftapning = new Button("⬇");
+        btnOpretAftapning.setOnAction(e -> opretAftapning());
+        txtAftapningsMængde.setPrefWidth(50);
+        Button btnSletAftapning = new Button("⬆");
+        btnSletAftapning.setOnAction(e -> sletAftapning());
+        HBox aftapningsHBox = new HBox(5, btnOpretAftapning, txtAftapningsMængde, btnSletAftapning);
+        aftapningsHBox.setAlignment(Pos.BASELINE_CENTER);
+        pane.add(aftapningsHBox, 0, 1, 3, 1);
 
-        //Centerknapper
-        Button btnTransfer = new Button("Aftap");
-        btnTransfer.setPrefWidth(60);
-        btnTransfer.setOnAction(e -> addAftapning());
+        aftapningsView.getItems().setAll(færdigProdukt.getAftapninger());
+        aftapningsView.setPrefHeight(100);
 
-        VBox transferButtons = new VBox(10, mængdeBox, btnTransfer);
+        VBox aftapningsTableViewVBox = new VBox(5, new Label("Valgte Blandning:"), aftapningsView);
+        pane.add(aftapningsTableViewVBox, 0, 2, 3, 1);
 
-        transferContainer.add(transferButtons, 0, 1);
+        pane.add(lblTotalMængde, 0, 3);
+        pane.add(lblAlkoholProcent, 1, 3);
 
-        lswVæskerSomErWhisky.setPrefSize(widthSide, 200);
-        lswAftapninger.setPrefSize(widthSide, 200);
+        VBox navnVBox = new VBox(5, new Label("Navn:"), txtNavn);
+        pane.add(navnVBox, 0, 4);
 
-        // Tilføjelse af diverse til pane
+        VBox serieVBox = new VBox(5, new Label("Serie:"), txtSerie);
+        pane.add(serieVBox, 1, 4);
 
-        //Venstre side
-        centerPane.add(new Label("Fade: "), 0, 0);
-        centerPane.add(lswVæskerSomErWhisky, 0, 1);
-        lswVæskerSomErWhisky.getItems().setAll(Controller.getVæskerSomErWhisky());
+        txtVandMængde.textProperty().addListener((observable, ov, nv) -> {
+            færdigProduktController.setVandMængde(færdigProdukt, txtVandMængde.getDoubleValue());
+            updateLabels();
+        });
+        VBox vandMængdeVBox = new VBox(5, new Label("Vandmængde:"), txtVandMængde);
+        pane.add(vandMængdeVBox, 2, 4);
 
-        //Midten
-        centerPane.add(transferContainer, 1, 1);
+        pane.add(flaskeFyldningCheckBox, 0, 5);
 
-        //Højre side
-        centerPane.add(new Label("Færdig produkt: "), 2, 0);
-        centerPane.add(lswAftapninger, 2, 1);
+        Button btnAnuller = new Button("Anuller");
+        btnAnuller.setOnAction(e -> {
+            færdigProduktController.anullerOpretelse(færdigProdukt.getAftapninger());
+            this.close();
+        });
+        pane.add(btnAnuller, 0, 6);
+        Button btnOpret = new Button("Opret");
+        btnOpret.setOnAction(e-> færdiggørProdukt());
+        pane.add(btnOpret, 2, 6);
 
-
-        //Return
-        return centerPane;
+        return pane;
     }
 
-    private void removeAftapning() {
-
-    }
-
-    private void addAftapning() {
+    private void opretAftapning() {
+        VæskePåFad væskePåFad = væskeTableView.getSelectionModel().getSelectedItem();
         Alert alert;
         Boolean errorOccured = false;
-        if (txtLiter.getText().isEmpty()) {
+        if (txtAftapningsMængde.getText().isEmpty()) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge mængde for overførsel");
             alert.showAndWait();
             errorOccured = true;
         }
-        if (lswVæskerSomErWhisky.getSelectionModel().getSelectedItem() == null && !errorOccured) {
+        if (væskePåFad == null && !errorOccured) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge en væske til overførsel");
             alert.showAndWait();
             errorOccured = true;
         }
         if (!errorOccured) {
             try {
-                Aftapning aftapning = Controller.opretAftapning(lswVæskerSomErWhisky.getSelectionModel().getSelectedItem(), Double.parseDouble(txtLiter.getText()), færdigProdukt);
+                Aftapning aftapning = Controller.opretAftapning(væskePåFad, txtAftapningsMængde.getDoubleValue(), færdigProdukt);
             } catch (IllegalArgumentException e) {
                 alert = new Alert(Alert.AlertType.WARNING, "Angivet mængde overskrider fadmængde");
                 alert.showAndWait();
             }
-            updateFields();
+            updateTableViews();
         }
     }
 
-    private void updateFields() {
-        lswAftapninger.getItems().setAll(færdigProdukt.getAftapninger());
-        lblMængde.setText("Mængde: " + færdigProdukt.totalMængde());
-        lswVæskerSomErWhisky.getItems().setAll(Controller.getVæskerSomErWhisky());
-
-        if (!txtAlkoholProcentVæske.getText().isEmpty() && !txtVand.getText().isEmpty()) {
-            lblAlkoholProcent.setText("ABV: " + Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())));
-        } else lblAlkoholProcent.setText("ABV: ");
-
-        lblTotalFlasker.setText("Antal flasker: " + færdigProdukt.muligeFlaskeFyldninger(0.70));
+    private void sletAftapning() {
+        Aftapning aftapning = aftapningsView.getSelectionModel().getSelectedItem();
+        if (aftapning != null) {
+            færdigProduktController.fortrydAftapning(færdigProdukt, aftapning);
+            this.updateTableViews();
+        } else {
+            Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge den væske du har fortrudt at overføre");
+        }
     }
 
-
-    private GridPane createBottomLayout() {
-        GridPane bottomPane = new GridPane();
-        bottomPane.setVgap(5);
-        bottomPane.setHgap(20);
-        int height = 90;
-        bottomPane.setPrefHeight(height);
-
-        //Opsætning af kommentar felt / højre side
-        txaKommentar.setMaxWidth(170);
-        txaKommentar.setWrapText(true);
-        Button btnOpret = new Button("Færdiggør");
-        //btnOpret.setAlignment(Pos.CENTER_LEFT);
-        btnOpret.setOnAction(e -> opretFærdigtProdukt());
-
-        //Opsætning af venstre side af bottom
-        GridPane leftContainer = new GridPane();
-        leftContainer.setPrefHeight(height);
-        txtAlkoholProcentVæske.setPrefWidth(170);
-        VBox vBoxNavn = new VBox(new Label("Navn: "), txtNavn);
-        VBox vBoxAlkohol = new VBox(5, new Label("Målt ABV U/vand:"), txtAlkoholProcentVæske);
-        VBox vBoxVandmængde = new VBox(new Label("Vandmængde: "), txtVand);
-        VBox vBoxlabels = new VBox(lblMængde,lblAlkoholProcent,lblTotalFlasker);
-        int spacing = 8;
-        vBoxlabels.setPadding(new Insets(spacing, spacing,spacing,0));
-        vBoxNavn.setPadding(new Insets(spacing, spacing, spacing,0));
-        vBoxAlkohol.setPadding(new Insets(spacing, spacing,spacing,0));
-        vBoxVandmængde.setPadding(new Insets(spacing, spacing,spacing,0));
-        txtAlkoholProcentVæske.textProperty().addListener((observable, ov, nv) -> {
-            updateFields();
-        });
-        vBoxAlkohol.setPrefHeight(height);
-
-        //Labels + button under medarbejder combobox
-
-        //LeftContainer add
-        leftContainer.add(vBoxNavn,0,1);
-        leftContainer.add(vBoxAlkohol, 0, 2);
-        leftContainer.add(vBoxVandmængde,0,3);
-        leftContainer.add(vBoxlabels,0,4);
-        txtVand.textProperty().addListener((observable, ov, nv) -> {
-            updateFields();
-        });
-
-
-
-        //Diverse tilføjelse til pane
-        bottomPane.add(leftContainer, 0, 0);
-        bottomPane.add(btnOpret, 1, 4);
-        return bottomPane;
+    private void updateTableViews() {
+        væskeTableView.getItems().setAll(Controller.getVæskerSomErWhisky());
+        aftapningsView.getItems().setAll(færdigProdukt.getAftapninger());
+        updateLabels();
     }
 
-    private void opretFærdigtProdukt() {
+    private void updateLabels() {
+        lblTotalMængde.setText("Total Mængde: " + færdigProdukt.totalMængde());
+        DecimalFormat decimalFormat = new DecimalFormat("0.0");
+        lblAlkoholProcent.setText("Alkohol Procent: " + decimalFormat.format(færdigProduktController.abv(færdigProdukt) * 100) + "%");
+    }
+
+    private void færdiggørProdukt() {
         Alert alert;
         Boolean errorOccured = false;
         if (txtNavn.getText().isEmpty()) {
@@ -225,20 +194,17 @@ public class VindueOpretProdukt extends Stage {
             alert.showAndWait();
             errorOccured = true;
         }
-        if (!errorOccured && lswAftapninger.getItems().isEmpty()) {
-            alert = new Alert(Alert.AlertType.WARNING, "Ingen aftapninger tilføjet. \nProduktet blev ikke oprettet.");
+        if (!errorOccured && færdigProdukt.erTom()) {
+            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at tilføje væsker til produktet.");
             alert.showAndWait();
             errorOccured = true;
-
-            close();
         }
         if (!errorOccured) {
-            færdigProdukt = Controller.færdiggørFærdigProdukt(Double.parseDouble(txtVand.getText()), txtNavn.getText(), Controller.beregnAlkoholProcentPåFærdigtProdukt(færdigProdukt.whiskyMængdeUVand(), Double.parseDouble(txtVand.getText()), Double.parseDouble(txtAlkoholProcentVæske.getText())), færdigProdukt);
+            færdigProdukt = færdigProduktController.færdiggørFærdigProdukt(færdigProdukt,  txtNavn.getText(), txtSerie.getText());
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
-            infoAlert.setTitle("Færdig produkt oprettet");
+            infoAlert.setTitle("Færdig Produkt Oprettet");
             String infoString = færdigProdukt.toString();
             infoAlert.setContentText(infoString);
-            infoAlert.setResizable(true);
             infoAlert.showAndWait();
             tabProdukt.updateFields();
             close();

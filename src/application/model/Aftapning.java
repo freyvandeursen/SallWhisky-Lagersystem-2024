@@ -11,15 +11,21 @@ public class Aftapning {
 
     public Aftapning(VæskePåFad væskePåFad, double mængde, FærdigProdukt færdigProdukt) {
         this.væskePåFad = væskePåFad;
-        væskePåFad.addAftapning(this);
         this.færdigProdukt = færdigProdukt;
         this.mængde = mængde;
         this.dato = LocalDate.now();
+        væskePåFad.addAftapning(this);
     }
 
     public double getMængde() {
         return mængde;
     }
+
+    public void tilføjMængde(double mængde) {
+        this.mængde += mængde;
+    }
+
+    public double abv() {return væskePåFad.abv();}
 
     public VæskePåFad getVæskePåFad() {
         return væskePåFad;
@@ -35,6 +41,6 @@ public class Aftapning {
 
     @Override
     public String toString() {
-        return "fadnr: " + (væskePåFad.getFad() != null ? væskePåFad.getFad().getFadnr() : "null") + "Mængde: " + mængde;
+        return "fadnr: #" + (væskePåFad.getFad() != null ? væskePåFad.getFad().getFadnr() : "null") + "Mængde: " + mængde;
     }
 }
