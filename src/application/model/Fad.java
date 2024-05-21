@@ -12,6 +12,7 @@ public class Fad {
     private String oprindelsesland;
     private String fadtype;
     private double størrelse;
+    private Plads plads;
 
     public Fad(String leverandør, String oprindelsesland, String fadtype, double størrelse) {
         this.fadnr = ++fadnrCounter;
@@ -61,6 +62,56 @@ public class Fad {
 
     public double getStørrelse() {
         return størrelse;
+    }
+
+    public Plads getPlads() {
+        return plads;
+    }
+
+    public void setPlads(Plads plads) {
+        this.plads = plads;
+    }
+
+    public void addFadTilPlads(int række, int højde, Reol reol, Fad fad) {
+        reol.getPlads(række, højde).addFadTilPlads(fad);
+    }
+
+    public String infoString() {
+        String nuværendeVæske = "";
+        String info = "";
+        if (!this.nuværendeVæskePåFad().isTom()) {
+            for (Påfyldning påfyldning : this.nuværendeVæskePåFad().getPåfyldninger()) {
+                for (DestillatAndel desAndel : påfyldning.getDestillatAndele()) {
+                    String temp = nuværendeVæske;
+                    nuværendeVæske = temp + desAndel.getMængde() + "L " + "Batch: " + desAndel.getDestillat().getNewMake();
+                }
+            }
+        }
+
+        String lagerString = "";
+        String placering = "";
+        if (plads != null) {
+            lagerString = plads.getReol().getLager().getLokation();
+            placering = "" + plads.getRække() + ", " + plads.getPladsNr();
+        }
+        if (!nuværendeVæske.isEmpty()) {
+            info = "Fadnummer: " + fadnr + "\nStørrelse: " + størrelse +
+                    "\nNuværende indhold: " + nuværendeVæske +
+                    "\nResterende plads: " + pladsTilbage() +
+                    "\nFadtype: " + fadtype +
+                    "\nLager: " + lagerString +
+                    "\nPlacering: " + placering;
+        }
+        else {
+            info = "Fadnummer: " + fadnr + "\nStørrelse: " + størrelse +
+                    "\nNuværende indhold: " + "tomt" +
+                    "\nResterende plads: " + pladsTilbage() +
+                    "\nFadtype: " + fadtype +
+                    "\nLager: " + lagerString +
+                    "\nPlacering: " + placering;
+        }
+
+        return info;
     }
 
     @Override

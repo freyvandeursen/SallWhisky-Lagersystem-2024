@@ -14,6 +14,7 @@ public class Storage {
     private static final List<VæskePåFad> væskerPåFad = new ArrayList<>();
     private static final List<FærdigProdukt> færdigProdukter = new ArrayList<>();
     private static final List<Påfyldning> påfyldninger = new ArrayList<>();
+    private static final List<Lager> lager = new ArrayList<>();
 
     public static List<Destillat> getDestillater() {
         return new ArrayList<Destillat>(destillater);
@@ -22,6 +23,8 @@ public class Storage {
     public static List<Fad> getFade() {
         return new ArrayList<Fad>(fade);
     }
+
+    public static List<Lager> getLager(){return new ArrayList<Lager>(lager);}
 
     public static List<VæskePåFad> getVæskerPåFad() {
         return new ArrayList<VæskePåFad>(væskerPåFad);
@@ -54,6 +57,7 @@ public class Storage {
     public static void addFad(Fad fad) {
         fade.add(fad);
     }
+    public static void addLager(Lager lager1){lager.add(lager1);}
 
     public static void addPåfyldning(Påfyldning påfyldning) {
         påfyldninger.add(påfyldning);

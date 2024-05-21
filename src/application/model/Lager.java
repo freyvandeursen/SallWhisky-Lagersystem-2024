@@ -12,8 +12,13 @@ public class Lager {
         this.lokation = lokation;
     }
 
-    public void addReol(int højde, int længde) {
+    public Reol addReol(int højde, int længde) {
         Reol reol = new Reol(reolId, højde, længde, this);
         reolId++;
+        return reol;
+    }
+
+    public String getLokation() {
+        return lokation;
     }
 }

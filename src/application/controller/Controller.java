@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Controller {
 
@@ -157,6 +158,24 @@ public class Controller {
         return færdigProdukt;
     }
 
+    public static Lager opretLager(String lokation) {
+        Lager lager = new Lager(lokation);
+        Storage.addLager(lager);
+        return lager;
+    }
+
+    public static Reol opretReol(Lager lager, int højde, int bredde) {
+        Reol reol = lager.addReol(højde, bredde);
+        return reol;
+    }
+
+    public static void addFadTilPlads(Reol reol, int række, int plads, Fad fad) {
+        if (række > reol.getLængde() || plads > reol.getHøjde()) {
+            throw new IndexOutOfBoundsException("Række eller reol out of bounds");
+        } else
+            reol.getPlads(række, plads).addFadTilPlads(fad);
+    }
+
     public static void initStorage() {
         Medarbejder med1 = opretMedarbejder("Snyder");
         Medarbejder med2 = opretMedarbejder("Snæver");
@@ -182,6 +201,16 @@ public class Controller {
         Fad fad1 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 30);
         Fad fad2 = opretFad("Fadpusher Javier", "Spanien", "Cherri", 50);
         Fad fad3 = opretFad("Tony Soprano", "Italien", "Bourbon", 30);
+
+        Lager lager1 = opretLager("Hos Lars");
+        Lager lager2 = opretLager("Hos Peter");
+
+        Reol reol1 = lager1.addReol(3, 8);
+        Reol reol2 = lager2.addReol(3, 12);
+
+        fad1.addFadTilPlads(1, 1, reol1, fad1);
+        fad2.addFadTilPlads(2, 2, reol2, fad2);
+
 
 
         //how-do?
@@ -233,6 +262,24 @@ public class Controller {
     public static List<RygeMatriale> getRygematrialer() {
         return Storage.getRygematrialer();
     }
+    public static List<String> getFadtyper() {
+        ArrayList<String> fadtyper = new ArrayList<>();
+        for (Fad fad : Storage.getFade()) {
+            if (!fadtyper.contains(fad.getFadtype()))
+                fadtyper.add(fad.getFadtype());
+        }
+        return fadtyper;
+    }
+
+    public static List<Fad> findFade(Boolean erLedig, String fadtype, Lager lager, Reol reol) {
+        return Storage.getFade().stream()
+                .filter(fad -> (erLedig == null || erLedig == erLedig))
+                .filter(fad -> (fadtype == null || fad.getFadtype().equals(fadtype)))
+                .filter(fad -> (lager == null || fad.getPlads().getReol().getLager().equals(lager)))
+                .filter(fad -> (reol == null || fad.getPlads().getReol().equals(lager)))
+                .collect(Collectors.toList());
+    }
+
 
 
 }
