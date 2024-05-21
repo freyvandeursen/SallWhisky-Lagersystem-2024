@@ -34,8 +34,6 @@ public class Forside extends Application {
         gridpane.setHgap(10);
         gridpane.setVgap(10);
 
-
-
         Button btnOpretdestilat = new Button("Registrer destilat");
         gridpane.add(btnOpretdestilat,0,0);
         btnOpretdestilat.setOnAction(event -> openVindueOpretDestillat());
@@ -53,15 +51,15 @@ public class Forside extends Application {
 
         //Færdig produkt; edit
         Button btnOpretProdukt = new Button("Registrer færdigt produkt");
-        btnOpretProdukt.setOnAction(e -> openVindueOpretProdukt());
+//        btnOpretProdukt.setOnAction(e -> openVindueOpretProdukt());
         gridpane.add(btnOpretProdukt, 0, 7);
         //________________________________________________
     }
 
-    private void openVindueOpretProdukt() {
-        gui.VindueOpretProdukt vindueOpretProdukt = new gui.VindueOpretProdukt("Opret produkt");
-        vindueOpretProdukt.showAndWait();
-    }
+//    private void openVindueOpretProdukt() {
+//        VindueOpretProdukt vindueOpretProdukt = new VindueOpretProdukt(this);
+//        vindueOpretProdukt.showAndWait();
+//    }
 
     private void openVindueOpretPåfyldning() {
         Fad fad = GuiUtil.getSelectedItem(fadListView);

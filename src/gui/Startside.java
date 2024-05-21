@@ -1,7 +1,9 @@
 package gui;
 
 import gui.VindueOpretDestillat;
+import gui.util.controls.CustomTabPane;
 import javafx.application.Application;
+import javafx.geometry.Side;
 import javafx.scene.Scene;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -22,19 +24,21 @@ public class Startside extends Application {
         stage.setWidth(800);
         stage.show();
     }
+
     private void initContent(BorderPane pane) {
-        TabPane tabPane = new TabPane();
-        this.initTabPane(tabPane);
+        TabPane tabPane = initTabPane();
         pane.setCenter(tabPane);
     }
 
-    private void initTabPane(TabPane tabPane) {
+    private CustomTabPane initTabPane() {
+        CustomTabPane tabPane = new CustomTabPane();
+        tabPane.setSide(Side.LEFT);
         tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         //Lager pane
         Tab tabLager = new Tab("Lager");
         TabLager tabLagerPane = new TabLager();
-        tabLager.setContent (tabLagerPane);
+        tabLager.setContent(tabLagerPane);
         tabPane.getTabs().add(tabLager);
         //Destillat pane
         Tab tabDestillat = new Tab("Destillat");
@@ -51,5 +55,6 @@ public class Startside extends Application {
         TabMedarbejder tabmedarbejderPane = new TabMedarbejder();
         tabMedarbejder.setContent(tabmedarbejderPane);
         tabPane.getTabs().add(tabMedarbejder);
+        return tabPane;
     }
 }

@@ -4,10 +4,7 @@ import application.model.Destillat;
 import application.model.Maltbatch;
 import application.model.Medarbejder;
 import application.model.RygeMatriale;
-import gui.util.GuiUtil;
-import gui.util.NumericTextField;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import gui.util.controls.NumericTextField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -18,11 +15,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import javafx.util.converter.DoubleStringConverter;
 import storage.Storage;
-
-import java.util.ArrayList;
-import java.util.function.UnaryOperator;
 
 public class VindueOpretDestillat extends Stage {
     private DatePicker dpStartDato = new DatePicker();

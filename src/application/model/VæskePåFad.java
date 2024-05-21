@@ -11,9 +11,12 @@ public class VæskePåFad {
     private final List<Påfyldning> påfyldninger = new ArrayList<>();
     private final List<Aftapning> aftapninger = new ArrayList<>();
     private double mængde;
+    private boolean tom;
 
     public VæskePåFad(Fad fad) {
         this.fad = fad;
+        mængde = 0;
+        tom = false;
     }
 
     public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
@@ -41,15 +44,24 @@ public class VæskePåFad {
         mængde -= aftapning.getMængde();
 
         if (mængde == 0) {
-            fad.opretVæskePåFad();
+            tom = true;
+        }
+    }
+
+    public void removeAftapning(Aftapning aftapning) {
+        if (aftapninger.contains(aftapning)) {
+            aftapninger.remove(aftapning);
+        }
+        mængde += aftapning.getMængde();
+        if (tom && mængde > 0) {
+            tom = false;
         }
     }
 
     public boolean erWhisky() {
         if (!påfyldninger.isEmpty()) {
             return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
-        }
-        else return false;
+        } else return false;
     }
 
     public LocalDate sidstePåfyldningsDato() {
@@ -72,14 +84,16 @@ public class VæskePåFad {
         return mængde;
     }
 
+    public boolean isTom() {
+        return tom;
+    }
+
     public List<Påfyldning> getPåfyldninger() {
         return påfyldninger;
     }
 
     @Override
     public String toString() {
-        return "fad=" + fad.getFadnr() +
-                ", mængde=" + mængde +
-                '}';
+        return "fad=" + fad.getFadnr() + ", mængde= " + mængde + '}';
     }
 }

@@ -1,4 +1,4 @@
-package gui.util;
+package gui.util.controls;
 
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;

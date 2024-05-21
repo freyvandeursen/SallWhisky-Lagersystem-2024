@@ -37,6 +37,12 @@ public class FærdigProdukt {
         return aftapning;
     }
 
+    public void removeAftapning(Aftapning aftapning) {
+        if (aftapninger.contains(aftapning)) {
+            aftapninger.remove(aftapning);
+        }
+    }
+
     public Flaske opretFlaske(double størrelse) {
         Flaske flaske = new Flaske(størrelse, (flasker.size() + 1), this);
         flasker.add(flaske);

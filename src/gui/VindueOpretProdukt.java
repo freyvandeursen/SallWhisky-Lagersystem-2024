@@ -2,9 +2,7 @@ package gui;
 
 import application.controller.Controller;
 import application.model.*;
-import gui.util.NumericTextField;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import gui.util.controls.NumericTextField;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -14,7 +12,6 @@ import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import storage.Storage;
 
 public class VindueOpretProdukt extends Stage {
 
@@ -29,14 +26,21 @@ public class VindueOpretProdukt extends Stage {
     private NumericTextField txtAlkoholProcentVæske = new NumericTextField();
     private TextField txtNavn = new TextField();
     private FærdigProdukt færdigProdukt = Controller.opretFærdigProdukt();
+    private TabProdukt tabProdukt;
 
-    public VindueOpretProdukt(String title) {
+    public VindueOpretProdukt(TabProdukt tabProdukt) {
         initStage();
+        this.tabProdukt = tabProdukt;
         int prefWidth = 480, prefHeight = 540;
         BorderPane borderPane = createMainLayout(prefWidth, prefHeight);
         borderPane.setPrefSize(prefWidth, prefHeight);
         Scene scene = new Scene(borderPane, prefWidth, prefHeight);
         this.setScene(scene);
+        this.setOnCloseRequest(event -> {
+            event.consume();
+            tabProdukt.updateFields();
+            this.close();
+        });
     }
 
     private void initStage() {
@@ -225,6 +229,7 @@ public class VindueOpretProdukt extends Stage {
             alert = new Alert(Alert.AlertType.WARNING, "Ingen aftapninger tilføjet. \nProduktet blev ikke oprettet.");
             alert.showAndWait();
             errorOccured = true;
+
             close();
         }
         if (!errorOccured) {
@@ -235,6 +240,7 @@ public class VindueOpretProdukt extends Stage {
             infoAlert.setContentText(infoString);
             infoAlert.setResizable(true);
             infoAlert.showAndWait();
+            tabProdukt.updateFields();
             close();
         }
     }

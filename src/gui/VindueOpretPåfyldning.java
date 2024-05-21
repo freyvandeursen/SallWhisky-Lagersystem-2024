@@ -2,7 +2,7 @@ package gui;
 
 import application.controller.Controller;
 import application.model.*;
-import gui.util.NumericTextField;
+import gui.util.controls.NumericTextField;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

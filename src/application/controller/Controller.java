@@ -54,6 +54,11 @@ public class Controller {
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
         VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
+
+        if (væskePåFad.isTom()) {
+            væskePåFad = fad.opretVæskePåFad();
+        }
+
         if (!påfyldning.erTom()) {
 
             // TODO: 16/05/2024 Medarbejder bør muligvis ikke sendes med her
@@ -74,7 +79,6 @@ public class Controller {
                 }
             }
         }
-        fad.nuværendeVæskePåFad().removePåfyldning(påfyldning);
     }
 
     public static ArrayList<VæskePåFad> getVæskerSomErWhisky() {
@@ -99,6 +103,12 @@ public class Controller {
             væskePåFad.addAftapning(aftapning);
             return aftapning;
         }
+    }
+
+    public static void fortrydAftapning(FærdigProdukt færdigProdukt, Aftapning aftapning) {
+        færdigProdukt.removeAftapning(aftapning);
+        VæskePåFad væskePåFad = aftapning.getVæskePåFad();
+        væskePåFad.removeAftapning(aftapning);
     }
 
     public static FærdigProdukt opretFærdigProdukt() {
@@ -129,7 +139,6 @@ public class Controller {
         Mark mark = new Mark(lokation, dyrker);
         return mark;
     }
-
 
     public static Medarbejder opretMedarbejder(String navn) {
         Medarbejder medarbejder = new Medarbejder(navn);
@@ -224,4 +233,6 @@ public class Controller {
     public static List<RygeMatriale> getRygematrialer() {
         return Storage.getRygematrialer();
     }
+
+
 }
