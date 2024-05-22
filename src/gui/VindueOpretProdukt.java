@@ -35,12 +35,13 @@ public class VindueOpretProdukt extends Stage {
     private final TextField txtSerie = new TextField();
     private final TextField txtNavn = new TextField();
     private final CheckBox flaskeFyldningCheckBox = new CheckBox("Opret Flaske Fyldning");
-    private final FærdigProduktController færdigProduktController = new FærdigProduktController();
+    private final FærdigProduktController færdigProduktController;
     private FærdigProdukt færdigProdukt;
     private TabProdukt tabProdukt;
 
-    public VindueOpretProdukt(TabProdukt tabProdukt) {
-        this.færdigProdukt = færdigProduktController.opretFærdigProdukt();
+    public VindueOpretProdukt(TabProdukt tabProdukt, FærdigProduktController færdigProduktController) {
+        this.færdigProduktController = færdigProduktController;
+        this.færdigProdukt = this.færdigProduktController.opretFærdigProdukt();
         this.tabProdukt = tabProdukt;
         initStage();
         BorderPane borderPane = createMainLayout();
@@ -49,14 +50,15 @@ public class VindueOpretProdukt extends Stage {
         this.setScene(scene);
         this.setOnCloseRequest(event -> {
             event.consume();
-            færdigProduktController.anullerOpretelse(færdigProdukt.getAftapninger());
+            this.færdigProduktController.anullerOpretelse(færdigProdukt.getAftapninger());
             this.close();
         });
     }
 
     private void initStage() {
-        this.initStyle(StageStyle.UTILITY);
-        this.initModality(Modality.APPLICATION_MODAL);
+//        this.initStyle(StageStyle.UTILITY);
+//        this.initModality(Modality.APPLICATION_MODAL);
+        this.initModality(Modality.NONE);
         this.setResizable(false);
         this.setTitle("Opret Færdig Produkt");
     }
@@ -124,6 +126,16 @@ public class VindueOpretProdukt extends Stage {
         VBox vandMængdeVBox = new VBox(5, new Label("Vandmængde:"), txtVandMængde);
         pane.add(vandMængdeVBox, 2, 4);
 
+        Button btnOpret = new Button("Opret Produkt");
+
+        flaskeFyldningCheckBox.setOnAction(e -> {
+            if (flaskeFyldningCheckBox.isSelected()) {
+                btnOpret.setText("Videre Til Flaske fyldning");
+            } else {
+                btnOpret.setText("Opret Produkt");
+            }
+        });
+
         pane.add(flaskeFyldningCheckBox, 0, 5);
 
         Button btnAnuller = new Button("Anuller");
@@ -132,8 +144,8 @@ public class VindueOpretProdukt extends Stage {
             this.close();
         });
         pane.add(btnAnuller, 0, 6);
-        Button btnOpret = new Button("Opret");
-        btnOpret.setOnAction(e-> færdiggørProdukt());
+
+        btnOpret.setOnAction(e -> færdiggørProdukt());
         pane.add(btnOpret, 2, 6);
 
         return pane;
@@ -143,7 +155,8 @@ public class VindueOpretProdukt extends Stage {
         VæskePåFad væskePåFad = væskeTableView.getSelectionModel().getSelectedItem();
         Alert alert;
         Boolean errorOccured = false;
-        if (txtAftapningsMængde.getText().isEmpty()) {
+        double aftapningsMængde = txtAftapningsMængde.getDoubleValue();
+        if (aftapningsMængde == 0.0) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge mængde for overførsel");
             alert.showAndWait();
             errorOccured = true;
@@ -155,7 +168,7 @@ public class VindueOpretProdukt extends Stage {
         }
         if (!errorOccured) {
             try {
-                Aftapning aftapning = Controller.opretAftapning(væskePåFad, txtAftapningsMængde.getDoubleValue(), færdigProdukt);
+                Aftapning aftapning = færdigProduktController.opretAftapning(væskePåFad, aftapningsMængde, færdigProdukt);
             } catch (IllegalArgumentException e) {
                 alert = new Alert(Alert.AlertType.WARNING, "Angivet mængde overskrider fadmængde");
                 alert.showAndWait();
@@ -183,7 +196,13 @@ public class VindueOpretProdukt extends Stage {
     private void updateLabels() {
         lblTotalMængde.setText("Total Mængde: " + færdigProdukt.totalMængde());
         DecimalFormat decimalFormat = new DecimalFormat("0.0");
-        lblAlkoholProcent.setText("Alkohol Procent: " + decimalFormat.format(færdigProduktController.abv(færdigProdukt) * 100) + "%");
+        double abv = færdigProduktController.abv(færdigProdukt) * 100;
+        if (abv < 40) {
+            lblAlkoholProcent.setStyle("-fx-text-fill: red;");
+        } else {
+            lblAlkoholProcent.setStyle("-fx-text-fill: black;");
+        }
+        lblAlkoholProcent.setText("Alkohol Procent: " + decimalFormat.format(abv) + "%");
     }
 
     private void færdiggørProdukt() {
@@ -200,13 +219,17 @@ public class VindueOpretProdukt extends Stage {
             errorOccured = true;
         }
         if (!errorOccured) {
-            færdigProdukt = færdigProduktController.færdiggørFærdigProdukt(færdigProdukt,  txtNavn.getText(), txtSerie.getText());
+            færdigProdukt = færdigProduktController.færdiggørFærdigProdukt(færdigProdukt, txtNavn.getText(), txtSerie.getText());
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Færdig Produkt Oprettet");
-            String infoString = færdigProdukt.toString();
-            infoAlert.setContentText(infoString);
+            infoAlert.setContentText(færdigProdukt.toString());
             infoAlert.showAndWait();
-            tabProdukt.updateFields();
+            tabProdukt.updaterProdukter();
+
+            if (flaskeFyldningCheckBox.isSelected()) {
+                VindueOpretFlaskePåfyldning vindueOpretFlaskePåfyldning = new VindueOpretFlaskePåfyldning(tabProdukt, færdigProdukt, færdigProduktController);
+                vindueOpretFlaskePåfyldning.showAndWait();
+            }
             close();
         }
     }

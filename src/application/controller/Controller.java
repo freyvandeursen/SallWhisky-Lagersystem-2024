@@ -214,6 +214,15 @@ public class Controller {
         påfyldning2.setDato(LocalDate.of(2020, 10, 2));
         afslutPåfyldning(påfyldning2, "Yes", med1, fad1);
 
+
+        FærdigProduktController færdigProduktController = new FærdigProduktController();
+
+        FærdigProdukt færdigProdukt = færdigProduktController.opretFærdigProdukt();
+        færdigProduktController.opretAftapning(fad1.nuværendeVæskePåFad(), 50, færdigProdukt);
+        færdigProduktController.setVandMængde(færdigProdukt, 10);
+        færdigProduktController.færdiggørFærdigProdukt(færdigProdukt, "Tørv", "2.1");
+
+
     }
 
     public static List<Destillat> ikkeFordelteDestillater() {
@@ -234,6 +243,10 @@ public class Controller {
             }
         }
         return ikkeFyldteFade;
+    }
+
+    public static List<FærdigProdukt> getFærdigeProdukter() {
+        return Storage.getFærdigeProdukter();
     }
 
 

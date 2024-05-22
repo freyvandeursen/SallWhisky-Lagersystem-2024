@@ -15,19 +15,12 @@ public class Startside extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         stage.setTitle("Sall Whiskydestilleri");
-        BorderPane pane = new BorderPane();
-        this.initContent(pane);
-
+        TabPane pane = initTabPane();
         Scene scene = new Scene(pane);
         stage.setScene(scene);
         stage.setHeight(500);
         stage.setWidth(800);
         stage.show();
-    }
-
-    private void initContent(BorderPane pane) {
-        TabPane tabPane = initTabPane();
-        pane.setCenter(tabPane);
     }
 
     private CustomTabPane initTabPane() {

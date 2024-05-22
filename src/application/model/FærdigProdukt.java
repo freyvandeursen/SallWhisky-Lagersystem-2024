@@ -1,5 +1,6 @@
 package application.model;
 
+import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ public class FærdigProdukt {
     private final List<Aftapning> aftapninger = new ArrayList<>();
     private static int whiskyIdCounter = 0;
     private int whiskyId;
-    private double vandMængde;
+    private double vandMængde = 0;
     private String navn;
     private String serie;
     private LocalDate dato;
@@ -73,8 +74,16 @@ public class FærdigProdukt {
         return whiskyMængdeUdenVand() + vandMængde;
     }
 
+    public double mængdeTilbage() {
+        double mængdeTilbage = totalMængde();
+        for (Flaske flaske : flasker) {
+            mængdeTilbage -= flaske.getStørrelse();
+        }
+        return mængdeTilbage;
+    }
+
     public int muligeFlaskeFyldninger(double flaskeStørrelse) {
-        return (int) (totalMængde() / flaskeStørrelse);
+        return (int) Math.floor(mængdeTilbage() / flaskeStørrelse);
     }
 
     public void setNavn(String navn) {
@@ -149,6 +158,8 @@ public class FærdigProdukt {
 
     @Override
     public String toString() {
-        return whiskyId + "# " + navn + " " + serie + " Vandmængde: " + "ABV: " + abv() + " Oprettet " + dato;
+        DecimalFormat decimalFormat = new DecimalFormat("0.0");
+        String serieStr = serie == null ? "" : serie;
+        return navn + " " + serieStr + ", ABV: " + decimalFormat.format(abv() * 100) + " Total " + decimalFormat.format(totalMængde()) + " Vand: " + vandMængde;
     }
 }

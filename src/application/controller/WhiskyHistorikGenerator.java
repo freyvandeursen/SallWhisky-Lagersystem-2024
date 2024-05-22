@@ -1,6 +1,7 @@
 package application.controller;
 import application.model.*;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -40,7 +41,8 @@ public class WhiskyHistorikGenerator {
         historik.append("Modnet " + færdigProdukt.alder() + "år på ");
         historik.append(fade.toString()).append("\n\n");
 
-        historik.append("Tappet ved " + færdigProdukt.abv() + "% ABV").append("\n\n");
+        DecimalFormat decimalFormat = new DecimalFormat("0.0");
+        historik.append("Tappet ved " + decimalFormat.format(færdigProdukt.abv()) + "% ABV").append("\n\n");
 
         historik.append(fortyndet()).append("\n\n");
 
@@ -53,7 +55,7 @@ public class WhiskyHistorikGenerator {
         historik.append("70 cl. Single Malt Whisky ").append("\n");
         historik.append(færdigProdukt.fyldteFlasker() + " flasker fra dette batch " + ((serie == null) ? "" : serie)).append("\n\n");
 
-        historik.append("Det her særlige produkt er noget som vi virkelig brænder for, og har udviklet med kærlighed til en god Whisky." + "\n" + "Vi her hos Sall whiskydestilleri håber du kommer til at nyde den gode whisky." + "\n" + "God fornøjelse!");
+        historik.append("Det her særlige produkt er noget som vi virkelig brænder for, og har udviklet med kærlighed til en god Whisky." + "\n\n" + "Vi her hos Sall whiskydestilleri håber du kommer til at nyde den gode whisky." + "\n" + "God fornøjelse!");
         return historik.toString();
     }
 
@@ -89,7 +91,7 @@ public class WhiskyHistorikGenerator {
 
         String markLabel = marker.size() > 1 ? "marker" : "mark";
 
-        return kornBuilder.toString() + " sået og høstet på Lars' " + markLabel + " " + formatSentence(markBuilder.toString());
+        return formatSentence(kornBuilder.toString()) + " sået og høstet på Lars' " + markLabel + " " + formatSentence(markBuilder.toString());
     }
 
     private String røgetMed() {
@@ -121,7 +123,7 @@ public class WhiskyHistorikGenerator {
     private String fortyndet() {
         double vandMængde = færdigProdukt.getVandMængde();
         if (vandMængde > 0) {
-            return "Whiskyen er blevet fortyndet med " + vandMængde + " det er med til at give whiskyen en mildere smag \n" +
+            return "Whiskyen er blevet fortyndet med " + vandMængde + "l vand.\n\n" +
                     "Vandet kommer som sædvaneligt fra en kilde lige ved siden af destilleriet";
         }
         return "Whiskyen er ikke fortyndet med vand og har derfor mærket Cask Strenght.";

@@ -72,7 +72,7 @@ class FærdigProduktTest {
         færdigProdukt.opretAftapning(væskePåFad, 2);
         færdigProdukt.opretAftapning(væskePåFad,3);
         double expected = 5;
-        double actual = færdigProdukt.whiskyMængdeUVand();
+        double actual = færdigProdukt.whiskyMængdeUdenVand();
         assertEquals(expected,actual);
     }
 

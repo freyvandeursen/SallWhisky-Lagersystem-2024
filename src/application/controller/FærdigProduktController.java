@@ -51,4 +51,17 @@ public class FærdigProduktController {
             væskePåFad.removeAftapning(aftapning);
         }
     }
+
+    public List<FærdigProdukt> getFærdigeProdukter() {
+        return Storage.getFærdigeProdukter();
+    }
+
+    public void opretFlaskePåfyldning(FærdigProdukt færdigProdukt, int standardAntal, int smagsprøveAntal) {
+        for (int i = 0; i < standardAntal; i++) {
+            færdigProdukt.opretFlaske(0.7);
+        }
+        for (int i = 0; i < smagsprøveAntal; i++) {
+            færdigProdukt.opretFlaske(0.03);
+        }
+    }
 }

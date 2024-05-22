@@ -153,7 +153,7 @@ public class VindueOpretPåfyldning extends Stage {
 
         GridPane leftContainer = new GridPane();
         medarbejderComboBox.setPrefWidth(170);
-        medarbejderComboBox.getItems().setAll(Storage.getMedarbejdere());
+        medarbejderComboBox.getItems().setAll(Controller.getMedarbejdere());
         medarbejderComboBox.getSelectionModel().selectFirst();
         VBox vRight = new VBox(5, new Label("Medarbejder:"), medarbejderComboBox);
 
