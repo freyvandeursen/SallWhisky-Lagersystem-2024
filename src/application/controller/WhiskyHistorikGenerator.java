@@ -40,7 +40,7 @@ public class WhiskyHistorikGenerator {
         historik.append("Modnet " + færdigProdukt.alder() + "år på ");
         historik.append(fade.toString()).append("\n\n");
 
-        historik.append("Tappet ved " + færdigProdukt.getABV() + "% ABV").append("\n\n");
+        historik.append("Tappet ved " + færdigProdukt.abv() + "% ABV").append("\n\n");
 
         historik.append(fortyndet()).append("\n\n");
 

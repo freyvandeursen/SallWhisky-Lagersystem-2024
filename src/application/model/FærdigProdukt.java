@@ -2,7 +2,6 @@ package application.model;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -13,18 +12,10 @@ public class FærdigProdukt {
     private final List<Aftapning> aftapninger = new ArrayList<>();
     private static int whiskyIdCounter = 0;
     private int whiskyId;
-    private String navn;
     private double vandMængde;
-    private LocalDate dato;
-    private double ABV;
+    private String navn;
     private String serie;
-
-    public FærdigProdukt(String navn, double vandMængde) {
-        this.whiskyId = ++whiskyIdCounter;
-        this.navn = navn;
-        this.vandMængde = vandMængde;
-        this.dato = LocalDate.now();
-    }
+    private LocalDate dato;
 
     public FærdigProdukt() {
         this.whiskyId = ++whiskyIdCounter;
@@ -33,8 +24,25 @@ public class FærdigProdukt {
 
     public Aftapning opretAftapning(VæskePåFad væskePåFad, double mængde) {
         Aftapning aftapning = new Aftapning(væskePåFad, mængde, this);
-        aftapninger.add(aftapning);
+        addAftapning(aftapning);
         return aftapning;
+    }
+
+    public void addAftapning(Aftapning nyAftapning) {
+        boolean found = false;
+        int i = 0;
+        while (!found && i < aftapninger.size()) {
+            Aftapning aftapning = aftapninger.get(i);
+            if (nyAftapning.getVæskePåFad().equals(aftapning.getVæskePåFad())) {
+                aftapning.tilføjMængde(nyAftapning.getMængde());
+                found = true;
+            }
+            i++;
+        }
+
+        if (!found && !aftapninger.contains(nyAftapning)) {
+            aftapninger.add(nyAftapning);
+        }
     }
 
     public void removeAftapning(Aftapning aftapning) {
@@ -53,7 +61,7 @@ public class FærdigProdukt {
         return flasker.size();
     }
 
-    public double whiskyMængdeUVand() {
+    public double whiskyMængdeUdenVand() {
         double totalmængde = 0;
         for (Aftapning aftapning : aftapninger) {
             totalmængde += aftapning.getMængde();
@@ -62,11 +70,11 @@ public class FærdigProdukt {
     }
 
     public double totalMængde() {
-        return whiskyMængdeUVand() + vandMængde;
+        return whiskyMængdeUdenVand() + vandMængde;
     }
 
     public int muligeFlaskeFyldninger(double flaskeStørrelse) {
-        return (int) (whiskyMængdeUVand() / flaskeStørrelse);
+        return (int) (totalMængde() / flaskeStørrelse);
     }
 
     public void setNavn(String navn) {
@@ -75,14 +83,6 @@ public class FærdigProdukt {
 
     public String getNavn() {
         return navn;
-    }
-
-    public void setABV(double ABV) {
-        this.ABV = ABV;
-    }
-
-    public double getABV() {
-        return ABV;
     }
 
     public void setVandMængde(double vandMængde) {
@@ -101,6 +101,14 @@ public class FærdigProdukt {
         return serie;
     }
 
+    public void setSerie(String serie) {
+        this.serie = serie;
+    }
+
+    public boolean erTom() {
+        return aftapninger.isEmpty();
+    }
+
     public Set<VæskePåFad> getVæskeBlandning() {
         Set<VæskePåFad> væskerPåFade = new HashSet<>();
         aftapninger.forEach(aftapning -> væskerPåFade.add(aftapning.getVæskePåFad()));
@@ -111,39 +119,36 @@ public class FærdigProdukt {
         return null;
     }
 
+    public double abv() {
+        double alkoholMængde = 0;
+        double samletMængde = vandMængde;
+        for (Aftapning aftapning : aftapninger) {
+            double aftapningsMængde = aftapning.getMængde();
+            alkoholMængde += (aftapning.abv() * aftapningsMængde);
+            samletMængde += aftapningsMængde;
+        }
+        double abv = alkoholMængde / samletMængde;
+        if (alkoholMængde == samletMængde) {
+            abv = 0.0;
+        }
+        return abv;
+    }
+
     public double alder() {
         Set<VæskePåFad> væskerPåFade = getVæskeBlandning();
         LocalDate senestePåfyldningsDato = væskerPåFade.stream().
                 map(VæskePåFad::sidstePåfyldningsDato).
                 max(LocalDate::compareTo).orElse(null);
 
-        long dage = ChronoUnit.DAYS.between(senestePåfyldningsDato, this.dato);
+        long dage = 0;
+        if (senestePåfyldningsDato != null)
+            dage = ChronoUnit.DAYS.between(senestePåfyldningsDato, this.dato);
 
         return Math.floor(((double) dage / 365) * 100) / 100;
     }
 
-//    public Double getAlkoholProcent() {
-//        double alkoholProcent = 0;
-//        double totalAlkoholMængde = 0;
-//        for (Aftapning aftapning : aftapninger) {
-//            for (Påfyldning påfyldning : aftapning.getVæskePåFad().getPåfyldninger()) {
-//                for (DestillatAndel destillatAndel : påfyldning.getDestillatAndele()) {
-//                    totalAlkoholMængde += destillatAndel.getAlkoholMængde();
-//                }
-//            }
-//        }
-//        alkoholProcent = totalAlkoholMængde / totalMængde() + 100;
-//        return null;
-//    }
-
     @Override
     public String toString() {
-        return ", navn='" + navn + '\'' +
-                ", aftapninger=" + aftapninger +
-                ", whiskyId=" + whiskyId +
-                ", vandMængde=" + vandMængde +
-                "ABV=" + ABV +
-                ", dato=" + dato +
-                '}';
+        return whiskyId + "# " + navn + " " + serie + " Vandmængde: " + "ABV: " + abv() + " Oprettet " + dato;
     }
 }

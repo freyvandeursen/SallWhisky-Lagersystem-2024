@@ -95,8 +95,8 @@ public class Destillat {
         return mængde;
     }
 
-    public double getAlkoholprocent() {
-        return alkoholprocent;
+    public double abv() {
+        return alkoholprocent / 100;
     }
 
     public RygeMatriale getRygemateriale() {

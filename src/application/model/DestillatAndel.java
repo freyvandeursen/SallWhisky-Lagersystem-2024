@@ -16,6 +16,10 @@ public class DestillatAndel {
         return mængde;
     }
 
+    public double abv() {
+        return destillat.abv();
+    }
+
     public Destillat getDestillat() {
         return destillat;
     }
@@ -30,7 +34,7 @@ public class DestillatAndel {
     }
 
     public double getAlkoholMængde() {
-        return destillat.getAlkoholprocent() / 100 * mængde;
+        return destillat.abv() / 100 * mængde;
     }
 
     public void tilføjMængde(double mængde) {

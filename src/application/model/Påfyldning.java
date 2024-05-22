@@ -25,7 +25,7 @@ public class Påfyldning {
     public void addDestillatAndel(DestillatAndel nyAndel) {
         boolean found = false;
         int i = 0;
-        while(!found && i < destillatAndele.size()) {
+        while (!found && i < destillatAndele.size()) {
             DestillatAndel andel = destillatAndele.get(i);
             if (andel.getDestillat().equals(nyAndel.getDestillat())) {
                 andel.tilføjMængde(nyAndel.getMængde());
@@ -52,6 +52,19 @@ public class Påfyldning {
         }
         return mængdePåfyldt;
     }
+
+    public double abv() {
+        double alkoholMængde = 0;
+        double samletMængde = 0;
+        for (DestillatAndel destillatAndel : destillatAndele) {
+            double mængde = destillatAndel.getMængde();
+            alkoholMængde += (destillatAndel.abv() * mængde);
+            samletMængde += mængde;
+        }
+        return alkoholMængde / samletMængde;
+    }
+
+    // sum(p * v) / sum(v)
 
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");

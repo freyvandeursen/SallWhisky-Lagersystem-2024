@@ -10,7 +10,7 @@ public class NumericTextField extends TextField {
         TextFormatter<Double> formatter = new TextFormatter<>(new DoubleStringConverter(), 0.0,
                 change -> {
                     String newText = change.getControlNewText();
-                    if (newText.matches("-?\\d*\\.?\\d*")) { // Regex to match double values
+                    if (newText.matches("-?\\d*\\.?\\d*")) {
                         return change;
                     }
                     return null;

@@ -1,6 +1,7 @@
 package application.model;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -15,8 +16,8 @@ public class VæskePåFad {
 
     public VæskePåFad(Fad fad) {
         this.fad = fad;
-        mængde = 0;
-        tom = false;
+        this.mængde = 0;
+        this.tom = false;
     }
 
     public Påfyldning opretPåfyldning(Medarbejder medarbejder) {
@@ -37,11 +38,22 @@ public class VæskePåFad {
         }
     }
 
-    public void addAftapning(Aftapning aftapning) {
-        if (!aftapninger.contains(aftapning)) {
-            aftapninger.add(aftapning);
+    public void addAftapning(Aftapning nyAftapning) {
+        boolean found = false;
+        int i = 0;
+        while (!found && i < aftapninger.size()) {
+            Aftapning aftapning = aftapninger.get(i);
+            if (nyAftapning.getFærdigProdukt().equals(aftapning.getFærdigProdukt())) {
+                found = true;
+            }
+            i++;
         }
-        mængde -= aftapning.getMængde();
+
+        if (!found && !aftapninger.contains(nyAftapning)) {
+            aftapninger.add(nyAftapning);
+        }
+
+        mængde -= nyAftapning.getMængde();
 
         if (mængde == 0) {
             tom = true;
@@ -53,21 +65,20 @@ public class VæskePåFad {
             aftapninger.remove(aftapning);
         }
         mængde += aftapning.getMængde();
+
         if (tom && mængde > 0) {
             tom = false;
         }
     }
 
     public boolean erWhisky() {
-        if (!påfyldninger.isEmpty()) {
-            return påfyldninger.getLast().getDato().plusYears(3).isBefore(LocalDate.now());
-        } else return false;
+        return sidstePåfyldningsDato().plusYears(3).isBefore(LocalDate.now());
     }
 
     public LocalDate sidstePåfyldningsDato() {
         if (!påfyldninger.isEmpty()) {
             return påfyldninger.getLast().getDato();
-        } else return null;
+        } else return LocalDate.now();
     }
 
     public Set<Destillat> getDestillatBlandning() {
@@ -75,6 +86,27 @@ public class VæskePåFad {
         påfyldninger.forEach(påfyldning -> destillater.addAll(påfyldning.getDestillatBlandning()));
         return destillater;
     }
+
+    public double alder() {
+        LocalDate senestePåfyldningsDato = påfyldninger.stream().
+                map(Påfyldning::getDato).
+                max(LocalDate::compareTo).orElse(null);
+
+        long dage = ChronoUnit.DAYS.between(senestePåfyldningsDato, LocalDate.now());
+        return Math.floor(((double) dage / 365) * 100) / 100;
+    }
+
+    public double abv() {
+        double alkoholMængde = 0;
+        double samletMængde = 0;
+        for (Påfyldning påfyldning : påfyldninger) {
+            double mængdePåfyldt = påfyldning.mængdePåfyldt();
+            alkoholMængde += (påfyldning.abv() * mængdePåfyldt);
+            samletMængde += mængdePåfyldt;
+        }
+        return alkoholMængde / samletMængde;
+    }
+    // sum(p * v) / sum(v)
 
     public Fad getFad() {
         return fad;
@@ -92,8 +124,14 @@ public class VæskePåFad {
         return påfyldninger;
     }
 
+    public List<Aftapning> getAftapninger() {
+        return aftapninger;
+    }
+
     @Override
     public String toString() {
-        return "fad=" + fad.getFadnr() + ", mængde= " + mængde + '}';
+        return "fadnr: #" + fad.getFadnr() + " Ex-" + fad.getFadtype() + " Lagringstid: " + alder() + " abv " + this.abv() + " Destillat blandning: " + getDestillatBlandning() + " mængde: " + mængde;
     }
 }
+
+
