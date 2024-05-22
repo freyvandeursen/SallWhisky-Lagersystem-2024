@@ -71,8 +71,9 @@ class FærdigProduktTest {
     void whiskyMængdeUVand() {
         færdigProdukt.opretAftapning(væskePåFad, 2);
         færdigProdukt.opretAftapning(væskePåFad,3);
+        færdigProdukt.setVandMængde(2);
         double expected = 5;
-        double actual = færdigProdukt.whiskyMængdeUVand();
+        double actual = færdigProdukt.whiskyMængdeUdenVand();
         assertEquals(expected,actual);
     }
 
