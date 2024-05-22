@@ -10,6 +10,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import storage.Storage;
 
 public class TabLager extends GridPane {
     private final ListView<Fad> fadListView = new ListView<>();
@@ -105,6 +106,10 @@ public class TabLager extends GridPane {
         vPane2.setPadding(new Insets(50, 0, 0, 20));
 
         cmbLager.setPrefWidth(200);
+        cmbLager.getItems().setAll(Storage.getLager());
+
+        //problem her, kan ikke reach filtering hvis "plads" er null
+        cmbLager.setOnAction(e -> updateFieldFadList());
 
         cmbReol.setPrefWidth(200);
 
