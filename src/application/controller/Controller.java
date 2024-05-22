@@ -273,10 +273,10 @@ public class Controller {
 
     public static List<Fad> findFade(Boolean erLedig, String fadtype, Lager lager, Reol reol) {
         return Storage.getFade().stream()
-                .filter(fad -> (erLedig == null || erLedig == erLedig))
                 .filter(fad -> (fadtype == null || fad.getFadtype().equals(fadtype)))
                 .filter(fad -> (lager == null || fad.getPlads().getReol().getLager().equals(lager)))
-                .filter(fad -> (reol == null || fad.getPlads().getReol().equals(lager)))
+                .filter(fad -> (reol == null || fad.getPlads().getReol().equals(reol)))
+                .filter(fad -> (erLedig == false || fad.erLedig() == erLedig))
                 .collect(Collectors.toList());
     }
 

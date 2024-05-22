@@ -46,8 +46,11 @@ public class TabLager extends GridPane {
     }
 
     private void updateFieldFadList() {
-        fadListView.getItems().setAll(Controller.findFade(chkLedige.isSelected(), cmbFadtype.getSelectionModel().getSelectedItem(),
-                cmbLager.getSelectionModel().getSelectedItem(), cmbReol.getSelectionModel().getSelectedItem()));
+            fadListView.getItems().setAll(Controller.findFade(chkLedige.isSelected(),
+                    cmbFadtype.getSelectionModel().getSelectedItem(),
+                    cmbLager.getSelectionModel().getSelectedItem(),
+                    cmbReol.getSelectionModel().getSelectedItem()
+            ));
     }
 
     private void createTopSideFunctions() {
