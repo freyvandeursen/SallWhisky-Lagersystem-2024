@@ -4,21 +4,38 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Lager {
-    String lokation;
-    List<Reol> reoler = new ArrayList<>();
-    int reolId = 0;
+    private String lokation;
+    private static int lagerID = 0;
+    private List<Reol> reoler = new ArrayList<>();
+    private static int reolId = 1;
+
+    public int getLagerID() {
+        return lagerID;
+    }
 
     public Lager(String lokation) {
         this.lokation = lokation;
+        this.lagerID = ++lagerID;
     }
 
-    public Reol addReol(int højde, int længde) {
+    public List<Reol> getReoler() {
+        return reoler;
+    }
+
+    public Reol createAndAddReol(int højde, int længde) {
         Reol reol = new Reol(reolId, højde, længde, this);
-        reolId++;
+        ++reolId;
+        reoler.add(reol);
         return reol;
     }
 
     public String getLokation() {
         return lokation;
+    }
+
+    @Override
+    public String toString() {
+        return "Lager: " + lagerID +
+                " Adresse: '" + lokation;
     }
 }

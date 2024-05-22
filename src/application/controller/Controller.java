@@ -5,7 +5,6 @@ import storage.Storage;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -154,7 +153,7 @@ public class Controller {
     }
 
     public static Reol opretReol(Lager lager, int højde, int bredde) {
-        Reol reol = lager.addReol(højde, bredde);
+        Reol reol = lager.createAndAddReol(højde, bredde);
         return reol;
     }
 
@@ -194,11 +193,16 @@ public class Controller {
         Lager lager1 = opretLager("Hos Lars");
         Lager lager2 = opretLager("Hos Peter");
 
-        Reol reol1 = lager1.addReol(3, 8);
-        Reol reol2 = lager2.addReol(3, 12);
+        Reol reol1 = lager1.createAndAddReol(3, 8);
+        Reol reol2 = lager2.createAndAddReol(3, 12);
 
         fad1.addFadTilPlads(1, 1, reol1, fad1);
         fad2.addFadTilPlads(2, 2, reol2, fad2);
+
+        System.out.println(lager1.getLokation());
+        System.out.println(reol1.getLager().getLokation());
+        System.out.println(lager1.getReoler().get(0).getReolID());
+        System.out.println(lager2.getReoler().get(0).getReolID());
 
 
 
@@ -265,11 +269,19 @@ public class Controller {
         return fadtyper;
     }
 
-    public static List<Fad> findFade(Boolean erLedig, String fadtype, Lager lager, Reol reol) {
+    public static List<Fad> findFade(Boolean erLedig, String fadtype, Lager lager) {
         return Storage.getFade().stream()
-                .filter(fad -> (fadtype == null || fad.getFadtype().equals(fadtype)))
-                .filter(fad -> (lager == null || fad.getPlads().getReol().getLager().equals(lager)))
-                .filter(fad -> (reol == null || fad.getPlads().getReol().equals(reol)))
+                .filter(fad -> fad != null)
+                .filter(fad -> fadtype == null || (fad.getFadtype() != null && fad.getFadtype().equals(fadtype)))
+                .filter(fad -> {
+                    if (lager == null) {
+                        return true;
+                    }
+                    if (fad.getPlads() == null || fad.getPlads().getReol() == null) {
+                        return false;
+                    }
+                    return fad.getPlads().getReol().getLager() != null && fad.getPlads().getReol().getLager().equals(lager);
+                })
                 .filter(fad -> (erLedig == false || fad.erLedig() == erLedig))
                 .collect(Collectors.toList());
     }

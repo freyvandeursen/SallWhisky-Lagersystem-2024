@@ -36,4 +36,8 @@ public class Reol {
     public int getLængde() {
         return længde;
     }
+
+    public int getReolID() {
+        return reolID;
+    }
 }

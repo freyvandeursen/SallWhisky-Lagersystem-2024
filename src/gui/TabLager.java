@@ -7,9 +7,7 @@ import application.model.Reol;
 import gui.util.GuiUtil;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import storage.Storage;
 
 public class TabLager extends GridPane {
@@ -18,24 +16,26 @@ public class TabLager extends GridPane {
     private CheckBox chkLedige = new CheckBox("Ledige");
     private ComboBox<String> cmbFadtype = new ComboBox<>();
     private ComboBox<Lager> cmbLager = new ComboBox<>();
-    private ComboBox<Reol> cmbReol = new ComboBox<>();
 
     public TabLager() {
         // Buttons
         setPadding(new Insets(20, 20, 20, 20));
-        createLagerPane(10, 10);
+        setHgap(10);
+        setVgap(10);
         createTopSideFunctions();
-        createBottomSideFunctions();
+        createBottomFunctions();
 
         //_____________________________________________________________________________
         //Listview med insert
         fadListView.getItems().setAll(Controller.getFade());
-        this.add(fadListView, 0, 1, 2, 5);
-        fadListView.setPrefWidth(490);
+        this.add(fadListView, 0, 0);
+        fadListView.setPrefWidth(250);
+        fadListView.setPrefHeight(300);
         fadListView.setOnMouseClicked(e -> updateFieldFadInfo());
 
-        txaValgtFadInfo.setPrefWidth(200);
-        txaValgtFadInfo.setPrefHeight(500);
+        add(txaValgtFadInfo, 1, 0);
+        txaValgtFadInfo.setPrefWidth(250);
+        txaValgtFadInfo.setPrefHeight(300);
 
 
     }
@@ -46,88 +46,103 @@ public class TabLager extends GridPane {
             txaValgtFadInfo.setText(fadListView.getSelectionModel().getSelectedItem().infoString());
     }
 
+    //todo: fucking index outta bounds somewhere
     private void updateFieldFadList() {
-            fadListView.getItems().setAll(Controller.findFade(chkLedige.isSelected(),
-                    cmbFadtype.getSelectionModel().getSelectedItem(),
-                    cmbLager.getSelectionModel().getSelectedItem(),
-                    cmbReol.getSelectionModel().getSelectedItem()
-            ));
+        fadListView.getItems().setAll(Controller.findFade(chkLedige.isSelected(),
+                cmbFadtype.getSelectionModel().getSelectedItem(),
+                cmbLager.getSelectionModel().getSelectedItem()));
     }
 
     private void createTopSideFunctions() {
         VBox vPane = new VBox();
-        vPane.setSpacing(10);
-        vPane.setPadding(new Insets(0, 0, 0, 20));
+        vPane.setSpacing(5);
+        vPane.setPadding(new Insets(0, 0, 0, 0));
         //Funktioner for fad
-
-        //txaFADINFO
-
-        Button btnPåfyldFad = new Button("Påfyld");
-        btnPåfyldFad.setOnAction(event -> openPåfyldFad());
-        btnPåfyldFad.setPrefWidth(200);
-
-        //@Todo:
-        Button btnFlytFad = new Button("Flyt");
-        btnFlytFad.setPrefWidth(200);
+        Label lbFilter = new Label("Filter:");
+        lbFilter.setStyle("-fx-font-weight: bold;");
 
 
-        //@Todo:
-        Button btnomhældFad = new Button("Omhæld");
-        btnomhældFad.setPrefWidth(200);
+        lbFilter.setPadding(new Insets(0, 0, 10, 0));
+        Label lbFadtype = new Label("Fadtype");
+        Label lbLager = new Label("Lager");
+        Label lbReol = new Label("Reol");
 
-        //@Todo
-        Button btnOpretLager = new Button("Opret Lager");
-        btnOpretLager.setOnAction(event -> openOpretLager());
-        btnOpretLager.setPrefWidth(200);
+        lbLager.setPadding(new Insets(10, 0, 0, 0));
+        chkLedige.setPadding(new Insets(10, 0, 0, 0));
 
-
-        Button btnOpretFad = new Button("Registrer fad");
-        btnOpretFad.setOnAction(event -> openVindueOpretFad());
-        btnOpretFad.setPrefWidth(200);
+        vPane.getChildren().addAll(lbFilter, lbFadtype, cmbFadtype, lbLager, cmbLager, chkLedige);
 
         chkLedige.setPrefWidth(200);
+        chkLedige.setPadding(new Insets(20, 0, 0, 0));
         chkLedige.setOnAction(e -> updateFieldFadList());
-
         cmbFadtype.getItems().setAll(Controller.getFadtyper());
         cmbFadtype.getItems().addFirst(null);
         cmbFadtype.setOnAction(e -> updateFieldFadList());
         cmbFadtype.setPrefWidth(200);
 
 
-        vPane.getChildren().addAll(txaValgtFadInfo, btnPåfyldFad, btnFlytFad, btnomhældFad, btnOpretFad, chkLedige, cmbFadtype);
-        add(vPane, 2, 4);
-
-    }
-
-    private void createBottomSideFunctions() {
-
-        VBox vPane2 = new VBox();
-        vPane2.setSpacing(10);
-        vPane2.setPadding(new Insets(50, 0, 0, 20));
-
         cmbLager.setPrefWidth(200);
         cmbLager.getItems().setAll(Storage.getLager());
-
-        //problem her, kan ikke reach filtering hvis "plads" er null
+        cmbLager.getItems().addFirst(null);
         cmbLager.setOnAction(e -> updateFieldFadList());
-
-        cmbReol.setPrefWidth(200);
-
-        Button btnNyReol = new Button("Ny reol");
-        btnNyReol.setPrefWidth(200);
-
-        Button btnNytLager = new Button("Nyt lager");
-        btnNytLager.setPrefWidth(200);
-
-        vPane2.getChildren().setAll(cmbLager, cmbReol, btnNytLager);
-
-        add(vPane2, 2, 5);
+        add(vPane, 2, 0);
 
     }
 
-    private void createLagerPane(int height, int width) {
-        TilePane tilePane = new TilePane();
-        add(tilePane, 0, 0);
+    private void createBottomFunctions() {
+
+        HBox hPane2 = new HBox();
+        hPane2.setSpacing(20);
+        hPane2.setPadding(new Insets(10, 0, 0, 0));
+
+        cmbLager.getItems().setAll(Storage.getLager());
+
+        cmbLager.setOnAction(e -> updateFieldFadList());
+
+        Button btnNytLager = new Button("Nyt lager");
+        btnNytLager.setPrefWidth(85);
+        btnNytLager.setPrefHeight(45);
+        btnNytLager.setOnAction(e -> openVindueOpretLager());
+
+        Button btnNyReol = new Button("Tilføj reol");
+        btnNyReol.setPrefWidth(85);
+        btnNyReol.setPrefHeight(45);
+        btnNyReol.setOnAction(e -> openVindueAddReol());
+
+        Button btnFlytFad = new Button("Flyt fad");
+        btnFlytFad.setPrefWidth(85);
+        btnFlytFad.setPrefHeight(45);
+
+        Button btnOpretFad = new Button("Nyt fad");
+        btnOpretFad.setPrefWidth(85);
+        btnOpretFad.setPrefHeight(45);
+        btnOpretFad.setOnAction(event -> openVindueOpretFad());
+
+        Button btnomhældFad = new Button("Omhæld fad");
+        btnomhældFad.setPrefWidth(85);
+        btnomhældFad.setPrefHeight(45);
+
+        Button btnPåfyldFad = new Button("Påfyld fad");
+        btnPåfyldFad.setPrefWidth(85);
+        btnPåfyldFad.setPrefHeight(45);
+        btnPåfyldFad.setOnAction(event -> openPåfyldFad());
+
+        hPane2.getChildren().setAll(btnNytLager, btnNyReol, btnFlytFad, btnOpretFad, btnomhældFad, btnPåfyldFad);
+
+        add(hPane2, 0, 2, 3, 1);
+
+    }
+
+    private void openVindueAddReol() {
+        VindueAddReol vindueAddReol = new VindueAddReol();
+        vindueAddReol.showAndWait();
+    }
+
+    private void openVindueOpretLager() {
+        VindueOpretLager vindueOpretLager = new VindueOpretLager();
+        vindueOpretLager.showAndWait();
+        updateFieldFadList();
+        cmbLager.getItems().setAll(Storage.getLager());
     }
 
 
