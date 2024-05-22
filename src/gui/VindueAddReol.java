@@ -70,7 +70,7 @@ public class VindueAddReol extends Stage {
 
     private void addReol() {
         Boolean errorOccured = false;
-        if (txtAntalRækker.getText() == null || txtPladserPrRække.getText() == null ||
+        if (txtAntalRækker.getText().isEmpty() || txtPladserPrRække.getText().isEmpty() ||
                 Integer.parseInt(txtAntalRækker.getText()) < 1 || Integer.parseInt(txtPladserPrRække.getText()) < 1) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setContentText("Indtast Antal rækker og pladser pr. række");

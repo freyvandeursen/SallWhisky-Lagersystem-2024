@@ -118,16 +118,14 @@ public class TabLager extends GridPane {
         btnOpretFad.setPrefHeight(45);
         btnOpretFad.setOnAction(event -> openVindueOpretFad());
 
-        Button btnomhældFad = new Button("Omhæld fad");
-        btnomhældFad.setPrefWidth(85);
-        btnomhældFad.setPrefHeight(45);
+
 
         Button btnPåfyldFad = new Button("Påfyld fad");
         btnPåfyldFad.setPrefWidth(85);
         btnPåfyldFad.setPrefHeight(45);
         btnPåfyldFad.setOnAction(event -> openPåfyldFad());
 
-        hPane2.getChildren().setAll(btnNytLager, btnNyReol, btnFlytFad, btnOpretFad, btnomhældFad, btnPåfyldFad);
+        hPane2.getChildren().setAll(btnNytLager, btnNyReol, btnFlytFad, btnOpretFad, btnPåfyldFad);
 
         add(hPane2, 0, 2, 3, 1);
 

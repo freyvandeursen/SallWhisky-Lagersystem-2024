@@ -35,4 +35,12 @@ public class Medarbejder {
     public String getNavn() {
         return navn;
     }
+
+    public List<Destillat> getDestillater() {
+        return destillater;
+    }
+
+    public List<Påfyldning> getPåfyldninger() {
+        return påfyldninger;
+    }
 }
