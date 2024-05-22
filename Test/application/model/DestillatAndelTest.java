@@ -18,6 +18,7 @@ class DestillatAndelTest {
     private Mark mark;
     private Fad fad;
     private VæskePåFad væskePåFad;
+    private FærdigProdukt færdigProdukt;
 
     @BeforeEach
     public void setUp() {
@@ -30,6 +31,7 @@ class DestillatAndelTest {
         påfyldning = new Påfyldning(fad, medarbejder, væskePåFad);
         destillat = new Destillat(LocalDate.of(2021,05,21), LocalDate.of(2024,05,21), 30, 60, medarbejder, maltbatch);
         destillatAndel = new DestillatAndel(20,påfyldning, destillat);
+        færdigProdukt = new FærdigProdukt();
     }
 
 
@@ -44,5 +46,13 @@ class DestillatAndelTest {
         //Tilføj 0 liter (Tjek for fejl)
         destillatAndel.tilføjMængde(0);
         assertEquals(expected, actual);
+    }
+
+    @Test
+    void testAbv(){
+        double actual = destillatAndel.abv();
+        double expected = 0.6;
+        assertEquals(expected,actual);
+
     }
 }

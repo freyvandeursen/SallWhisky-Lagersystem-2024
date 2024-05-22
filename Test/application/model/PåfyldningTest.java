@@ -18,6 +18,7 @@ class PåfyldningTest {
     private Maltbatch maltbatch;
     private Destillat destillat;
     private VæskePåFad væskePåFad;
+    private DestillatAndel destillatAndel;
 
     @BeforeEach
     public void setUp() {
@@ -61,4 +62,12 @@ class PåfyldningTest {
         assertEquals(expected, påfyldning.getKommentar());
     }
 
+    @Test
+    void testAbv() {
+        destillatAndel = new DestillatAndel(30,påfyldning,destillat);
+        påfyldning.addDestillatAndel(destillatAndel);
+        double actual = påfyldning.abv();
+        double expected = 0.6;
+        assertEquals(expected,actual);
+    }
 }
