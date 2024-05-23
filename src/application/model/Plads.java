@@ -20,6 +20,13 @@ public class Plads {
     }
 
     public Fad addFadTilPlads(Fad fad) {
+        if (this.getFad() != null) {
+            this.getFad().setPlads(null);
+            this.setFad(null);
+        }
+        if (fad.getPlads() != null) {
+            fad.getPlads().setFad(null);
+        }
        this.fad = fad;
        fad.setPlads(this);
        return fad;
@@ -35,5 +42,18 @@ public class Plads {
 
     public Fad getFad() {
         return fad;
+    }
+
+    public void setFad(Fad fad) {
+        this.fad = fad;
+    }
+
+    @Override
+    public String toString() {
+        String info = "Ledig";
+        if (fad != null)
+        info = "Fad: " + fad.getFadnr();
+
+        return "Række: " + række + " Plads: " + pladsNr + " " + info;
     }
 }

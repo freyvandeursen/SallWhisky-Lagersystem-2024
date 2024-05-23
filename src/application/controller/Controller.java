@@ -196,8 +196,8 @@ public class Controller {
         Reol reol1 = lager1.createAndAddReol(3, 8);
         Reol reol2 = lager2.createAndAddReol(3, 12);
 
-        fad1.addFadTilPlads(1, 1, reol1, fad1);
-        fad2.addFadTilPlads(2, 2, reol2, fad2);
+        fad1.addPladsTilFad(1, 1, reol1, fad1);
+        fad2.addPladsTilFad(2, 2, reol2, fad2);
 
         System.out.println(lager1.getLokation());
         System.out.println(reol1.getLager().getLokation());
@@ -206,7 +206,6 @@ public class Controller {
 
 
 
-        //how-do?
         Påfyldning påfyldning1 = opretPåfyldning(fad1, med1);
         opretDestillatAndel(fad1, destillat1, 50, påfyldning1);
         påfyldning1.setDato(LocalDate.of(2020, 10, 1));

@@ -112,6 +112,7 @@ public class TabLager extends GridPane {
         Button btnFlytFad = new Button("Flyt fad");
         btnFlytFad.setPrefWidth(85);
         btnFlytFad.setPrefHeight(45);
+        btnFlytFad.setOnAction(e -> openVindueFlytFad());
 
         Button btnOpretFad = new Button("Nyt fad");
         btnOpretFad.setPrefWidth(85);
@@ -129,6 +130,17 @@ public class TabLager extends GridPane {
 
         add(hPane2, 0, 2, 3, 1);
 
+    }
+
+    private void openVindueFlytFad() {
+        if (fadListView.getSelectionModel().getSelectedItem() == null) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("Du mangler at vælge fad");
+            alert.showAndWait();
+        } else {
+            VindueFlytFad vindueFlytFad = new VindueFlytFad(fadListView.getSelectionModel().getSelectedItem());
+            vindueFlytFad.showAndWait();
+        }
     }
 
     private void openVindueAddReol() {

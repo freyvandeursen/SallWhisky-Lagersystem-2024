@@ -1,5 +1,8 @@
 package application.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Reol {
     private int reolID;
     private int højde;
@@ -39,5 +42,22 @@ public class Reol {
 
     public int getReolID() {
         return reolID;
+    }
+
+    public List<Plads> getReolPladser() {
+        ArrayList<Plads> pladser = new ArrayList<>();
+        for (int i = 0; i < længde; i++) {
+            for (int j = 0; j < højde; j++) {
+                pladser.add(this.pladser[i][j]);
+            }
+        }
+        return pladser;
+    }
+
+    @Override
+    public String toString() {
+        return "Reol: " + reolID +
+                " Rækker: " + længde +
+                " Pladser pr. række: " + højde;
     }
 }
