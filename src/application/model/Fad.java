@@ -1,6 +1,5 @@
 package application.model;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -72,7 +71,7 @@ public class Fad {
         this.plads = plads;
     }
 
-    public void addFadTilPlads(int række, int højde, Reol reol, Fad fad) {
+    public void addPladsTilFad(int række, int højde, Reol reol, Fad fad) {
         reol.getPlads(række, højde).addFadTilPlads(fad);
     }
 
@@ -83,15 +82,17 @@ public class Fad {
             for (Påfyldning påfyldning : this.nuværendeVæskePåFad().getPåfyldninger()) {
                 for (DestillatAndel desAndel : påfyldning.getDestillatAndele()) {
                     String temp = nuværendeVæske;
-                    nuværendeVæske = temp + desAndel.getMængde() + "L " + "Batch: " + desAndel.getDestillat().getNewMake();
+                    nuværendeVæske = temp + desAndel.getMængde() + "L " + "Batch: " + desAndel.getDestillat().getNewMake() + "\n";
                 }
             }
         }
 
         String lagerString = "";
         String placering = "";
+        String reol = "";
         if (plads != null) {
             lagerString = plads.getReol().getLager().getLokation();
+            reol = "" + plads.getReol().getReolID();
             placering = "" + plads.getRække() + ", " + plads.getPladsNr();
         }
         if (!nuværendeVæske.isEmpty()) {
@@ -100,6 +101,7 @@ public class Fad {
                     "\nResterende plads: " + pladsTilbage() +
                     "\nFadtype: " + fadtype +
                     "\nLager: " + lagerString +
+                    "\nReol: " + reol +
                     "\nPlacering: " + placering;
         }
         else {
@@ -108,6 +110,7 @@ public class Fad {
                     "\nResterende plads: " + pladsTilbage() +
                     "\nFadtype: " + fadtype +
                     "\nLager: " + lagerString +
+                    "\nReol: " + reol +
                     "\nPlacering: " + placering;
         }
 
