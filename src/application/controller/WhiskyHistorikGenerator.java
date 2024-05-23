@@ -42,7 +42,7 @@ public class WhiskyHistorikGenerator {
         historik.append(fade.toString()).append("\n\n");
 
         DecimalFormat decimalFormat = new DecimalFormat("0.0");
-        historik.append("Tappet ved " + decimalFormat.format(færdigProdukt.abv()) + "% ABV").append("\n\n");
+        historik.append("Tappet ved " + decimalFormat.format(færdigProdukt.abv() * 100) + "% ABV").append("\n\n");
 
         historik.append(fortyndet()).append("\n\n");
 

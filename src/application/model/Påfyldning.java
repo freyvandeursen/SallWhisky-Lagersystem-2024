@@ -19,6 +19,7 @@ public class Påfyldning {
     public Påfyldning(Fad fad, Medarbejder medarbejder, VæskePåFad væskePåFad) {
         this.fad = fad;
         this.medarbejder = medarbejder;
+        this.væskePåFad = væskePåFad;
         medarbejder.addPåfyldning(this);
     }
 
@@ -68,11 +69,9 @@ public class Påfyldning {
 
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        if (!kommentar.isEmpty()) {
-            this.kommentar = "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " \nd. " + this.dato.toString() +
-                    " \nPåfylder: " + medarbejder.getNavn() + "\n" +
-                    kommentar + "\n";
-        }
+        this.kommentar = "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " \nd. " + this.dato.toString() +
+                " \nPåfylder: " + medarbejder.getNavn() + "\n" +
+                kommentar + "\n";
     }
 
     public boolean erTom() {
@@ -93,6 +92,10 @@ public class Påfyldning {
 
     public Medarbejder getMedarbejder() {
         return medarbejder;
+    }
+
+    public void setMedarbejder(Medarbejder medarbejder) {
+        this.medarbejder = medarbejder;
     }
 
     public String getKommentar() {
@@ -127,14 +130,14 @@ public class Påfyldning {
             plads = "" + fad.getPlads().getRække() + ", " + fad.getPlads().getPladsNr();
 
         }
-        for (DestillatAndel desAndel: destillatAndele) {
+        for (DestillatAndel desAndel : destillatAndele) {
             temp = desAndele;
             desAndele = temp + desAndel.getDestillat().getNewMake() + ", Mængde: "
-            + desAndel.getMængde() + ", ABV: " + desAndel.getDestillat().getAlkoholprocent() + "\n";
+                    + desAndel.getMængde() + ", ABV: " + desAndel.getDestillat().getAlkoholprocent() + "\n";
         }
 
         return "Dato for påfyldning: " + dato + "\nDestillatandele: " + "\n" + desAndele + "Totalmængde: "
-        + mængdePåfyldt() + ", ABV: " + abv() * 100 + "\n\nFad: " + fad.getFadnr() + "\nType: " + fad.getFadtype() +
+                + mængdePåfyldt() + ", ABV: " + abv() * 100 + "\n\nFad: " + fad.getFadnr() + "\nType: " + fad.getFadtype() +
                 "\nStørrelse: " + fad.getStørrelse() + "\nLager: " + lager + "\nReol: " + reol + "\nPlads: " + plads
                 + "\n\nKommentar: " + kommentar;
 

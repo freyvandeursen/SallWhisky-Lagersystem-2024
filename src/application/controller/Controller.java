@@ -51,20 +51,22 @@ public class Controller {
     }
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
-        VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
+        if (påfyldning.erTom()) {
+            throw new IllegalArgumentException("Påfyldningen er tom.");
+        }
 
+        VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
         if (væskePåFad.isTom()) {
             væskePåFad = fad.opretVæskePåFad();
         }
 
-        if (!påfyldning.erTom()) {
+        // TODO: 16/05/2024 Midlertidigt, Det er i stedet meningen at medarbejderen logger in inden påfyldnings vinduet åbner
+        påfyldning.setMedarbejder(medarbejder);
+        medarbejder.addPåfyldning(påfyldning);
+        //
 
-            // TODO: 16/05/2024 Medarbejder bør muligvis ikke sendes med her
-            påfyldning.tilføjKommentar(kommentar, medarbejder);
-            væskePåFad.addPåfyldning(påfyldning);
-        } else {
-            væskePåFad.removePåfyldning(påfyldning);
-        }
+        påfyldning.tilføjKommentar(kommentar, medarbejder);
+        væskePåFad.addPåfyldning(påfyldning);
     }
 
 
@@ -183,7 +185,7 @@ public class Controller {
         Destillat destillat3 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 175, 60, med3, mb3);
         Destillat destillat4 = opretDestillat(LocalDate.of(2024, 3, 2), LocalDate.of(2024, 3, 7), 30, 52, med3, mb3);
 
-        setRygemateriale(destillat3, opretRygematriale("Tørv", "Moselauget i Moseby"));
+        setRygemateriale(destillat3, opretRygematriale("Tørv", "Moseby"));
         setKommentar(destillat1, "Se! En kommentar på destillat 1");
 
         Fad fad1 = opretFad("Fadpusher Javier", "Spanien", "Sherry", 125);
@@ -198,12 +200,6 @@ public class Controller {
 
         fad1.addPladsTilFad(1, 1, reol1, fad1);
         fad2.addPladsTilFad(2, 2, reol2, fad2);
-
-        System.out.println(lager1.getLokation());
-        System.out.println(reol1.getLager().getLokation());
-        System.out.println(lager1.getReoler().get(0).getReolID());
-        System.out.println(lager2.getReoler().get(0).getReolID());
-
 
 
         Påfyldning påfyldning1 = opretPåfyldning(fad1, med1);
