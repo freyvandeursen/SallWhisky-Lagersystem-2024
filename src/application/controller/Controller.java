@@ -51,20 +51,18 @@ public class Controller {
     }
 
     public static void afslutPåfyldning(Påfyldning påfyldning, String kommentar, Medarbejder medarbejder, Fad fad) {
-        VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
+        if (påfyldning.erTom()) {
+            throw new IllegalArgumentException("Påfyldningen er tom.");
+        }
 
+        VæskePåFad væskePåFad = fad.nuværendeVæskePåFad();
         if (væskePåFad.isTom()) {
             væskePåFad = fad.opretVæskePåFad();
         }
 
-        if (!påfyldning.erTom()) {
-
-            // TODO: 16/05/2024 Medarbejder bør muligvis ikke sendes med her
-            påfyldning.tilføjKommentar(kommentar, medarbejder);
-            væskePåFad.addPåfyldning(påfyldning);
-        } else {
-            væskePåFad.removePåfyldning(påfyldning);
-        }
+        // TODO: 16/05/2024 Medarbejder bør muligvis ikke sendes med her
+        påfyldning.tilføjKommentar(kommentar, medarbejder);
+        væskePåFad.addPåfyldning(påfyldning);
     }
 
 
@@ -104,11 +102,6 @@ public class Controller {
         væskePåFad.removeAftapning(aftapning);
     }
 
-    public static FærdigProdukt opretFærdigProdukt() {
-        FærdigProdukt færdigProdukt = new FærdigProdukt();
-        Storage.addFærdigProdukt(færdigProdukt);
-        return færdigProdukt;
-    }
 
     public static void removeDestillatAndel(Påfyldning påfyldning, DestillatAndel destillatAndel) {
         påfyldning.removeDestillatAndel(destillatAndel);
@@ -124,11 +117,13 @@ public class Controller {
 
     public static Korn opretKorn(String type) {
         Korn korn = new Korn(type);
+        Storage.addKorn(korn);
         return korn;
     }
 
     public static Mark opretMark(String lokation, String dyrker) {
         Mark mark = new Mark(lokation, dyrker);
+        Storage.addMark(mark);
         return mark;
     }
 
@@ -138,13 +133,6 @@ public class Controller {
         return medarbejder;
     }
 
-
-    public static FærdigProdukt færdiggørFærdigProdukt(double vandmængde, String navn, double abv, FærdigProdukt færdigProdukt) {
-        færdigProdukt.setVandMængde(vandmængde);
-//        færdigProdukt.setAbv(abv);
-        færdigProdukt.setNavn(navn);
-        return færdigProdukt;
-    }
 
     public static Lager opretLager(String lokation) {
         Lager lager = new Lager(lokation);
@@ -205,7 +193,6 @@ public class Controller {
         System.out.println(lager2.getReoler().get(0).getReolID());
 
 
-
         //how-do?
         Påfyldning påfyldning1 = opretPåfyldning(fad1, med1);
         opretDestillatAndel(fad1, destillat1, 50, påfyldning1);
@@ -253,7 +240,6 @@ public class Controller {
         return Storage.getFærdigeProdukter();
     }
 
-
     public static List<Destillat> getDestillater() {
         return Storage.getDestillater();
     }
@@ -273,6 +259,7 @@ public class Controller {
     public static List<RygeMatriale> getRygematrialer() {
         return Storage.getRygematrialer();
     }
+
     public static List<String> getFadtyper() {
         ArrayList<String> fadtyper = new ArrayList<>();
         for (Fad fad : Storage.getFade()) {
@@ -298,7 +285,5 @@ public class Controller {
                 .filter(fad -> (erLedig == false || fad.erLedig() == erLedig))
                 .collect(Collectors.toList());
     }
-
-
 
 }

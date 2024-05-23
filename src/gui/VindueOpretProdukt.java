@@ -37,12 +37,10 @@ public class VindueOpretProdukt extends Stage {
     private final CheckBox flaskeFyldningCheckBox = new CheckBox("Opret Flaske Fyldning");
     private final FærdigProduktController færdigProduktController;
     private FærdigProdukt færdigProdukt;
-    private TabProdukt tabProdukt;
 
-    public VindueOpretProdukt(TabProdukt tabProdukt, FærdigProduktController færdigProduktController) {
+    public VindueOpretProdukt(FærdigProduktController færdigProduktController) {
         this.færdigProduktController = færdigProduktController;
         this.færdigProdukt = this.færdigProduktController.opretFærdigProdukt();
-        this.tabProdukt = tabProdukt;
         initStage();
         BorderPane borderPane = createMainLayout();
         borderPane.setPadding(new Insets(20));
@@ -56,9 +54,8 @@ public class VindueOpretProdukt extends Stage {
     }
 
     private void initStage() {
-//        this.initStyle(StageStyle.UTILITY);
-//        this.initModality(Modality.APPLICATION_MODAL);
-        this.initModality(Modality.NONE);
+        this.initStyle(StageStyle.UTILITY);
+        this.initModality(Modality.APPLICATION_MODAL);
         this.setResizable(false);
         this.setTitle("Opret Færdig Produkt");
     }
@@ -224,10 +221,9 @@ public class VindueOpretProdukt extends Stage {
             infoAlert.setTitle("Færdig Produkt Oprettet");
             infoAlert.setContentText(færdigProdukt.toString());
             infoAlert.showAndWait();
-            tabProdukt.updaterProdukter();
 
             if (flaskeFyldningCheckBox.isSelected()) {
-                VindueOpretFlaskePåfyldning vindueOpretFlaskePåfyldning = new VindueOpretFlaskePåfyldning(tabProdukt, færdigProdukt, færdigProduktController);
+                VindueOpretFlaskePåfyldning vindueOpretFlaskePåfyldning = new VindueOpretFlaskePåfyldning(færdigProdukt, færdigProduktController);
                 vindueOpretFlaskePåfyldning.showAndWait();
             }
             close();
