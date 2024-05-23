@@ -5,7 +5,8 @@ import java.util.List;
 
 public class Lager {
     private String lokation;
-    private static int lagerID = 0;
+    private static int lagerIDCount = 0;
+    private int lagerID = 0;
     private List<Reol> reoler = new ArrayList<>();
     private static int reolId = 1;
 
@@ -15,7 +16,7 @@ public class Lager {
 
     public Lager(String lokation) {
         this.lokation = lokation;
-        this.lagerID = ++lagerID;
+        this.lagerID = ++lagerIDCount;
     }
 
     public List<Reol> getReoler() {
