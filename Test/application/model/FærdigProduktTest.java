@@ -108,9 +108,10 @@ class FærdigProduktTest {
     @Test
     void ABV() {
         væskePåFad.addPåfyldning(påfyldning);
+        færdigProdukt.setVandMængde(2);
         færdigProdukt.opretAftapning(væskePåFad, 10);
         double actual = færdigProdukt.abv();
-        double expected = 0.6;
+        double expected = 0.5;
         assertEquals(expected,actual);
     }
 
