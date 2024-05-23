@@ -38,7 +38,7 @@ public class WhiskyHistorikGenerator {
 
 //        Fade: 2 x ex-Pedro Ximénez sherry hogsheads
 
-        historik.append("Modnet " + færdigProdukt.alder() + "år på ");
+        historik.append("Modnet " + færdigProdukt.alder() + " år på ");
         historik.append(fade.toString()).append("\n\n");
 
         DecimalFormat decimalFormat = new DecimalFormat("0.0");
@@ -123,7 +123,7 @@ public class WhiskyHistorikGenerator {
     private String fortyndet() {
         double vandMængde = færdigProdukt.getVandMængde();
         if (vandMængde > 0) {
-            return "Whiskyen er blevet fortyndet med " + vandMængde + "l vand.\n\n" +
+            return "Whiskyen er blevet fortyndet med " + vandMængde + " liter vand.\n\n" +
                     "Vandet kommer som sædvaneligt fra en kilde lige ved siden af destilleriet";
         }
         return "Whiskyen er ikke fortyndet med vand og har derfor mærket Cask Strenght.";

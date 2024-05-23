@@ -13,7 +13,6 @@ import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import storage.Storage;
 
 import java.util.Optional;
 
@@ -40,7 +39,7 @@ public class VindueOpretPåfyldning extends Stage {
         Scene scene = new Scene(borderPane, prefWidth, prefHeight);
         this.setOnCloseRequest(event -> {
             event.consume();
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION,"Hvis du fortsætter slettes påfyldningen helt. Tryk istedet på 'Afslut påfyldning' for at gemme evt. ændringer.");
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Hvis du fortsætter slettes påfyldningen helt. Tryk istedet på 'Afslut påfyldning' for at gemme evt. ændringer.");
             alert.setTitle("Bekræftelse");
             alert.setHeaderText("Er du sikker på du lukke vinduet?");
             Optional<ButtonType> result = alert.showAndWait();
@@ -177,7 +176,15 @@ public class VindueOpretPåfyldning extends Stage {
     }
 
     private void afslutPåfyldningAction() {
-        Controller.afslutPåfyldning(påfyldning, txaKommentar.getText(), medarbejderComboBox.getValue(), fad);
+        Alert alert;
+        try {
+            Controller.afslutPåfyldning(påfyldning, txaKommentar.getText(), medarbejderComboBox.getValue(), fad);
+        } catch (IllegalArgumentException e) {
+            alert = new Alert(Alert.AlertType.INFORMATION, "Ingen Væsker tilføjet til fadet, så påfyldningen blev ikke oprettet");
+            alert.showAndWait();
+        }
+        alert = new Alert(Alert.AlertType.INFORMATION, påfyldning.getKommentar());
+        alert.showAndWait();
         this.close();
     }
 

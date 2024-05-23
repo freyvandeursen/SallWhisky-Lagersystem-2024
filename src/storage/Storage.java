@@ -10,6 +10,8 @@ public class Storage {
     private static final List<RygeMatriale> rygematrialer = new ArrayList<>();
     private static final List<Fad> fade = new ArrayList<>();
     private static final List<Maltbatch> maltbatches = new ArrayList<>();
+    private static final List<Korn> korntyper = new ArrayList<>();
+    private static final List<Mark> marker = new ArrayList<>();
     private static final List<Medarbejder> medarbejdere = new ArrayList<>();
     private static final List<VæskePåFad> væskerPåFad = new ArrayList<>();
     private static final List<FærdigProdukt> færdigProdukter = new ArrayList<>();
@@ -33,6 +35,10 @@ public class Storage {
     public static List<Maltbatch> getMaltbatches() {
         return new ArrayList<Maltbatch>(maltbatches);
     }
+
+    public static List<Korn> getKorntyper() {return new ArrayList<Korn>(korntyper);}
+
+    public static List<Mark> getMarker() {return new ArrayList<Mark>(marker);}
 
     public static List<RygeMatriale> getRygematrialer() {
         return new ArrayList<RygeMatriale>(rygematrialer);
@@ -71,6 +77,12 @@ public class Storage {
         maltbatches.add(maltbatch);
     }
 
+    public static void addKorn(Korn korn) {
+            korntyper.add(korn);
+    }
+
+    public static void addMark(Mark mark) {marker.add(mark);}
+
     public static void addVæskePåFad(VæskePåFad væskePåFad) {
         væskerPåFad.add(væskePåFad);
     }
@@ -82,4 +94,6 @@ public class Storage {
     public static void addRygeMatriale(RygeMatriale rygeMatriale) {
         rygematrialer.add(rygeMatriale);
     }
+
+
 }

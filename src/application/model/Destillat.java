@@ -13,7 +13,7 @@ public class Destillat {
     private double mængde;
     private double alkoholprocent;
     private RygeMatriale rygemateriale;
-    private String kommentar;
+    private String kommentar = "";
     private int newMake;
     private static int newMakeCounter = 0;
 
@@ -93,6 +93,10 @@ public class Destillat {
 
     public double getMængde() {
         return mængde;
+    }
+
+    public String getKommentar() {
+        return kommentar;
     }
 
     public double abv() {

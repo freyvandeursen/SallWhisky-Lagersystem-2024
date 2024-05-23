@@ -54,22 +54,6 @@ public class TabProdukt extends BorderPane {
         this.setCenter(pane);
     }
 
-    private void updateFlaskeInfo() {
-        DecimalFormat decimalFormat = new DecimalFormat("0.0");
-        FærdigProdukt færdigProdukt = færdigProduktListView.getSelectionModel().getSelectedItem();
-        int antalFlasker = færdigProdukt.fyldteFlasker();
-        double mængdeTilbage = færdigProdukt.mængdeTilbage();
-        int muligeStandardFlaskeFyldninger = færdigProdukt.muligeFlaskeFyldninger(0.7);
-
-        StringBuilder builder = new StringBuilder();
-
-        builder.append("Antal Flasker: " + antalFlasker).append("\n\n");
-        builder.append("Whisky Tilbage: " + decimalFormat.format(mængdeTilbage)).append("\n\n");
-        builder.append("Mulige Standard Flasker: " + muligeStandardFlaskeFyldninger).append("\n\n");
-
-        flaskeInformationTextArea.setText(builder.toString());
-    }
-
     private CustomGridPane createButtonContainer() {
         CustomGridPane pane = new CustomGridPane();
         int prefWidth = 185;
@@ -103,11 +87,27 @@ public class TabProdukt extends BorderPane {
         }
     }
 
+    private void updateFlaskeInfo() {
+        DecimalFormat decimalFormat = new DecimalFormat("0.0");
+        FærdigProdukt færdigProdukt = færdigProduktListView.getSelectionModel().getSelectedItem();
+        int antalFlasker = færdigProdukt.fyldteFlasker();
+        double mængdeTilbage = færdigProdukt.mængdeTilbage();
+        int muligeStandardFlaskeFyldninger = færdigProdukt.muligeFlaskeFyldninger(0.7);
+
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("Antal Flasker: " + antalFlasker).append("\n\n");
+        builder.append("Whisky Tilbage: " + decimalFormat.format(mængdeTilbage)).append("\n\n");
+        builder.append("Mulige Standard Flasker: " + muligeStandardFlaskeFyldninger).append("\n\n");
+
+        flaskeInformationTextArea.setText(builder.toString());
+    }
+
     public void openOpretFlaskeVindue(FærdigProdukt færdigProdukt) {
         Alert alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge produktet, som du ønsker at oprette en flaske fyldning til.");
 
         if (færdigProdukt != null) {
-            VindueOpretFlaskePåfyldning vindueOpretFlaskePåfyldning = new VindueOpretFlaskePåfyldning(this, færdigProdukt, færdigProduktController);
+            VindueOpretFlaskePåfyldning vindueOpretFlaskePåfyldning = new VindueOpretFlaskePåfyldning( færdigProdukt, færdigProduktController);
             vindueOpretFlaskePåfyldning.showAndWait();
             updateFlaskeInfo();
         } else {
@@ -116,8 +116,9 @@ public class TabProdukt extends BorderPane {
     }
 
     private void openOpretProduktVindue() {
-        VindueOpretProdukt vindueOpretProdukt = new VindueOpretProdukt(this, færdigProduktController);
+        VindueOpretProdukt vindueOpretProdukt = new VindueOpretProdukt(færdigProduktController);
         vindueOpretProdukt.showAndWait();
+        updaterProdukter();
     }
 
     public void updaterProdukter() {

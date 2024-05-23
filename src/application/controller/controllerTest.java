@@ -47,7 +47,7 @@ public class controllerTest {
         afslutPåfyldning(påfyldning, " ", med1, fad1);
 
 
-        FærdigProdukt færdigProdukt = opretFærdigProdukt();
+        FærdigProdukt færdigProdukt = færdigProduktController.opretFærdigProdukt();
         færdigProduktController.opretAftapning(fad1.nuværendeVæskePåFad(), 15, færdigProdukt);
         færdigProduktController.opretAftapning(fad1.nuværendeVæskePåFad(), 15, færdigProdukt);
 

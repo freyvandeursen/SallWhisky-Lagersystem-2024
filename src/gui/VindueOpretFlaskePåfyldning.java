@@ -32,18 +32,15 @@ public class VindueOpretFlaskePåfyldning extends Stage {
     private final Label lblWarningLabel = new Label("Ikke nok tilgængelig væske");
     private final IntegerTextField txtStandard = new IntegerTextField();
     private final IntegerTextField txtSmagsprøve = new IntegerTextField();
-    private TabProdukt tabProdukt;
     private FærdigProdukt færdigProdukt;
     private FærdigProduktController færdigProduktController;
 
-    public VindueOpretFlaskePåfyldning(TabProdukt tabProdukt, FærdigProdukt færdigProdukt, FærdigProduktController færdigProduktController) {
+    public VindueOpretFlaskePåfyldning(FærdigProdukt færdigProdukt, FærdigProduktController færdigProduktController) {
         this.færdigProduktController = færdigProduktController;
         this.færdigProdukt = færdigProdukt;
-        this.tabProdukt = tabProdukt;
 
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
-//        this.initModality(Modality.NONE);
         this.setResizable(false);
 
         this.setTitle("Opret Flasker");
@@ -83,6 +80,7 @@ public class VindueOpretFlaskePåfyldning extends Stage {
         btnAfslut.setOnAction(e -> afslutFlaskePåfyldning());
         GridPane.setHalignment(btnAfslut, HPos.RIGHT);
         pane.add(btnAfslut, 0, 6);
+
         return pane;
     }
 

@@ -26,7 +26,7 @@ public class Maltbatch {
 
     @Override
     public String toString() {
-        return korn + " " + mark;
+        return "Batchnr: " + batchNummer + " maltet " + korn + " fra " + mark;
     }
 
 }

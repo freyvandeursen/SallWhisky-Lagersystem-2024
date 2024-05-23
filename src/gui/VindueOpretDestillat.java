@@ -1,5 +1,6 @@
 package gui;
 import application.controller.Controller;
+import application.controller.DestillatController;
 import application.model.Destillat;
 import application.model.Maltbatch;
 import application.model.Medarbejder;
@@ -26,18 +27,21 @@ public class VindueOpretDestillat extends Stage {
     private ComboBox<RygeMatriale> rygeMatrialeComboBox = new ComboBox<>();
     private TextArea txaKommentar = new TextArea();
     private ComboBox<Medarbejder> cmbMedarbejder = new ComboBox();
+    private DestillatController destillatController;
 
-    public VindueOpretDestillat(String title) {
+    public VindueOpretDestillat(DestillatController destillatController) {
+        this.destillatController = destillatController;
         this.initStyle(StageStyle.UTILITY);
         this.initModality(Modality.APPLICATION_MODAL);
         this.setResizable(false);
-        this.setTitle(title);
+        this.setTitle("Opret Destillat");
 
         BorderPane pane = createMainLayout();
         pane.setPadding(new Insets(20));
         Scene scene = new Scene(pane);
         this.setScene(scene);
     }
+
 
     private BorderPane createMainLayout() {
         BorderPane borderPane = new BorderPane();
@@ -70,7 +74,7 @@ public class VindueOpretDestillat extends Stage {
         VBox slutdatoVbox = new VBox(5, new Label("Slut dato"), dpSlutDato);
         pane.add(slutdatoVbox, 1, 0);
 
-        cmbMaltbatch.getItems().setAll(Storage.getMaltbatches());
+        cmbMaltbatch.getItems().setAll(destillatController.getMaltbatches());
         cmbMaltbatch.getSelectionModel().selectFirst();
         VBox maltbatchVbox = new VBox(5, new Label("Malt batch:"), cmbMaltbatch);
         pane.add(maltbatchVbox, 0, 1);
@@ -86,7 +90,8 @@ public class VindueOpretDestillat extends Stage {
         VBox medArbejderVBox = new VBox(5, new Label("Medarbejder:"), cmbMedarbejder);
         pane.add(medArbejderVBox, 0, 4);
 
-        rygeMatrialeComboBox.getItems().setAll(Controller.getRygematrialer());
+        rygeMatrialeComboBox.getItems().setAll(destillatController.getRygematrialer());
+        rygeMatrialeComboBox.getItems().addFirst(null);
         VBox rygeMatrialeVbox = new VBox(5, new Label("RygeMatriale:"), rygeMatrialeComboBox);
         pane.add(rygeMatrialeVbox, 0, 5);
 
@@ -123,36 +128,28 @@ public class VindueOpretDestillat extends Stage {
             errorOccured = true;
         }
 
-
-        if (cmbMaltbatch.getValue() == null && !errorOccured) {
-            alert = new Alert(Alert.AlertType.WARNING, "Du mangler at vælge maltbatch");
-            alert.showAndWait();
-            errorOccured = true;
-        }
-
-        if (txtMængde.getText().isEmpty() || Double.parseDouble(txtMængde.getText()) == 0 && !errorOccured) {
+        if (txtMængde.getText().isEmpty() || txtMængde.getDoubleValue() == 0.0 && !errorOccured) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste mængde");
             alert.showAndWait();
             errorOccured = true;
         }
 
-        //Færdiggør fejlmeddelelser
-        if (txtProcent.getText().isEmpty() || Double.parseDouble(txtProcent.getText()) == 0 && !errorOccured) {
+        if (txtProcent.getText().isEmpty() || txtProcent.getDoubleValue() == 0.0 && !errorOccured) {
             alert = new Alert(Alert.AlertType.WARNING, "Du mangler at indtaste procent");
             alert.showAndWait();
             errorOccured = true;
         }
 
         if (!errorOccured) {
-            Destillat destillat = Controller.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), cmbMedarbejder.getSelectionModel().getSelectedItem(), cmbMaltbatch.getSelectionModel().getSelectedItem());
+            Destillat destillat = destillatController.opretDestillat(dpStartDato.getValue(), dpSlutDato.getValue(), Double.parseDouble(txtMængde.getText()), Double.parseDouble(txtProcent.getText()), cmbMedarbejder.getSelectionModel().getSelectedItem(), cmbMaltbatch.getSelectionModel().getSelectedItem());
             Alert infoAlert = new Alert(Alert.AlertType.INFORMATION);
             infoAlert.setTitle("Destillat oprettet");
 
             if (rygeMatrialeComboBox.getValue() != null) {
-                Controller.setRygemateriale(destillat, rygeMatrialeComboBox.getValue());
+                destillatController.setRygemateriale(destillat, rygeMatrialeComboBox.getValue());
             }
-            if (txaKommentar != null) {
-                Controller.setKommentar(destillat, txaKommentar.getText());
+            if (!txaKommentar.getText().isEmpty()) {
+                destillatController.setKommentar(destillat, txaKommentar.getText());
             }
             String infoString = destillat.toString();
             infoAlert.setContentText(infoString);
