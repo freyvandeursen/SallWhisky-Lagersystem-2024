@@ -96,6 +96,7 @@ public class TabLager extends GridPane {
         hPane2.setPadding(new Insets(10, 0, 0, 0));
 
         cmbLager.getItems().setAll(Storage.getLager());
+        cmbLager.getItems().addFirst(null);
 
         cmbLager.setOnAction(e -> updateFieldFadList());
 
@@ -140,6 +141,7 @@ public class TabLager extends GridPane {
         } else {
             VindueFlytFad vindueFlytFad = new VindueFlytFad(fadListView.getSelectionModel().getSelectedItem());
             vindueFlytFad.showAndWait();
+            updateFieldFadInfo();
         }
     }
 
@@ -153,6 +155,7 @@ public class TabLager extends GridPane {
         vindueOpretLager.showAndWait();
         updateFieldFadList();
         cmbLager.getItems().setAll(Storage.getLager());
+        cmbLager.getItems().addFirst(null);
     }
 
 
@@ -175,6 +178,4 @@ public class TabLager extends GridPane {
         }
     }
 
-    private void openOpretLager() {
-    }
 }

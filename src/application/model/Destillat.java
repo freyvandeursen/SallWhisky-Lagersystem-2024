@@ -99,6 +99,10 @@ public class Destillat {
         return alkoholprocent / 100;
     }
 
+    public double getAlkoholprocent() {
+        return alkoholprocent;
+    }
+
     public RygeMatriale getRygemateriale() {
         return rygemateriale;
     }
@@ -114,5 +118,14 @@ public class Destillat {
     @Override
     public String toString() {
         return getNewMake();
+    }
+
+    public String infoString() {
+        String info = "";
+        info = "Batchnummer: " + newMake + "\nStartdato: " + startDato + "\nSlutdato: " + slutDato + "\nMængde: " + mængde
+                + "\nABV: " + abv() * 100 + "\n\nMaltbatch: " + maltbatch.getBatchNummer() + "\nMark: "
+                + maltbatch.getMark() + "\nKorn: " + maltbatch.getKorn() + "\nDyrket af: " + maltbatch.getMark().dyrker()
+                + "\n\nKommentar: " + kommentar;
+        return info;
     }
 }

@@ -3,6 +3,7 @@ package gui;
 import application.controller.Controller;
 import application.model.Lager;
 import application.model.Reol;
+import gui.util.controls.IntegerTextField;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -16,8 +17,8 @@ import storage.Storage;
 
 public class VindueAddReol extends Stage {
     ListView<Lager> lswLager = new ListView();
-    TextField txtAntalRækker = new TextField();
-    TextField txtPladserPrRække = new TextField();
+    IntegerTextField txtAntalRækker = new IntegerTextField();
+    IntegerTextField txtPladserPrRække = new IntegerTextField();
 
     public VindueAddReol() {
         this.initStyle(StageStyle.UTILITY);

@@ -70,9 +70,9 @@ public class VindueFlytFad extends Stage {
         pane.add(txaFadInfo, 1, 3);
 
 
-        Button btnAnnuller = new Button("Annuller");
-        btnAnnuller.setPrefWidth(85);
-        btnAnnuller.setOnAction(e -> close());
+        Button btnLuk = new Button("Luk");
+        btnLuk.setPrefWidth(85);
+        btnLuk.setOnAction(e -> close());
 
         Button btnFlyt = new Button("Flyt fad");
         btnFlyt.setOnAction(e -> opretFlytning(fad));
@@ -81,7 +81,7 @@ public class VindueFlytFad extends Stage {
         HBox hBox = new HBox();
         hBox.setSpacing(70);
         hBox.setPadding(new Insets(20, 0, 0, 0));
-        hBox.getChildren().addAll(btnAnnuller, btnFlyt);
+        hBox.getChildren().addAll(btnLuk, btnFlyt);
         pane.add(hBox, 1, 4);
 
     }

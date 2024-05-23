@@ -43,4 +43,8 @@ public class Medarbejder {
     public List<Påfyldning> getPåfyldninger() {
         return påfyldninger;
     }
+
+    public UUID getId() {
+        return id;
+    }
 }

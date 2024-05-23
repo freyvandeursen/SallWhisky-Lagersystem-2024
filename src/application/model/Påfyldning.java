@@ -69,8 +69,8 @@ public class Påfyldning {
     public void tilføjKommentar(String kommentar, Medarbejder medarbejder) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
         if (!kommentar.isEmpty()) {
-            this.kommentar = "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " d. " + this.dato.toString() +
-                    " Påfylder: " + medarbejder.getNavn() + "\n" +
+            this.kommentar = "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) + " \nd. " + this.dato.toString() +
+                    " \nPåfylder: " + medarbejder.getNavn() + "\n" +
                     kommentar + "\n";
         }
     }
@@ -107,5 +107,36 @@ public class Påfyldning {
         Set<Destillat> destillater = new HashSet<>();
         destillatAndele.forEach(destillatAndel -> destillater.add(destillatAndel.getDestillat()));
         return destillater;
+    }
+
+    @Override
+    public String toString() {
+        return "" + dato;
+    }
+
+    public String infoString() {
+        String desAndele = "";
+        String temp = "";
+        String lager = "";
+        String reol = "";
+        String plads = "";
+
+        if (fad.getPlads() != null) {
+            lager = "" + fad.getPlads().getReol().getLager().getLagerID() + ", Adresse: " + fad.getPlads().getReol().getLager().getLokation();
+            reol = "" + fad.getPlads().getReol().getReolID();
+            plads = "" + fad.getPlads().getRække() + ", " + fad.getPlads().getPladsNr();
+
+        }
+        for (DestillatAndel desAndel: destillatAndele) {
+            temp = desAndele;
+            desAndele = temp + desAndel.getDestillat().getNewMake() + ", Mængde: "
+            + desAndel.getMængde() + ", ABV: " + desAndel.getDestillat().getAlkoholprocent() + "\n";
+        }
+
+        return "Dato for påfyldning: " + dato + "\nDestillatandele: " + "\n" + desAndele + "Totalmængde: "
+        + mængdePåfyldt() + ", ABV: " + abv() * 100 + "\n\nFad: " + fad.getFadnr() + "\nType: " + fad.getFadtype() +
+                "\nStørrelse: " + fad.getStørrelse() + "\nLager: " + lager + "\nReol: " + reol + "\nPlads: " + plads
+                + "\n\nKommentar: " + kommentar;
+
     }
 }
