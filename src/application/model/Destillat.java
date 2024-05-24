@@ -1,5 +1,6 @@
 package application.model;
 
+import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,9 +126,10 @@ public class Destillat {
     }
 
     public String infoString() {
+        DecimalFormat decimalFormat = new DecimalFormat("0.0");
         String info = "";
         info = "Batchnummer: " + newMake + "\nStartdato: " + startDato + "\nSlutdato: " + slutDato + "\nMængde: " + mængde
-                + "\nABV: " + abv() * 100 + "\n\nMaltbatch: " + maltbatch.getBatchNummer() + "\nMark: "
+                + "\nABV: " + decimalFormat.format(abv() * 100) + "\n\nMaltbatch: " + maltbatch.getBatchNummer() + "\nMark: "
                 + maltbatch.getMark() + "\nKorn: " + maltbatch.getKorn() + "\nDyrket af: " + maltbatch.getMark().dyrker()
                 + "\n\nKommentar: " + kommentar;
         return info;

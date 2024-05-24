@@ -28,15 +28,19 @@ class FadTest {
         medarbejder = new Medarbejder("Dennis");
         maltbatch = new Maltbatch(new Korn("Vårbyg"), new Mark("Kvolbæk", "Lars"));
         destillat = new Destillat(LocalDate.of(2021, 05, 13), LocalDate.of(2024, 05, 13), 30, 60, medarbejder, maltbatch);
-        væskePåFad = new VæskePåFad(fad);
+        væskePåFad = fad.opretVæskePåFad();
         påfyldning = new Påfyldning(fad,medarbejder,væskePåFad);
-        destillatAndel = new DestillatAndel(10,påfyldning,destillat);
-        fad.opretVæskePåFad();
+
 
     }
 
     @Test
     public void testErLedig() {
         assertTrue(fad.erLedig());
+        destillatAndel = destillat.opretDestillatAndel(30, påfyldning);
+        væskePåFad.addPåfyldning(påfyldning);
+        assertFalse(fad.erLedig());
     }
+
+
 }

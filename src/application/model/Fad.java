@@ -103,8 +103,7 @@ public class Fad {
                     "\nLager: " + lagerString +
                     "\nReol: " + reol +
                     "\nPlacering: " + placering;
-        }
-        else {
+        } else {
             info = "Fadnummer: " + fadnr + "\nStørrelse: " + størrelse +
                     "\nNuværende indhold: " + "tomt" +
                     "\nResterende plads: " + pladsTilbage() +

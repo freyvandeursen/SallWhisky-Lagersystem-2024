@@ -57,7 +57,7 @@ class PåfyldningTest {
 
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
         String expected = "Påfyldning Oprettet kl: " + LocalTime.now().format(dateTimeFormatter) +
-                " d. " + LocalDate.now() + " Påfylder: " + medarbejder.getNavn() + "\n" + "Test kommentar\n";
+                " \nd. " + LocalDate.now() + " \nPåfylder: " + medarbejder.getNavn() + "\n" + "Test kommentar\n";
 
         assertEquals(expected, påfyldning.getKommentar());
     }
